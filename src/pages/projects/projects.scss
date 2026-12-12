@@ -171,6 +171,12 @@
             color-mix(in srgb, var(--color-text-strong) 10%, transparent);
     }
 
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $space-xs;
+    }
+
     @media (max-width: 768px) {
         &__grid {
             grid-template-columns: 1fr;

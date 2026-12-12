@@ -2,6 +2,10 @@
     "title": "Projects",
     "eyebrow": "Selected work",
     "countLabel": "projects",
+    "actions": {
+        "demo": "Play in browser",
+        "source": "View on GitHub"
+    },
     "items": {
         "portfolio": {
             "name": "Portfolio",
@@ -10,6 +14,14 @@
         "api-rest": {
             "name": "API REST",
             "description": "API with clean architecture in .NET and SQL Server."
+        },
+        "keepy-uppy": {
+            "name": "Keepy Uppy",
+            "description": "A local balloon game built with Godot 4. Play against a bot or challenge a friend on the same keyboard. Try the browser version; two-player play is recommended while web CPU usage is being optimized."
+        },
+        "open-garage-flow": {
+            "name": "OpenGarageFlow",
+            "description": "An open-source automotive workshop management platform in early development, built with Next.js, NestJS, Prisma, and PostgreSQL. It aims to bring customer, vehicle, work-order, inventory, and team workflows together. Explore the repository or run it locally."
         }
     }
 }

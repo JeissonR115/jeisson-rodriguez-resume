@@ -34,14 +34,16 @@ function Projects() {
                     const pid = project.id as ProjectId;
                     const name = t(`items.${pid}.name`);
                     const index = String(i + 1).padStart(2, '0');
-                    const hasImages = project.images.length > 0;
+                    const hasMedia =
+                        project.images.length > 0 || project.videos.length > 0;
 
                     return (
                         <article key={project.id} className="projects__card">
                             <div className="projects__media">
-                                {hasImages ? (
+                                {hasMedia ? (
                                     <Carousel
                                         images={project.images}
+                                        videos={project.videos}
                                         alt={name}
                                     />
                                 ) : (
@@ -69,16 +71,30 @@ function Projects() {
                                     ))}
                                 </div>
                                 <div className="projects__footer">
-                                    <Button
-                                        as="a"
-                                        href={project.href}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        variant="ghost"
-                                        size="sm"
-                                    >
-                                        Ver en GitHub →
-                                    </Button>
+                                    <div className="projects__actions">
+                                        {project.demoUrl && (
+                                            <Button
+                                                as="a"
+                                                href={project.demoUrl}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                variant="ghost"
+                                                size="sm"
+                                            >
+                                                {t('actions.demo')} →
+                                            </Button>
+                                        )}
+                                        <Button
+                                            as="a"
+                                            href={project.href}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            variant="ghost"
+                                            size="sm"
+                                        >
+                                            {t('actions.source')} →
+                                        </Button>
+                                    </div>
                                 </div>
                             </div>
                         </article>

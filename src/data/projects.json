@@ -4,13 +4,37 @@
             "id": "portfolio",
             "tech": ["React", "TypeScript", "SCSS"],
             "href": "https://github.com/jeisson-rodriguez/portfolio",
-            "images": []
+            "demoUrl": null,
+            "images": [],
+            "videos": []
         },
         {
-            "id": "api-rest",
-            "tech": [".NET", "SQL Server"],
-            "href": "https://github.com/jeisson-rodriguez/api-rest",
-            "images": ["api.png", "api-2.png"]
+            "id": "keepy-uppy",
+            "tech": ["Godot 4", "GDScript"],
+            "href": "https://github.com/JeissonR115/keepy-uppy",
+            "demoUrl": "https://jeissonr115.github.io/keepy-uppy/",
+            "images": [
+                "keepy-uppy/menu-start.png",
+                "keepy-uppy/menu-arena.png",
+                "keepy-uppy/node-system.png"
+            ],
+            "videos": [
+                "keepy-uppy/gameplay.mp4",
+                "keepy-uppy/node-system-demo.mp4"
+            ]
+        },
+        {
+            "id": "open-garage-flow",
+            "tech": ["Next.js", "NestJS", "Prisma", "PostgreSQL"],
+            "href": "https://github.com/JeissonR115/OpenGarageFlow",
+            "demoUrl": null,
+            "images": [
+                "open-garage-flow/home-page.png",
+                "open-garage-flow/swagger-1.png",
+                "open-garage-flow/swagger-2.png",
+                "open-garage-flow/team-member-add.png"
+            ],
+            "videos": []
         }
     ]
 }
