@@ -2,6 +2,10 @@
     "title": "Proyectos",
     "eyebrow": "Trabajo seleccionado",
     "countLabel": "proyectos",
+    "actions": {
+        "demo": "Jugar en el navegador",
+        "source": "Ver en GitHub"
+    },
     "items": {
         "portfolio": {
             "name": "Portfolio",
@@ -10,6 +14,14 @@
         "api-rest": {
             "name": "API REST",
             "description": "API con arquitectura limpia en .NET y SQL Server."
+        },
+        "keepy-uppy": {
+            "name": "Keepy Uppy",
+            "description": "Un juego local de globos creado con Godot 4. Enfréntate a un bot o reta a alguien en el mismo teclado. Prueba la versión web; se recomienda jugar de a dos mientras se optimiza el uso de CPU en el navegador."
+        },
+        "open-garage-flow": {
+            "name": "OpenGarageFlow",
+            "description": "Plataforma open source para la gestión de talleres automotrices, en una etapa temprana de desarrollo y construida con Next.js, NestJS, Prisma y PostgreSQL. Busca reunir la gestión de clientes, vehículos, órdenes de trabajo, inventario y equipo. Revisa el repositorio o ejecútala localmente."
         }
     }
 }

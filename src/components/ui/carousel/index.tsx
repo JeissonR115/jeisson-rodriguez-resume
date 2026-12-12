@@ -1,29 +1,53 @@
 import { useState } from 'react';
 import './carousel.scss';
 
+type CarouselMedia =
+    | { type: 'image'; src: string }
+    | { type: 'video'; src: string };
+
 type CarouselProps = {
     images: string[];
+    videos: string[];
     alt: string;
 };
 
-function Carousel({ images, alt }: CarouselProps) {
+function Carousel({ images, videos, alt }: CarouselProps) {
     const [current, setCurrent] = useState(0);
+    const media: CarouselMedia[] = [
+        ...images.map((src): CarouselMedia => ({ type: 'image', src })),
+        ...videos.map((src): CarouselMedia => ({ type: 'video', src })),
+    ];
+    const currentMedia = media[current];
 
-    const prev = () =>
-        setCurrent((i) => (i - 1 + images.length) % images.length);
-    const next = () => setCurrent((i) => (i + 1) % images.length);
+    const prev = () => setCurrent((i) => (i - 1 + media.length) % media.length);
+    const next = () => setCurrent((i) => (i + 1) % media.length);
 
     return (
-        <div className="carousel">
+        <div
+            className={`carousel ${currentMedia.type === 'video' ? 'carousel--video' : ''}`}
+        >
             <div className="carousel__track">
-                <img
-                    src={`/projects/${images[current]}`}
-                    alt={`${alt} ${current + 1}`}
-                    className="carousel__img"
-                />
+                {currentMedia.type === 'video' ? (
+                    <video
+                        key={currentMedia.src}
+                        src={`${import.meta.env.BASE_URL}projects/${currentMedia.src}`}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        aria-label={`${alt} ${current + 1}`}
+                        className="carousel__video"
+                    />
+                ) : (
+                    <img
+                        key={currentMedia.src}
+                        src={`${import.meta.env.BASE_URL}projects/${currentMedia.src}`}
+                        alt={`${alt} ${current + 1}`}
+                        className="carousel__img"
+                    />
+                )}
             </div>
 
-            {images.length > 1 && (
+            {media.length > 1 && (
                 <>
                     <button
                         className="carousel__btn carousel__btn--prev"
@@ -38,7 +62,7 @@ function Carousel({ images, alt }: CarouselProps) {
                         ›
                     </button>
                     <div className="carousel__dots">
-                        {images.map((_, i) => (
+                        {media.map((_, i) => (
                             <button
                                 key={i}
                                 className={`carousel__dot ${i === current ? 'carousel__dot--active' : ''}`}
