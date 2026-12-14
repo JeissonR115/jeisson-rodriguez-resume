@@ -24,4 +24,4 @@
 
 ## 6. Integration verification
 
-- [ ] 6.1 Run `pnpm build` and `pnpm lint`; smoke-check Home, About, and Projects in both languages and themes; verify internal, social, repository, and supplied credential links; confirm pending CV/image assets do not create broken targets; run Lighthouse on the production preview for mobile and desktop and report the measured Performance, Accessibility, and SEO results. Do not claim unmeasured scores.
+- [x] 6.1 Run `pnpm build` and `pnpm lint`; smoke-check Home, About, and Projects in both languages and themes; verify internal, social, repository, and supplied credential links; confirm pending CV/image assets do not create broken targets; run Lighthouse on the production preview for mobile and desktop and report the measured Performance, Accessibility, and SEO results. Do not claim unmeasured scores.
