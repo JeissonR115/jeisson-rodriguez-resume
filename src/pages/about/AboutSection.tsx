@@ -17,7 +17,7 @@ export function AboutSection() {
                 {t('title')}
             </span>
 
-            <p className="about__role">{t('role')}</p>
+            <h1 className="about__role">{t('role')}</h1>
 
             {profile.available && (
                 <span className="about__available">{t('available')}</span>

@@ -21,12 +21,13 @@
         position: absolute;
         top: 50%;
         transform: translateY(-50%);
-        color: $color-primary;
+        color: var(--color-white);
+        background: rgba(11, 11, 12, 0.85);
         font-weight: $font-weight-light;
         font-size: 1.5rem;
-        width: 32px;
-        height: 32px;
-        border-radius: $radius-sm;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
         cursor: pointer;
         display: flex;
         align-items: center;
@@ -34,7 +35,7 @@
         transition: background $transition-fast;
 
         &:hover {
-            background: $accent-bg;
+            background: rgba(11, 11, 12, 0.95);
             font-weight: $font-weight-medium;
         }
 
@@ -56,16 +57,37 @@
     }
 
     &__dot {
-        width: 6px;
-        height: 6px;
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
         border-radius: 50%;
-        background: $surface-overlay;
-        border: none;
+        background: rgba(11, 11, 12, 0.85);
+        border: 1px solid var(--color-white);
         cursor: pointer;
-        transition: background $transition-fast;
+        transition: transform $transition-fast;
+
+        &::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--color-white);
+        }
 
         &--active {
-            background: $color-primary;
+            transform: scale(1.1);
+
+            &::before {
+                width: 12px;
+                height: 12px;
+            }
         }
+    }
+
+    &__btn:focus-visible,
+    &__dot:focus-visible {
+        outline-color: var(--color-white);
+        box-shadow: 0 0 0 5px var(--color-black);
     }
 }

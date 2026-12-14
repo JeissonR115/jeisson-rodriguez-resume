@@ -5,6 +5,9 @@ $palette: (
     orange-500: #f2441d,
     orange-400: #f2a25c,
     orange-300: #e98228,
+    orange-dark: #b13218,
+    orange-darker: #9f2d14,
+    orange-bright: #ff6f4f,
 
     blue-700: #103173,
     blue-500: #2c5ec2,
@@ -19,25 +22,27 @@ $palette: (
 
 // ─── Semantic Tokens (light / dark) ───────────────────────────
 $theme-light: (
-    primary: map.get($palette, orange-500),
-    primary-light: map.get($palette, orange-300),
+    primary: map.get($palette, orange-dark),
+    primary-light: map.get($palette, orange-darker),
+    on-primary: map.get($palette, neutral-100),
     bg: map.get($palette, neutral-200),
     bg-secondary: map.get($palette, neutral-100),
     bg-elevated: map.get($palette, neutral-100),
     text: map.get($palette, neutral-700),
     text-strong: map.get($palette, neutral-800),
-    border: map.get($palette, orange-400),
+    border: map.get($palette, orange-dark),
 );
 
 $theme-dark: (
-    primary: map.get($palette, orange-500),
+    primary: map.get($palette, orange-bright),
     primary-light: map.get($palette, orange-400),
+    on-primary: map.get($palette, neutral-900),
     bg: map.get($palette, neutral-800),
     bg-secondary: map.get($palette, blue-700),
     bg-elevated: map.get($palette, neutral-800),
     text: map.get($palette, neutral-300),
     text-strong: map.get($palette, neutral-100),
-    border: map.get($palette, orange-500),
+    border: map.get($palette, orange-400),
 );
 
 // ─── Helper ───────────────────────────────────────────────────
@@ -51,6 +56,7 @@ $header-height: 64px;
 :root {
     --color-primary: #{token($theme-light, primary)};
     --color-primary-light: #{token($theme-light, primary-light)};
+    --color-on-primary: #{token($theme-light, on-primary)};
 
     --color-bg: #{token($theme-light, bg)};
     --color-bg-secondary: #{token($theme-light, bg-secondary)};
@@ -70,6 +76,7 @@ $header-height: 64px;
 [data-theme='dark'] {
     --color-primary: #{token($theme-dark, primary)};
     --color-primary-light: #{token($theme-dark, primary-light)};
+    --color-on-primary: #{token($theme-dark, on-primary)};
 
     --color-bg: #{token($theme-dark, bg)};
     --color-bg-secondary: #{token($theme-dark, bg-secondary)};
@@ -84,6 +91,7 @@ $header-height: 64px;
 // ─── SCSS Shortcuts (optional) ─────────────────────────────────
 $color-primary: var(--color-primary);
 $color-primary-light: var(--color-primary-light);
+$color-on-primary: var(--color-on-primary);
 
 $bg: var(--color-bg);
 $bg-secondary: var(--color-bg-secondary);

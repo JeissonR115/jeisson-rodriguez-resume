@@ -1,5 +1,10 @@
 {
+    "navigation": "Navegación principal",
     "home": "Inicio",
     "about": "Sobre mí",
-    "projects": "Proyectos"
+    "projects": "Proyectos",
+    "openMenu": "Abrir menú de navegación",
+    "closeMenu": "Cerrar menú de navegación",
+    "lightTheme": "Cambiar a tema claro",
+    "darkTheme": "Cambiar a tema oscuro"
 }
