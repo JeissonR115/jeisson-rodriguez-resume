@@ -1,10 +1,12 @@
 {
     "hero": {
         "greeting": "Hola, soy",
-        "badge": "Disponible para proyectos",
-        "subtitle": "Especializado en el desarrollo de soluciones empresariales, arquitecturas escalables y la optimización de procesos de negocio.",
-        "quote": "Transformando necesidades de negocio en software robusto, mantenible y escalable.",
-        "tech": [".NET", "SQL Server", "JavaScript", "REST APIs", "Azure"],
+        "badge": "Buscando roles junior",
+        "subtitle": "Busco oportunidades junior de frontend (React, TypeScript) o backend con C#/.NET 8 y SQL Server.",
+        "quote": "He trabajado en frontend con React y TypeScript, y en backend con C#/.NET y SQL Server.",
+        "tech": ["React", "TypeScript", "C#/.NET 8", "SQL Server"],
+        "contact": "Contactar por correo",
+        "downloadCv": "Descargar CV (PDF pendiente)",
         "actions": [
             {
                 "label": "Conocer más sobre mí",

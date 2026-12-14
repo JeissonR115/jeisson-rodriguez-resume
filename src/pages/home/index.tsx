@@ -56,6 +56,22 @@ function Home() {
                             {action.label}
                         </Button>
                     ))}
+                    <Button
+                        as="a"
+                        href={`mailto:${profile.email}`}
+                        size="md"
+                        variant="primary"
+                    >
+                        {tHome('hero.contact')}
+                    </Button>
+                    <Button
+                        disabled
+                        size="md"
+                        variant="secondary"
+                        title={tHome('hero.downloadCv')}
+                    >
+                        {tHome('hero.downloadCv')}
+                    </Button>
                 </div>
 
                 <div className="hero__tags">
