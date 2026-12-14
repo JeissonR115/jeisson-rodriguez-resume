@@ -3,7 +3,7 @@
     "present": "Presente",
     "items": {
         "mectronics-support": {
-            "role": "[PENDIENTE: confirmar nombre del primer cargo]",
+            "role": "Practicante",
             "description": "Experiencia en análisis y atención de solicitudes de soporte técnico.",
             "worksTitle": "Alcance general",
             "works": [
