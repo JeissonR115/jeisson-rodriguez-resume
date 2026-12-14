@@ -11,5 +11,22 @@
             "Clean, well-structured code",
             "Frontend-backend integration"
         ]
+    },
+    "sectionLinks": {
+        "title": "Explore my profile",
+        "items": {
+            "experience": {
+                "title": "Experience",
+                "description": "Professional experience and project contributions."
+            },
+            "education": {
+                "title": "Education and certificates",
+                "description": "Academic background, certificates, and languages."
+            },
+            "skills": {
+                "title": "Skills",
+                "description": "Technologies, tools, and interpersonal skills."
+            }
+        }
     }
 }

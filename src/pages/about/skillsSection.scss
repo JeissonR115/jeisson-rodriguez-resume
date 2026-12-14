@@ -1,5 +1,5 @@
 .skills {
-    h3 {
+    &__section-title {
         font-size: $font-size-md;
         font-weight: $font-weight-bold;
         color: $text-strong;
@@ -34,16 +34,16 @@
             border-color: $accent-border;
             transform: translateY(-2px);
         }
+    }
 
-        h4 {
-            font-size: $font-size-sm;
-            font-weight: $font-weight-medium;
-            color: $color-primary;
-            font-family: $font-mono;
-            margin: 0 0 $space-md;
-            padding-left: $space-sm + 2px;
-            border-left: 2px solid $color-primary;
-        }
+    &__group-title {
+        font-size: $font-size-sm;
+        font-weight: $font-weight-medium;
+        color: $color-primary;
+        font-family: $font-mono;
+        margin: 0 0 $space-md;
+        padding-left: $space-sm + 2px;
+        border-left: 2px solid $color-primary;
     }
 
     &__list {

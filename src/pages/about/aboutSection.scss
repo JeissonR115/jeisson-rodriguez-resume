@@ -1,4 +1,165 @@
 .about {
+    &__hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 0.72fr);
+        align-items: center;
+        gap: clamp($space-xl, 6vw, 88px);
+
+        @media (max-width: 900px) {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+    }
+
+    &__intro {
+        min-width: 0;
+    }
+
+    &__visual {
+        position: relative;
+        width: min(100%, 420px);
+        aspect-ratio: 420 / 340;
+        justify-self: end;
+        color: $color-primary;
+        container-type: inline-size;
+
+        svg {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        @media (max-width: 900px) {
+            width: min(100%, 340px);
+            justify-self: center;
+            margin-top: $space-lg;
+        }
+    }
+
+    &__visual-shadow {
+        fill: color-mix(in srgb, var(--color-text-strong) 10%, transparent);
+    }
+
+    &__visual-halo {
+        fill: color-mix(in srgb, $color-primary 8%, transparent);
+    }
+
+    &__visual-orbit {
+        stroke: color-mix(in srgb, $color-primary 30%, transparent);
+        stroke-dasharray: 4 8;
+        stroke-linecap: round;
+        stroke-width: 1.5;
+    }
+
+    &__visual-background {
+        z-index: 0;
+    }
+
+    &__visual-cube-stage {
+        --cube-depth: clamp(48px, 17.8cqw, 75px);
+
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        perspective: 800px;
+        pointer-events: none;
+    }
+
+    &__visual-cube {
+        position: absolute;
+        top: 60.5%;
+        left: 50%;
+        width: calc(var(--cube-depth) * 2);
+        aspect-ratio: 1;
+        transform-style: preserve-3d;
+        animation: about-cube-rotation 240s linear infinite;
+    }
+
+    &__visual-cube-face {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        border: 1.5px solid color-mix(in srgb, $color-primary 65%, transparent);
+        backface-visibility: hidden;
+        box-shadow: inset 0 0 18px
+            color-mix(in srgb, $color-primary 12%, transparent);
+        font-family: $font-mono;
+        font-size: clamp(14px, 5cqw, 21px);
+        font-weight: $font-weight-bold;
+        color: $color-primary;
+    }
+
+    &__visual-cube-face--front {
+        background: color-mix(in srgb, $color-primary 8%, $bg-elevated);
+        font-size: clamp(20px, 7.5cqw, 32px);
+        transform: translateZ(var(--cube-depth));
+    }
+
+    &__visual-cube-face--back {
+        background: color-mix(in srgb, $color-primary 12%, $bg-elevated);
+        transform: rotateY(180deg) translateZ(var(--cube-depth));
+    }
+
+    &__visual-cube-face--right {
+        background: color-mix(in srgb, $color-primary 24%, $bg-elevated);
+        transform: rotateY(90deg) translateZ(var(--cube-depth));
+    }
+
+    &__visual-cube-face--left {
+        background: color-mix(in srgb, $color-primary 4%, $bg-elevated);
+        transform: rotateY(-90deg) translateZ(var(--cube-depth));
+    }
+
+    &__visual-cube-face--top {
+        background: color-mix(in srgb, $color-primary 30%, $bg-elevated);
+        transform: rotateX(90deg) translateZ(var(--cube-depth));
+    }
+
+    &__visual-cube-face--bottom {
+        background: color-mix(in srgb, $color-primary 16%, $bg-elevated);
+        transform: rotateX(-90deg) translateZ(var(--cube-depth));
+    }
+
+    &__visual-foreground {
+        z-index: 2;
+    }
+
+    &__visual-panel {
+        fill: $bg-elevated;
+        stroke: $accent-border;
+        stroke-width: 1.5;
+    }
+
+    &__visual-panel-divider,
+    &__visual-panel-line {
+        stroke: $accent-border;
+        stroke-linecap: round;
+        stroke-width: 1.5;
+    }
+
+    &__visual-panel-line {
+        stroke: $color-primary-light;
+
+        &--short {
+            stroke: color-mix(in srgb, $text-strong 48%, transparent);
+        }
+    }
+
+    &__visual-dot {
+        fill: $color-primary;
+    }
+
+    &__visual-window-code {
+        fill: $color-primary;
+        font-family: $font-mono;
+        font-size: 17px;
+        font-weight: $font-weight-bold;
+    }
+
     &__eyebrow {
         display: inline-flex;
         align-items: center;
@@ -68,6 +229,71 @@
         }
     }
 
+    &__section-nav {
+        margin-top: $space-xxl;
+    }
+
+    &__section-nav-title {
+        margin-bottom: $space-md;
+    }
+
+    &__section-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: $space-sm + 4px;
+
+        @media (max-width: 900px) {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        @media (max-width: 640px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__section-card {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        gap: $space-sm;
+        padding: $space-lg;
+        border: 1px solid
+            color-mix(in srgb, var(--color-text-strong) 9%, transparent);
+        border-radius: 12px;
+        background: $bg-elevated;
+        color: $text-strong;
+        text-decoration: none;
+        transition:
+            border-color $transition-fast,
+            transform $transition-fast;
+
+        &:hover {
+            border-color: $accent-border;
+            transform: translateY(-2px);
+        }
+
+        &:focus-visible {
+            outline: 2px solid $color-primary;
+            outline-offset: 3px;
+        }
+    }
+
+    &__section-card-title {
+        font-weight: $font-weight-bold;
+    }
+
+    &__section-card-description {
+        color: $text;
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    &__section-card-arrow {
+        align-self: flex-end;
+        color: $color-primary;
+        font-family: $font-mono;
+    }
+
     &__highlight {
         display: flex;
         align-items: flex-start;
@@ -109,5 +335,21 @@
     }
     50% {
         opacity: 0.4;
+    }
+}
+
+@keyframes about-cube-rotation {
+    from {
+        transform: translate(-50%, -50%) rotateX(-30deg) rotateY(-45deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotateX(-30deg) rotateY(315deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about__visual-cube {
+        animation: none;
+        transform: translate(-50%, -50%) rotateX(-30deg) rotateY(-45deg);
     }
 }

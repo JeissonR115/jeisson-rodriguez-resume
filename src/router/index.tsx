@@ -1,5 +1,8 @@
 import App from '@/App';
 import About from '@/pages/about';
+import { EducationSection } from '@/pages/about/EducationSection';
+import { ExperienceSection } from '@/pages/about/ExperienceSection';
+import { SkillsSection } from '@/pages/about/SkillsSection';
 import Home from '@/pages/home';
 import Projects from '@/pages/projects';
 import { createHashRouter } from 'react-router-dom';
@@ -14,6 +17,9 @@ type RouteConfig = {
 const children: RouteConfig[] = [
     { path: '/', element: <Home />, index: true },
     { path: '/about', element: <About /> },
+    { path: '/experience', element: <ExperienceSection pageTitle /> },
+    { path: '/education', element: <EducationSection pageTitle /> },
+    { path: '/skills', element: <SkillsSection pageTitle /> },
     { path: '/projects', element: <Projects /> },
 ];
 

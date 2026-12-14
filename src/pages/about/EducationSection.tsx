@@ -23,17 +23,23 @@ function formatEducationDate(
     );
 }
 
-export function EducationSection() {
+export function EducationSection({
+    pageTitle = false,
+}: {
+    pageTitle?: boolean;
+}) {
     const { t, i18n } = useTranslation('education');
+    const SectionHeading = pageTitle ? 'h1' : 'h2';
+    const DegreeHeading = pageTitle ? 'h2' : 'h3';
 
     return (
         <section className="education container">
-            <h2>{t('title')}</h2>
+            <SectionHeading>{t('title')}</SectionHeading>
             {profile.education.map((edu) => (
                 <div key={edu.id} className="education__item">
-                    <h3>
+                    <DegreeHeading>
                         {t(`degrees.${edu.id as EducationDegreeId}.degree`)}
-                    </h3>
+                    </DegreeHeading>
                     <p className="education__institution">{edu.institution}</p>
                     <p className="education__period">
                         {edu.start} —{' '}

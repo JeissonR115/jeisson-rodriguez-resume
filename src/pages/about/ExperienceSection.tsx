@@ -6,12 +6,19 @@ import './experienceSection.scss';
 type ExperienceT = AppResources['experience'];
 type ExperienceItemId = keyof ExperienceT['items'];
 
-export function ExperienceSection() {
+export function ExperienceSection({
+    pageTitle = false,
+}: {
+    pageTitle?: boolean;
+}) {
     const { t } = useTranslation('experience');
+    const SectionHeading = pageTitle ? 'h1' : 'h2';
+    const CompanyHeading = pageTitle ? 'h2' : 'h3';
+    const WorksHeading = pageTitle ? 'h3' : 'h4';
 
     return (
         <section className="experience container">
-            <h2>{t('title')}</h2>
+            <SectionHeading>{t('title')}</SectionHeading>
 
             <div className="experience__timeline">
                 {profile.experience.map((exp, i) => {
@@ -33,7 +40,9 @@ export function ExperienceSection() {
                             />
                             <div className="experience__card">
                                 <div className="experience__header">
-                                    <h3>{exp.company}</h3>
+                                    <CompanyHeading>
+                                        {exp.company}
+                                    </CompanyHeading>
                                     <span
                                         className={
                                             'experience__period' +
@@ -51,9 +60,9 @@ export function ExperienceSection() {
                                 <p className="experience__description">
                                     {t(`items.${expId}.description`)}
                                 </p>
-                                <h4 className="experience__works-title">
+                                <WorksHeading className="experience__works-title">
                                     {t(`items.${expId}.worksTitle`)}
-                                </h4>
+                                </WorksHeading>
                                 <ul className="experience__works">
                                     {works.map((work) => (
                                         <li key={work}>{work}</li>
