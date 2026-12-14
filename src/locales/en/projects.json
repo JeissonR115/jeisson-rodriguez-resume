@@ -21,13 +21,13 @@
     "items": {
         "open-garage-flow": {
             "name": "OpenGarageFlow",
-            "description": "Aims to help automotive workshops organize their operations. In its early stage, it supports company registration, sign-in, workspace context, and adding team members.",
-            "role": "[PENDING: confirm my role in OpenGarageFlow]"
+            "description": "A workshop management platform built with Next.js and NestJS. The work spanned architecture through a documented API.",
+            "role": "Contributed to the architecture design and development of the documented API."
         },
         "keepy-uppy": {
             "name": "Keepy Uppy",
-            "description": "A local game built with Godot 4 to play against a bot or another person on the same keyboard. A web demo is available.",
-            "role": "[PENDING: confirm my role in Keepy Uppy]"
+            "description": "A local 2D game for two players, who can compete against each other or an AI opponent. It features physics and turn-based play.",
+            "role": "Developed the gameplay in Godot, including physics, turn-based play, and the AI opponent."
         }
     }
 }

@@ -95,6 +95,8 @@ export function TocContent({
                         >
                             <a
                                 href={`#${parent.id}`}
+                                title={parent.label}
+                                aria-label={parent.label}
                                 onClick={handleParentClick(
                                     parent.id,
                                     hasChildren,
@@ -102,7 +104,9 @@ export function TocContent({
                                 aria-expanded={hasChildren ? isOpen : undefined}
                                 className="toc__link"
                             >
-                                <span>{parent.label}</span>
+                                <span className="toc__label">
+                                    {parent.label}
+                                </span>
                                 {hasChildren && (
                                     <ChevronRight
                                         size={iconSizes.md}
@@ -127,6 +131,8 @@ export function TocContent({
                                         >
                                             <a
                                                 href={`#${id}`}
+                                                title={label}
+                                                aria-label={label}
                                                 onClick={handleChildClick(id)}
                                                 aria-current={
                                                     active === id
@@ -134,7 +140,9 @@ export function TocContent({
                                                         : undefined
                                                 }
                                             >
-                                                {label}
+                                                <span className="toc__label">
+                                                    {label}
+                                                </span>
                                             </a>
                                         </li>
                                     ))}

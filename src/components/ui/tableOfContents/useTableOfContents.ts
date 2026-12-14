@@ -47,16 +47,27 @@ export function useTableOfContents(
         const selector = levels.map((l) => `${container} h${l}`).join(', ');
 
         const parseHeadings = (): void => {
+            const usedIds = new Set<string>();
             const parsed: Heading[] = Array.from(
                 document.querySelectorAll(selector),
             )
                 .filter(isHTMLElement)
                 .map((el, i) => {
-                    if (!el.id) {
-                        el.id = slugify(el.textContent ?? '', `heading-${i}`);
+                    const baseId =
+                        el.id || slugify(el.textContent ?? '', `heading-${i}`);
+                    let id = baseId;
+                    let suffix = 2;
+
+                    while (usedIds.has(id)) {
+                        id = `${baseId}-${suffix}`;
+                        suffix += 1;
                     }
+
+                    el.id = id;
+                    usedIds.add(id);
+
                     return {
-                        id: el.id,
+                        id,
                         label: el.textContent ?? '',
                         level: Number(el.tagName.replace('H', '')),
                     };

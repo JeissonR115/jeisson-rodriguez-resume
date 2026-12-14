@@ -5,7 +5,7 @@
 
     &__grid {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr 1fr 1fr;
         gap: $space-md - 2px;
 
         @media (max-width: 640px) {
@@ -20,8 +20,11 @@
         padding: 18px $space-lg;
         border-radius: 14px;
         background: $bg-elevated;
-        border: 1px solid color-mix(in srgb, var(--color-text-strong) 9%, transparent);
-        transition: border-color $transition-fast, transform $transition-fast;
+        border: 1px solid
+            color-mix(in srgb, var(--color-text-strong) 9%, transparent);
+        transition:
+            border-color $transition-fast,
+            transform $transition-fast;
 
         &:hover {
             border-color: $accent-border;

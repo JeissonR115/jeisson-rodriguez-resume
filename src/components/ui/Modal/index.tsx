@@ -4,6 +4,7 @@ import './modal.scss';
 
 export type ModalOptions = {
     title?: string;
+    closeLabel?: string;
     showClose?: boolean;
     closeOnOverlay?: boolean;
     closeOnEscape?: boolean;
@@ -23,6 +24,7 @@ function Modal({
     closeOnOverlay = true,
     closeOnEscape = true,
     title,
+    closeLabel,
 }: ModalProps) {
     const panelRef = useRef<HTMLDivElement>(null);
     const [mounted, setMounted] = useState(isOpen);
@@ -38,15 +40,50 @@ function Modal({
         return () => clearTimeout(id);
     }, [isOpen]);
 
-    // Escape key
     useEffect(() => {
-        if (!closeOnEscape) return;
+        if (!isOpen) return;
+
         const handleKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') onClose();
+            if (e.key === 'Escape' && closeOnEscape) {
+                onClose();
+                return;
+            }
+
+            if (e.key !== 'Tab') return;
+
+            const panel = panelRef.current;
+            if (!panel) return;
+
+            const focusableElements = Array.from(
+                panel.querySelectorAll<HTMLElement>(
+                    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+                ),
+            ).filter((element) => element.offsetParent !== null);
+            const firstElement = focusableElements[0];
+            const lastElement = focusableElements.at(-1);
+
+            if (!firstElement || !lastElement) {
+                e.preventDefault();
+                panel.focus();
+            } else if (
+                e.shiftKey &&
+                (document.activeElement === firstElement ||
+                    document.activeElement === panel)
+            ) {
+                e.preventDefault();
+                lastElement.focus();
+            } else if (
+                !e.shiftKey &&
+                (document.activeElement === lastElement ||
+                    document.activeElement === panel)
+            ) {
+                e.preventDefault();
+                firstElement.focus();
+            }
         };
         document.addEventListener('keydown', handleKeyDown);
         return () => document.removeEventListener('keydown', handleKeyDown);
-    }, [onClose, closeOnEscape]);
+    }, [isOpen, onClose, closeOnEscape]);
 
     // Lock body scroll
     useEffect(() => {
@@ -56,9 +93,19 @@ function Modal({
         };
     }, [isOpen]);
 
-    // Focus trap
     useEffect(() => {
-        if (isOpen) panelRef.current?.focus();
+        if (isOpen) {
+            const previouslyFocused =
+                document.activeElement instanceof HTMLElement
+                    ? document.activeElement
+                    : null;
+            panelRef.current?.focus();
+            return () => {
+                if (previouslyFocused?.isConnected) {
+                    previouslyFocused.focus();
+                }
+            };
+        }
     }, [isOpen]);
 
     // return después de todos los hooks
@@ -84,9 +131,10 @@ function Modal({
                         {title && <h2 className="modal__title">{title}</h2>}
                         {showClose && (
                             <button
+                                type="button"
                                 className="modal__close"
                                 onClick={onClose}
-                                aria-label="Close modal"
+                                aria-label={closeLabel ?? 'Close modal'}
                             >
                                 <X size={18} />
                             </button>

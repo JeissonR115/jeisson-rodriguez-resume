@@ -4,9 +4,18 @@
     "present": "Presente",
     "certificationLabels": {
         "issuer": "Entidad",
-        "date": "Fecha",
-        "link": "Enlace",
-        "linkPending": "[PENDIENTE: enlace al certificado]"
+        "date": "Fecha"
+    },
+    "documentPreview": {
+        "preview": "Ver documento",
+        "previewButton": "Ver vista previa de {{title}}",
+        "frameTitle": "Vista previa de {{title}}",
+        "loading": "Cargando documento…",
+        "error": "No se pudo cargar la vista previa. Puedes abrir o descargar el archivo directamente.",
+        "retry": "Reintentar",
+        "download": "Descargar PDF",
+        "open": "Abrir documento",
+        "close": "Cerrar vista previa"
     },
     "degrees": {
         "software-engineering": {
@@ -14,50 +23,35 @@
         }
     },
     "certifications": {
-        "its-javascript": {
-            "name": "Especialista en Tecnología de la Información en JavaScript",
-            "issuer": "Certiport",
-            "date": "[PENDIENTE: fecha de emisión]"
+        "master-react": {
+            "name": "Master en React"
         },
         "javascript-react": {
-            "name": "Desarrollador de JavaScript (React)",
-            "issuer": "[PENDIENTE: entidad emisora]",
-            "date": "[PENDIENTE: fecha de emisión]"
+            "name": "Desarrollador de JavaScript (React)"
         },
         "platzi-frontend-javascript": {
-            "name": "Desarrollo Frontend con JavaScript",
-            "issuer": "Platzi",
-            "date": "[PENDIENTE: fecha de emisión]"
+            "name": "Ruta de Desarrollo Frontend con JavaScript"
         },
-        "platzi-react": {
-            "name": "Frontend con React.js",
-            "issuer": "Platzi",
-            "date": "[PENDIENTE: fecha de emisión]"
+        "its-javascript": {
+            "name": "Especialista en Tecnología de la Información en JavaScript"
         },
-        "platzi-programming-foundations": {
-            "name": "Fundamentos de Programación y Desarrollo Web",
-            "issuer": "Platzi",
-            "date": "[PENDIENTE: fecha de emisión]"
-        },
-        "platzi-node-express": {
-            "name": "Backend con Node.js y Express",
-            "issuer": "Platzi",
-            "date": "[PENDIENTE: fecha de emisión]"
+        "platzi-html-css-depth": {
+            "name": "HTML y CSS a Profundidad"
         },
         "platzi-backend-java": {
-            "name": "Desarrollo Backend con Java",
-            "issuer": "Platzi",
-            "date": "[PENDIENTE: fecha de emisión]"
+            "name": "Desarrollo Backend con Java"
+        },
+        "platzi-programming-foundations": {
+            "name": "Fundamentos de Programación"
+        },
+        "platzi-logical-thinking": {
+            "name": "Pensamiento Lógico"
         },
         "mobile-development": {
-            "name": "Formación para el empleo — Desarrollo móvil",
-            "issuer": "[PENDIENTE: entidad emisora]",
-            "date": "nov 2025"
+            "name": "Desarrollo móvil en línea"
         },
         "creative-industries-module-1": {
-            "name": "Certificación Módulo 1 Industrias Creativas",
-            "issuer": "[PENDIENTE: entidad emisora]",
-            "date": "[PENDIENTE: fecha de emisión]"
+            "name": "Certificación Módulo 1 Industrias Creativas"
         }
     },
     "languages": {

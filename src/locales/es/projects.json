@@ -21,13 +21,13 @@
     "items": {
         "open-garage-flow": {
             "name": "OpenGarageFlow",
-            "description": "Busca ayudar a los talleres automotrices a organizar su operación. En su etapa temprana, permite registrar una empresa, iniciar sesión, usar el contexto del espacio de trabajo y agregar integrantes al equipo.",
-            "role": "[PENDIENTE: confirmar mi rol en OpenGarageFlow]"
+            "description": "Plataforma de gestión de talleres desarrollada con Next.js y NestJS. El trabajo abarcó desde la arquitectura hasta una API documentada.",
+            "role": "Contribuí al diseño de la arquitectura y al desarrollo de la API documentada."
         },
         "keepy-uppy": {
             "name": "Keepy Uppy",
-            "description": "Juego local creado con Godot 4 para jugar contra un bot o con otra persona en el mismo teclado. Tiene una demo web disponible.",
-            "role": "[PENDIENTE: confirmar mi rol en Keepy Uppy]"
+            "description": "Juego 2D local para dos jugadores: pueden enfrentarse entre sí o contra un rival de IA. Incluye física y un sistema por turnos.",
+            "role": "Desarrollé la jugabilidad en Godot, incluyendo la física, los turnos y el rival controlado por IA."
         }
     }
 }
