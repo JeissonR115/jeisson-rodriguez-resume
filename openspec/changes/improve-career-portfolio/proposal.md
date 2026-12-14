@@ -6,7 +6,7 @@ The portfolio does not yet present Jeisson's confirmed education, work history, 
 
 ## What Changes
 
-- Present Jeisson as a software developer and software-engineering graduate with the diploma in process; separate the support and junior developer positions using the supplied dates, leaving the first title visibly pending confirmation.
+- Present Jeisson as a software developer and software-engineering graduate with the diploma in process; separate the confirmed Practicante (intern) and junior developer positions using the supplied dates.
 - Replace generic landing/about copy with the supplied frontend and C#/.NET focus, and describe Mectronics work only in generalized terms without confidential details or unverified metrics.
 - Add contact and CV actions, with the CV asset marked pending and no broken download target until the PDF is supplied.
 - Curate project cards: move the portfolio's self-referential card to an “About this site” section, put OpenGarageFlow first using only verified working behavior, and retain Keepy Uppy as a secondary project.
@@ -31,4 +31,4 @@ The portfolio does not yet present Jeisson's confirmed education, work history, 
 - Affected content and UI: `src/data/profile.json`, `src/data/projects.json`, `src/data/skills.json`, home/about/experience/education/skills/projects pages, shared navigation and carousel controls, and both locale trees.
 - Affected document and documentation: `index.html`, language initialization, `README.es.md`, and `README.md`.
 - External links: supplied credential URLs, LinkedIn, GitHub project links, and the existing email contact. No new runtime dependency or API is required.
-- Unresolved assets/details: CV PDF, social preview image, first Mectronics role's official title, graduation date, and missing credential dates/links remain explicit pending items; the implementation must not publish dead links or fabricated details.
+- Unresolved assets/details: CV PDF, social preview image, graduation date, and missing credential dates/links remain explicit pending items; the implementation must not publish dead links or fabricated details.

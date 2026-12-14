@@ -22,7 +22,7 @@ The profile SHALL show the Mectronics support and junior developer positions sep
 
 #### Scenario: Review Mectronics work history
 - **WHEN** a visitor reads the experience section
-- **THEN** the support/practicum position is shown for December 2024 through June 2025 and the junior developer position for June 2025 through July 2026, with the first official title marked pending confirmation
+- **THEN** the Practicante position is shown for December 2024 through June 2025 and the junior developer position for June 2025 through July 2026
 
 #### Scenario: Review generalized project contributions
 - **WHEN** a visitor reads the junior developer contribution
