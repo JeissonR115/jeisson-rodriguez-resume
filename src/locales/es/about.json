@@ -1,8 +1,8 @@
 {
     "title": "Sobre mí",
-    "role": "Analista Programador · Ingeniero de Software",
+    "role": "Desarrollador de Software",
     "available": "Disponible para trabajar",
-    "summary": "Desarrollo software con foco en frontend (React, TypeScript) y bases sólidas en backend (.NET, SQL Server). Me importa el código limpio, la organización y entender cómo funcionan las cosas — no solo usarlas.",
+    "summary": "Desarrollador de software en Bogotá, egresado de Ingeniería en Desarrollo de Software (diploma en trámite). Tengo un año de experiencia como desarrollador junior con React, TypeScript, C#/.NET 8 y SQL Server, y seis meses como analista de soporte. Busco roles junior de frontend (React/TypeScript) o backend con C#/.NET. En Mectronics contribuí al desarrollo de componentes reutilizables, una vista de seguimiento de flota y endpoints de consulta.",
     "highlights": {
         "title": "En qué destaco",
         "items": [

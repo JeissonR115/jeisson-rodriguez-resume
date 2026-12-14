@@ -1,8 +1,8 @@
 {
     "title": "About me",
-    "role": "Analyst Programmer · Software Engineer",
+    "role": "Software Developer",
     "available": "Available for work",
-    "summary": "I build software focused on frontend (React, TypeScript) with solid backend foundations (.NET, SQL Server). I care about clean code, good organization and understanding how things work — not just using them.",
+    "summary": "Software developer in Bogotá and a graduate of Software Development Engineering (diploma in process). I have one year of experience as a junior developer with React, TypeScript, C#/.NET 8, and SQL Server, plus six months as a support analyst. I am seeking junior frontend (React/TypeScript) or C#/.NET backend roles. At Mectronics, I contributed reusable components, a fleet-tracking view, and query endpoints.",
     "highlights": {
         "title": "What I'm good at",
         "items": [
