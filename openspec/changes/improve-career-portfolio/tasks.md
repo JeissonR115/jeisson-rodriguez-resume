@@ -7,7 +7,7 @@
 
 ## 2. Project showcase
 
-- [ ] 2.1 Remove the self-referential Portfolio project card and move its corrected GitHub source link to a localized “About this site” section; show OpenGarageFlow first and Keepy Uppy second. Describe only verified OpenGarageFlow behavior, state that it is early-stage with no demo, and mark unconfirmed personal project roles `[PENDIENTE]`. Verify both project-page locales, card order, source URLs, and absence of an OpenGarageFlow demo action. Commit separately, e.g. `💼 Curate project evidence`.
+- [x] 2.1 Remove the self-referential Portfolio project card and move its corrected GitHub source link to a localized “About this site” section; show OpenGarageFlow first and Keepy Uppy second. Describe only verified OpenGarageFlow behavior, state that it is early-stage with no demo, and mark unconfirmed personal project roles `[PENDIENTE]`. Verify both project-page locales, card order, source URLs, and absence of an OpenGarageFlow demo action. Commit separately, e.g. `💼 Curate project evidence`.
 
 ## 3. Credentials and skills
 

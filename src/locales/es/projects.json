@@ -4,24 +4,25 @@
     "countLabel": "proyectos",
     "actions": {
         "demo": "Jugar en el navegador",
-        "source": "Ver en GitHub"
+        "source": "Ver en GitHub",
+        "role": "Mi rol",
+        "demoUnavailable": "Demo en vivo no disponible por ahora"
+    },
+    "site": {
+        "title": "Sobre este sitio",
+        "description": "Portafolio personal construido con React, TypeScript y SCSS.",
+        "source": "Ver el código fuente"
     },
     "items": {
-        "portfolio": {
-            "name": "Portfolio",
-            "description": "Sitio personal construido con React y TypeScript."
-        },
-        "api-rest": {
-            "name": "API REST",
-            "description": "API con arquitectura limpia en .NET y SQL Server."
+        "open-garage-flow": {
+            "name": "OpenGarageFlow",
+            "description": "Busca ayudar a los talleres automotrices a organizar su operación. En su etapa temprana, permite registrar una empresa, iniciar sesión, usar el contexto del espacio de trabajo y agregar integrantes al equipo.",
+            "role": "[PENDIENTE: confirmar mi rol en OpenGarageFlow]"
         },
         "keepy-uppy": {
             "name": "Keepy Uppy",
-            "description": "Un juego local de globos creado con Godot 4. Enfréntate a un bot o reta a alguien en el mismo teclado. Prueba la versión web; se recomienda jugar de a dos mientras se optimiza el uso de CPU en el navegador."
-        },
-        "open-garage-flow": {
-            "name": "OpenGarageFlow",
-            "description": "Plataforma open source para la gestión de talleres automotrices, en una etapa temprana de desarrollo y construida con Next.js, NestJS, Prisma y PostgreSQL. Busca reunir la gestión de clientes, vehículos, órdenes de trabajo, inventario y equipo. Revisa el repositorio o ejecútala localmente."
+            "description": "Juego local creado con Godot 4 para jugar contra un bot o con otra persona en el mismo teclado. Tiene una demo web disponible.",
+            "role": "[PENDIENTE: confirmar mi rol en Keepy Uppy]"
         }
     }
 }
