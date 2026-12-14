@@ -177,6 +177,32 @@
         gap: $space-xs;
     }
 
+    &__role,
+    &__demo-status {
+        flex: none;
+    }
+
+    &__demo-status {
+        font-size: $font-size-sm;
+    }
+
+    &__about-site {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: $space-sm;
+        margin-top: $space-xxl;
+
+        h2,
+        p {
+            margin: 0;
+        }
+
+        p {
+            color: $text;
+        }
+    }
+
     @media (max-width: 768px) {
         &__grid {
             grid-template-columns: 1fr;

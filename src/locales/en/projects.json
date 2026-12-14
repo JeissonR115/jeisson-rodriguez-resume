@@ -4,24 +4,25 @@
     "countLabel": "projects",
     "actions": {
         "demo": "Play in browser",
-        "source": "View on GitHub"
+        "source": "View on GitHub",
+        "role": "My role",
+        "demoUnavailable": "No live demo available yet"
+    },
+    "site": {
+        "title": "About this site",
+        "description": "Personal portfolio built with React, TypeScript, and SCSS.",
+        "source": "View the source code"
     },
     "items": {
-        "portfolio": {
-            "name": "Portfolio",
-            "description": "Personal website built with React and TypeScript."
-        },
-        "api-rest": {
-            "name": "API REST",
-            "description": "API with clean architecture in .NET and SQL Server."
+        "open-garage-flow": {
+            "name": "OpenGarageFlow",
+            "description": "Aims to help automotive workshops organize their operations. In its early stage, it supports company registration, sign-in, workspace context, and adding team members.",
+            "role": "[PENDING: confirm my role in OpenGarageFlow]"
         },
         "keepy-uppy": {
             "name": "Keepy Uppy",
-            "description": "A local balloon game built with Godot 4. Play against a bot or challenge a friend on the same keyboard. Try the browser version; two-player play is recommended while web CPU usage is being optimized."
-        },
-        "open-garage-flow": {
-            "name": "OpenGarageFlow",
-            "description": "An open-source automotive workshop management platform in early development, built with Next.js, NestJS, Prisma, and PostgreSQL. It aims to bring customer, vehicle, work-order, inventory, and team workflows together. Explore the repository or run it locally."
+            "description": "A local game built with Godot 4 to play against a bot or another person on the same keyboard. A web demo is available.",
+            "role": "[PENDING: confirm my role in Keepy Uppy]"
         }
     }
 }

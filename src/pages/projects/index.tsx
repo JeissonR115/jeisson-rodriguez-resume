@@ -24,8 +24,7 @@ function Projects() {
                     <h1>{t('title')}</h1>
                 </div>
                 <span className="projects__count">
-                    {String(projects.length).padStart(2, '0')}{' '}
-                    {t('countLabel')}
+                    {String(projects.length).padStart(2, '0')} {t('countLabel')}
                 </span>
             </header>
 
@@ -65,11 +64,20 @@ function Projects() {
                             <div className="projects__body">
                                 <h2>{name}</h2>
                                 <p>{t(`items.${pid}.description`)}</p>
+                                <p className="projects__role">
+                                    <strong>{t('actions.role')}:</strong>{' '}
+                                    {t(`items.${pid}.role`)}
+                                </p>
                                 <div className="projects__tech">
                                     {project.tech.map((tech) => (
                                         <Tag key={tech} label={tech} />
                                     ))}
                                 </div>
+                                {!project.demoUrl && (
+                                    <p className="projects__demo-status">
+                                        {t('actions.demoUnavailable')}
+                                    </p>
+                                )}
                                 <div className="projects__footer">
                                     <div className="projects__actions">
                                         {project.demoUrl && (
@@ -77,7 +85,7 @@ function Projects() {
                                                 as="a"
                                                 href={project.demoUrl}
                                                 target="_blank"
-                                                rel="noreferrer"
+                                                rel="noopener noreferrer"
                                                 variant="ghost"
                                                 size="sm"
                                             >
@@ -88,7 +96,7 @@ function Projects() {
                                             as="a"
                                             href={project.href}
                                             target="_blank"
-                                            rel="noreferrer"
+                                            rel="noopener noreferrer"
                                             variant="ghost"
                                             size="sm"
                                         >
@@ -101,6 +109,24 @@ function Projects() {
                     );
                 })}
             </div>
+
+            <section
+                className="projects__about-site"
+                aria-labelledby="projects-about-site-title"
+            >
+                <h2 id="projects-about-site-title">{t('site.title')}</h2>
+                <p>{t('site.description')}</p>
+                <Button
+                    as="a"
+                    href={projectsData.siteSource}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    variant="secondary"
+                    size="sm"
+                >
+                    {t('site.source')}
+                </Button>
+            </section>
         </section>
     );
 }

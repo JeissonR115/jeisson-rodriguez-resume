@@ -1,11 +1,17 @@
 {
+    "siteSource": "https://github.com/JeissonR115/jeisson-rodriguez-resume",
     "items": [
         {
-            "id": "portfolio",
-            "tech": ["React", "TypeScript", "SCSS"],
-            "href": "https://github.com/jeisson-rodriguez/portfolio",
+            "id": "open-garage-flow",
+            "tech": ["Next.js", "NestJS", "Prisma", "PostgreSQL"],
+            "href": "https://github.com/JeissonR115/OpenGarageFlow",
             "demoUrl": null,
-            "images": [],
+            "images": [
+                "open-garage-flow/home-page.png",
+                "open-garage-flow/swagger-1.png",
+                "open-garage-flow/swagger-2.png",
+                "open-garage-flow/team-member-add.png"
+            ],
             "videos": []
         },
         {
@@ -22,19 +28,6 @@
                 "keepy-uppy/gameplay.mp4",
                 "keepy-uppy/node-system-demo.mp4"
             ]
-        },
-        {
-            "id": "open-garage-flow",
-            "tech": ["Next.js", "NestJS", "Prisma", "PostgreSQL"],
-            "href": "https://github.com/JeissonR115/OpenGarageFlow",
-            "demoUrl": null,
-            "images": [
-                "open-garage-flow/home-page.png",
-                "open-garage-flow/swagger-1.png",
-                "open-garage-flow/swagger-2.png",
-                "open-garage-flow/team-member-add.png"
-            ],
-            "videos": []
         }
     ]
 }
