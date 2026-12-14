@@ -2,13 +2,21 @@
     "title": "Experiencia",
     "present": "Presente",
     "items": {
-        "mectronics": {
-            "role": "Desarrollador de Software",
-            "description": "Participación en proyectos de desarrollo y mantenimiento de aplicaciones web. Trabajo con tecnologías como React, TypeScript, .NET y SQL Server. Apoyo en la implementación de nuevas funcionalidades, corrección de errores y optimización de procesos relacionados con inventario y compras.",
-            "worksTitle": "Projectos",
+        "mectronics-support": {
+            "role": "[PENDIENTE: confirmar nombre del primer cargo]",
+            "description": "Experiencia en análisis y atención de solicitudes de soporte técnico.",
+            "worksTitle": "Alcance general",
             "works": [
-                "Aplicación web y móvil para gestión de inventario y control de flotas",
-                "Aplicación para gestión de procesos judiciales en concesionarios"
+                "Análisis y seguimiento de solicitudes de soporte"
+            ]
+        },
+        "mectronics-developer": {
+            "role": "Desarrollador Junior",
+            "description": "Contribuí al desarrollo y mantenimiento de aplicaciones empresariales con React, TypeScript, C#/.NET 8 y SQL Server. En un tablero de monitoreo de flota, desarrollé componentes reutilizables y una vista de seguimiento en tiempo real; también trabajé en endpoints para consultar información general y el detalle de unidades.",
+            "worksTitle": "Aportes generales",
+            "works": [
+                "Componentes de interfaz reutilizables, como modales, botones y selectores de fecha y hora",
+                "Pantalla web de seguimiento de flota y endpoints de consulta, descritos sin información interna"
             ]
         },
         "ambidata-pia": {

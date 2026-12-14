@@ -13,7 +13,7 @@
             "id": "software-engineering",
             "institution": "UNINPAHU",
             "start": "2022",
-            "end": null
+            "end": "[PENDIENTE: fecha de egreso]"
         }
     ],
     "certifications": [
@@ -22,10 +22,16 @@
     ],
     "experience": [
         {
-            "id": "mectronics",
-            "company": "Mectronics",
+            "id": "mectronics-support",
+            "company": "Mectronics S.A.",
             "start": "2024-12",
-            "end": null
+            "end": "2025-06"
+        },
+        {
+            "id": "mectronics-developer",
+            "company": "Mectronics S.A.",
+            "start": "2025-06",
+            "end": "2026-07"
         },
         {
             "id": "ambidata-pia",

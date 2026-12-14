@@ -2,13 +2,21 @@
     "title": "Experience",
     "present": "Present",
     "items": {
-        "mectronics": {
-            "role": "Software Developer",
-            "description": "Participated in the development and maintenance of web applications. Worked with technologies such as React, TypeScript, .NET, and SQL Server. Contributed to implementing new features, fixing bugs, and optimizing processes related to inventory and purchasing.",
-            "worksTitle": "Projects",
+        "mectronics-support": {
+            "role": "[PENDING: confirm official title of first role]",
+            "description": "Experience analyzing and responding to technical support requests.",
+            "worksTitle": "General scope",
             "works": [
-                "Web and mobile application for inventory management and fleet control",
-                "Application for managing judicial processes in concession companies"
+                "Analysis and follow-up of support requests"
+            ]
+        },
+        "mectronics-developer": {
+            "role": "Junior Developer",
+            "description": "Contributed to the development and maintenance of business applications with React, TypeScript, C#/.NET 8, and SQL Server. For a fleet-monitoring dashboard, developed reusable components and a real-time tracking view; also worked on endpoints for general queries and unit details.",
+            "worksTitle": "General contributions",
+            "works": [
+                "Reusable interface components, including modals, buttons, and date-time pickers",
+                "A fleet-tracking web screen and query endpoints, described without internal information"
             ]
         },
         "ambidata-pia": {
