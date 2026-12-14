@@ -19,7 +19,9 @@ export function EducationSection() {
             <h2>{t('title')}</h2>
             {profile.education.map((edu) => (
                 <div key={edu.id} className="education__item">
-                    <h3>{t(`degrees.${edu.id as EducationDegreeId}.degree`)}</h3>
+                    <h3>
+                        {t(`degrees.${edu.id as EducationDegreeId}.degree`)}
+                    </h3>
                     <p className="education__institution">{edu.institution}</p>
                     <p className="education__period">
                         {edu.start} — {edu.end ?? t('present')}
@@ -32,11 +34,40 @@ export function EducationSection() {
                 {profile.certifications.map((cert) => (
                     <div key={cert.id} className="education__item">
                         <h3>
-                            {t(`certifications.${cert.id as CertificationId}.name`)}
+                            {cert.url ? (
+                                <a
+                                    href={cert.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    {t(
+                                        `certifications.${cert.id as CertificationId}.name`,
+                                    )}
+                                </a>
+                            ) : (
+                                t(
+                                    `certifications.${cert.id as CertificationId}.name`,
+                                )
+                            )}
                         </h3>
-                        <p className="education__period">
-                            {cert.start} — {cert.end}
+                        <p className="education__institution">
+                            {t('certificationLabels.issuer')}:{' '}
+                            {t(
+                                `certifications.${cert.id as CertificationId}.issuer`,
+                            )}
                         </p>
+                        <p className="education__period">
+                            {t('certificationLabels.date')}:{' '}
+                            {t(
+                                `certifications.${cert.id as CertificationId}.date`,
+                            )}
+                        </p>
+                        {!cert.url && (
+                            <p className="education__period">
+                                {t('certificationLabels.link')}:{' '}
+                                {t('certificationLabels.linkPending')}
+                            </p>
+                        )}
                     </div>
                 ))}
             </div>

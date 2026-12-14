@@ -7,7 +7,8 @@ import './skillsSection.scss';
 
 type SkillsT = AppResources['skills'];
 type SkillCategoryId = keyof SkillsT['technical']['categories'];
-type SkillItem = { name: string; score: number };
+type SkillEvidenceId = keyof SkillsT['technical']['evidence'];
+type SkillItem = { name: string; evidence: SkillEvidenceId };
 
 export function SkillsSection() {
     const { t } = useTranslation('skills');
@@ -17,8 +18,6 @@ export function SkillsSection() {
         SkillItem[],
     ][];
     type SoftSkillId = keyof SkillsT['soft']['items'];
-
-    const { maxScore } = skillsData;
 
     return (
         <section className="skills container">
@@ -36,17 +35,11 @@ export function SkillsSection() {
                                         <span className="skills__item-name">
                                             {skill.name}
                                         </span>
-                                        <span className="skills__item-score">
-                                            {skill.score}/{maxScore}
+                                        <span className="skills__item-evidence">
+                                            {t(
+                                                `technical.evidence.${skill.evidence}`,
+                                            )}
                                         </span>
-                                    </div>
-                                    <div className="skills__bar">
-                                        <div
-                                            className="skills__bar-fill"
-                                            style={{
-                                                width: `${(skill.score / maxScore) * 100}%`,
-                                            }}
-                                        />
                                     </div>
                                 </div>
                             ))}

@@ -11,7 +11,7 @@
 
 ## 3. Credentials and skills
 
-- [ ] 3.1 Replace the generic certificate entries with the supplied Certiport, Drive-file, and Platzi credentials, grouped JavaScript/React first; add mobile-development training and Node.js/Express with missing links marked `[PENDIENTE]`. Localize names and use `target="_blank"` with `rel="noopener noreferrer"` for available links. Replace numeric skill scores with localized evidence-context labels and retain four existing soft skills. Verify the rendered ES/EN lists, link attributes, and `pnpm build`. Commit separately, e.g. `📜 Add credential evidence`.
+- [x] 3.1 Replace the generic certificate entries with the supplied Certiport, Drive-file, and Platzi credentials, grouped JavaScript/React first; add mobile-development training and Node.js/Express with missing links marked `[PENDIENTE]`. Localize names and use `target="_blank"` with `rel="noopener noreferrer"` for available links. Replace numeric skill scores with localized evidence-context labels and retain four existing soft skills. Verify the rendered ES/EN lists, link attributes, and `pnpm build`. Commit separately, e.g. `📜 Add credential evidence`.
 
 ## 4. Metadata and accessibility
 
