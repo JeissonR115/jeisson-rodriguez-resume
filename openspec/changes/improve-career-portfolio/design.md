@@ -31,7 +31,7 @@ Extend `src/data/profile.json`, `src/data/projects.json`, and `src/data/skills.j
 
 Represent experience as separate entries:
 
-- Mectronics support/practicum: December 2024–June 2025; official title remains `[PENDIENTE: confirmar nombre del primer cargo]`.
+- Mectronics Practicante (intern): December 2024–June 2025.
 - Mectronics junior developer: June 2025–July 2026; describe the generalized fleet-monitoring dashboard, reusable UI components, and related query/API work without confidential names or unprovided impact figures.
 - Software-development engineering: graduated, diploma in process; graduation date remains `[PENDIENTE: fecha de egreso]` and must not render as “Present”.
 

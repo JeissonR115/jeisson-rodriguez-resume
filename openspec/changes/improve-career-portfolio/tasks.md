@@ -2,7 +2,7 @@
 
 ## 1. Career record and positioning
 
-- [x] 1.1 Update the profile, education, and ES/EN experience data to show Mectronics S.A. support/practicum (Dec 2024–Jun 2025) and junior developer (Jun 2025–Jul 2026) as separate entries; mark the first official title and graduation date `[PENDIENTE]`, state graduate/diploma-in-process status, and use only generalized, non-confidential contribution details. Verify both About locales and `pnpm build`. Commit this task separately with a Gitmoji message, e.g. `📝 Clarify career history`.
+- [x] 1.1 Update the profile, education, and ES/EN experience data to show Mectronics S.A. Practicante (Dec 2024–Jun 2025) and junior developer (Jun 2025–Jul 2026) as separate entries; keep only the graduation date `[PENDIENTE]`, state graduate/diploma-in-process status, and use only generalized, non-confidential contribution details. Verify both About locales and `pnpm build`. Commit this task separately with a Gitmoji message, e.g. `📝 Clarify career history`.
 - [x] 1.2 Replace generic Home/About copy in both locales with the supplied role focus and stack; add the email contact action and a disabled localized CV control while the PDF is missing; update LinkedIn to the supplied canonical URL. Verify the visible controls and their destinations in Spanish and English, with no CV link to a missing file. Commit separately, e.g. `✨ Clarify portfolio positioning`.
 
 ## 2. Project showcase
