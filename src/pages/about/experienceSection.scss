@@ -36,7 +36,8 @@
 
         &--active {
             border-color: $color-primary;
-            box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary) 16%, transparent);
+            box-shadow: 0 0 0 4px
+                color-mix(in srgb, var(--color-primary) 16%, transparent);
         }
     }
 
@@ -44,7 +45,8 @@
         padding: 22px $space-lg;
         border-radius: 14px;
         background: $bg-elevated;
-        border: 1px solid color-mix(in srgb, var(--color-text-strong) 9%, transparent);
+        border: 1px solid
+            color-mix(in srgb, var(--color-text-strong) 9%, transparent);
         transition: border-color $transition-fast;
 
         &:hover {
@@ -59,6 +61,7 @@
         gap: $space-md;
         flex-wrap: wrap;
 
+        h2,
         h3 {
             margin: 0;
             font-size: 1.15rem;
@@ -72,13 +75,21 @@
         font-size: $font-size-sm;
         padding: 3px 10px;
         border-radius: 100px;
-        background: color-mix(in srgb, var(--color-text-strong) 8%, transparent);
+        background: color-mix(
+            in srgb,
+            var(--color-text-strong) 8%,
+            transparent
+        );
         color: $text;
         white-space: nowrap;
         flex-shrink: 0;
 
         &--current {
-            background: color-mix(in srgb, var(--color-primary) 14%, transparent);
+            background: color-mix(
+                in srgb,
+                var(--color-primary) 14%,
+                transparent
+            );
             color: $color-primary;
         }
     }

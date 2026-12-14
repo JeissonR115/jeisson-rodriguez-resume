@@ -17,6 +17,9 @@ function Header() {
     const navLinks = [
         { to: '/', label: t('home') },
         { to: '/about', label: t('about') },
+        { to: '/experience', label: t('experience') },
+        { to: '/education', label: t('education') },
+        { to: '/skills', label: t('skills') },
         { to: '/projects', label: t('projects') },
     ] as const;
     const languages = Object.keys(i18n.options.resources!) as Language[];

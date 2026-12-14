@@ -11,5 +11,22 @@
             "Código limpio y bien estructurado",
             "Integración frontend-backend"
         ]
+    },
+    "sectionLinks": {
+        "title": "Explora mi perfil",
+        "items": {
+            "experience": {
+                "title": "Experiencia",
+                "description": "Experiencia profesional y aportes en proyectos."
+            },
+            "education": {
+                "title": "Educación y certificados",
+                "description": "Formación académica, certificados e idiomas."
+            },
+            "skills": {
+                "title": "Habilidades",
+                "description": "Tecnologías, herramientas y habilidades interpersonales."
+            }
+        }
     }
 }

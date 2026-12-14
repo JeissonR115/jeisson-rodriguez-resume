@@ -10,8 +10,11 @@ type SkillCategoryId = keyof SkillsT['technical']['categories'];
 type SkillEvidenceId = keyof SkillsT['technical']['evidence'];
 type SkillItem = { name: string; evidence: SkillEvidenceId };
 
-export function SkillsSection() {
+export function SkillsSection({ pageTitle = false }: { pageTitle?: boolean }) {
     const { t } = useTranslation('skills');
+    const SectionHeading = pageTitle ? 'h1' : 'h2';
+    const SubsectionHeading = pageTitle ? 'h2' : 'h3';
+    const CategoryHeading = pageTitle ? 'h3' : 'h4';
 
     const skillEntries = typedEntries(skillsData.technical) as [
         SkillCategoryId,
@@ -21,13 +24,17 @@ export function SkillsSection() {
 
     return (
         <section className="skills container">
-            <h2>{t('title')}</h2>
+            <SectionHeading>{t('title')}</SectionHeading>
 
-            <h3>{t('technical.title')}</h3>
+            <SubsectionHeading className="skills__section-title">
+                {t('technical.title')}
+            </SubsectionHeading>
             <div className="skills__grid">
                 {skillEntries.map(([category, items]) => (
                     <div key={String(category)} className="skills__group">
-                        <h4>{t(`technical.categories.${category}`)}</h4>
+                        <CategoryHeading className="skills__group-title">
+                            {t(`technical.categories.${category}`)}
+                        </CategoryHeading>
                         <div className="skills__list">
                             {items.map((skill) => (
                                 <div key={skill.name} className="skills__item">
@@ -48,7 +55,9 @@ export function SkillsSection() {
                 ))}
             </div>
 
-            <h3>{t('soft.title')}</h3>
+            <SubsectionHeading className="skills__section-title">
+                {t('soft.title')}
+            </SubsectionHeading>
             <div className="skills__tags">
                 {skillsData.softSkills.map((skill) => (
                     <Tag
