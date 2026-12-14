@@ -1,118 +1,71 @@
-# CV Personal - React + TypeScript
+# Jeisson Rodríguez — Portafolio de desarrollador de software
+
 [English](README.md)
----
 
-Portafolio web personal desarrollado con React, TypeScript y Vite, enfocado en rendimiento, escalabilidad y arquitectura limpia.
-Soporta múltiples idiomas y temas mediante archivos de configuración JSON.
+Portafolio personal desarrollado con React, TypeScript, Vite y SCSS. Presenta
+mi experiencia, proyectos, habilidades y educación en español e inglés, con
+temas claro y oscuro.
 
----
+**Sitio publicado:** [jeissonr115.github.io/jeisson-rodriguez-resume](https://jeissonr115.github.io/jeisson-rodriguez-resume/)
 
 ## Tecnologías
 
-- React
+- React 19 y TypeScript
 - Vite
-- TypeScript
+- React Router con rutas basadas en hash
+- i18next y react-i18next
 - SCSS
-- Prettier + ESLint
 
----
+## Estructura del proyecto
 
-## Estructura del Proyecto
-```
+```text
 src/
-├── assets/           # Archivos estáticos (imágenes, iconos)
-├── components/       # Componentes UI reutilizables
-├── config/           # Configuración global
-│   ├── pages/        # Textos por página (home.json, ...)
-│   ├── navigation.json
-│   ├── projects.json
-│   └── social.json
-├── context/          # Contextos globales
-│   ├── theme/        # ThemeContext, ThemeProvider, useTheme
-│   └── language/     # LanguageContext, LanguageProvider, useLanguage
-├── hooks/            # Hooks personalizados (usePageConfig, ...)
-├── pages/            # Páginas principales
-├── styles/           # SCSS global
-│   ├── base/
-│   ├── utilities/
-│   └── _variables.scss
-└── App.tsx
+├── components/
+│   ├── layout/       # Encabezado y pie del sitio
+│   └── ui/           # Botones, carrusel, modal, etiquetas y más
+├── context/theme/    # Proveedor y hook del tema
+├── data/             # Perfil, proyectos, habilidades y enlaces sociales
+├── i18n/             # Configuración y tipos de i18next
+├── locales/
+│   ├── en/           # Archivos de traducción en inglés
+│   └── es/           # Archivos de traducción en español
+├── pages/            # Páginas Inicio, Sobre mí y Proyectos
+├── router/           # Rutas HashRouter y lógica de transiciones
+├── services/
+│   ├── fab/          # Proveedor y portal del botón de acción flotante
+│   └── modal/        # Proveedor y portal de modales
+├── styles/           # Estilos globales, reset, tipografía y variables
+├── App.tsx           # Diseño compartido de las páginas
+└── main.tsx          # Punto de entrada y proveedores de la aplicación
+public/               # Recursos públicos, incluidos medios de proyectos
 ```
 
----
+Los datos factuales del portafolio están en `src/data/`; los textos traducidos
+de la interfaz están en los archivos correspondientes de `src/locales/en/` y
+`src/locales/es/`.
 
-## Estrategia Multi-idioma
+## Ejecutar localmente
 
-Los textos viven en `config/pages/` con la estructura `i18n` embebida:
-```json
-{
-  "hero": {
-    "i18n": {
-      "es": { "greeting": "Hola, soy" },
-      "en": { "greeting": "Hi, I'm" }
-    }
-  }
-}
-```
+Se requiere Node.js y pnpm.
 
-El hook `usePageConfig` resuelve automáticamente el idioma activo:
-```tsx
-const { hero, about } = usePageConfig(homeConfig);
-```
-
----
-
-## Temas
-
-El cambio de tema usa CSS variables + `data-theme` en el `<html>`:
-```scss
-:root { --color-bg: #ece7e5; }
-[data-theme='dark'] { --color-bg: #242426; }
-```
-
----
-
-## Primeros Pasos
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
----
+Vite muestra la dirección local al iniciar. Las rutas usan hashes; por
+ejemplo, `/#/about` y `/#/projects`.
 
-## Calidad de Código
+## Comandos
+
 ```bash
-npm run format   # Prettier
-npm run lint     # ESLint
+pnpm build      # Verifica tipos y crea la versión de producción en dist/
+pnpm preview    # Previsualiza localmente la versión de producción
+pnpm lint       # Ejecuta ESLint
+pnpm format     # Formatea el repositorio con Prettier
+pnpm deploy     # Compila y publica dist/ en GitHub Pages
 ```
 
----
-
-## Configuración de VS Code
-```json
-"editor.formatOnSave": true,
-"editor.codeActionsOnSave": {
-  "source.fixAll.eslint": true
-}
-```
-
----
-
-## Mejoras Futuras
-
-- Animaciones con Framer Motion
-- Mejoras de accesibilidad (a11y)
-- SEO con meta tags dinámicos
-- Despliegue en GitHub Pages o Vercel
-
----
-
-## Licencia
-
-MIT
-
----
-
-## Autor
-
-**Jeisson Rodriguez** — Desarrollador de Software
+El sitio está publicado en GitHub Pages. Los recursos de producción usan la
+ruta base `/jeisson-rodriguez-resume/`, configurada en `vite.config.ts`;
+el enrutamiento con hash mantiene la navegación compatible con GitHub Pages.

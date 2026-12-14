@@ -20,7 +20,7 @@
 
 ## 5. Documentation
 
-- [ ] 5.1 Rewrite the Spanish and English README files to describe the actual `src/data`, locale, provider, and HashRouter structure, current GitHub Pages deployment, and working `pnpm` commands. Verify the documented structure against the repository and run the documented build command. Commit separately, e.g. `📚 Refresh project documentation`.
+- [x] 5.1 Rewrite the Spanish and English README files to describe the actual `src/data`, locale, provider, and HashRouter structure, current GitHub Pages deployment, and working `pnpm` commands. Verify the documented structure against the repository and run the documented build command. Commit separately, e.g. `📚 Refresh project documentation`.
 
 ## 6. Integration verification
 
