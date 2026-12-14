@@ -6,7 +6,8 @@
         "quote": "He trabajado en frontend con React y TypeScript, y en backend con C#/.NET y SQL Server.",
         "tech": ["React", "TypeScript", "C#/.NET 8", "SQL Server"],
         "contact": "Contactar por correo",
-        "downloadCv": "Descargar CV (PDF pendiente)",
+        "downloadCv": "Ver y descargar CV",
+        "cvTitle": "Hoja de vida de Jeisson Rodríguez",
         "actions": [
             {
                 "label": "Conocer más sobre mí",

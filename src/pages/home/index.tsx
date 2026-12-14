@@ -1,4 +1,5 @@
 import Button from '@/components/ui/button';
+import { DocumentPreview } from '@/components/ui/documentPreview';
 import { isVariant } from '@/components/ui/button/button.utils';
 import Tag from '@/components/ui/tag';
 import profile from '@/data/profile.json';
@@ -15,6 +16,15 @@ function Home() {
 
     const actions = tHome('hero.actions', { returnObjects: true }) as Action[];
     const tech = tHome('hero.tech', { returnObjects: true }) as string[];
+    const cvUrl = `${import.meta.env.BASE_URL}jeisson-rodriguez-cv.pdf`;
+    const cvDocument = {
+        title: tHome('hero.cvTitle'),
+        thumbnailUrl: `${import.meta.env.BASE_URL}jeisson-rodriguez-cv-preview.png`,
+        previewUrl: `${cvUrl}#toolbar=0&navpanes=0`,
+        openUrl: cvUrl,
+        downloadUrl: cvUrl,
+        downloadFileName: 'jeisson-rodriguez-cv.pdf',
+    };
 
     return (
         <section className="hero container">
@@ -64,14 +74,11 @@ function Home() {
                     >
                         {tHome('hero.contact')}
                     </Button>
-                    <Button
-                        disabled
-                        size="md"
-                        variant="secondary"
-                        title={tHome('hero.downloadCv')}
-                    >
-                        {tHome('hero.downloadCv')}
-                    </Button>
+                    <DocumentPreview
+                        document={cvDocument}
+                        trigger="button"
+                        label={tHome('hero.downloadCv')}
+                    />
                 </div>
 
                 <div className="hero__tags">

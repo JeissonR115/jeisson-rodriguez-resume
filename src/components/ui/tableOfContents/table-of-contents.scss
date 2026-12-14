@@ -4,32 +4,54 @@
     top: calc(var(--header-height) + #{$space-lg});
     max-height: calc(100vh - var(--header-height) - #{$space-xl});
     overflow-y: auto;
+    overflow-x: hidden;
     align-self: flex-start;
-    min-width: 200px;
+    min-width: 0;
     max-width: 500px;
-    width: max-content;
+    width: 100%;
 }
 .toc-mobile {
     width: 70vw;
     max-width: 500px;
-    min-width: 200px;
+    min-width: 0;
+    overflow: hidden;
 }
 .toc {
     position: sticky;
     top: var(--header-height);
     max-height: calc(100vh - var(--header-height));
     overflow-y: auto;
+    overflow-x: hidden;
+    min-width: 0;
     padding: $space-md 0;
+
+    &__label {
+        display: block;
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
 
     &__list {
         list-style: none;
         display: flex;
         flex-direction: column;
         gap: $space-xs;
+        min-width: 0;
     }
 
     &__item {
         --level-indent: 0;
+        position: relative;
+        min-width: 0;
+        overflow: hidden;
+
+        &:focus-within {
+            overflow: visible;
+            z-index: $z-dropdown;
+        }
 
         &--h2 {
             --level-indent: 0;
@@ -43,8 +65,11 @@
 
         a {
             display: flex;
+            position: relative;
             align-items: center;
             align-content: center;
+            width: 100%;
+            min-width: 0;
 
             padding-left: calc(
                 #{$space-sm} + var(--level-indent) * #{$space-md}
@@ -64,6 +89,25 @@
                 color: $color-primary;
                 background: $accent-bg;
             }
+
+            &:focus-visible[title]::after {
+                content: attr(title);
+                position: absolute;
+                top: calc(100% + #{$space-xs});
+                left: 0;
+                z-index: $z-dropdown;
+                width: max-content;
+                max-width: 100%;
+                padding: $space-sm;
+                border: 1px solid $border;
+                border-radius: $radius-sm;
+                background: $bg-elevated;
+                color: $text-strong;
+                box-shadow: $shadow;
+                white-space: normal;
+                overflow-wrap: anywhere;
+                pointer-events: none;
+            }
         }
 
         &#{&}--active a {
@@ -71,6 +115,11 @@
             border-left-color: $color-primary;
             font-weight: $font-weight-medium;
         }
+    }
+
+    &__item > ul > &__item:last-child a:focus-visible::after {
+        top: auto;
+        bottom: calc(100% + #{$space-xs});
     }
 
     &__chevron {

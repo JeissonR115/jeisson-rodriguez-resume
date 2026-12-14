@@ -13,45 +13,69 @@
             "id": "software-engineering",
             "institution": "UNINPAHU",
             "start": "2022",
-            "end": "[PENDIENTE: fecha de egreso]"
+            "end": "2026-11"
         }
     ],
     "certifications": [
         {
-            "id": "its-javascript",
-            "url": "https://drive.google.com/file/d/1_dS7Szi374UVbLiykJmITsLi1y_vhRUe/view?usp=drive_link"
+            "id": "master-react",
+            "issuer": "Udemy",
+            "issuedAt": "2026-10-05",
+            "driveFileId": "1POvH-93-_z6IMkwfEETJwXQ4wubr-1KT"
         },
         {
             "id": "javascript-react",
-            "url": "https://drive.google.com/file/d/1Z-ir-TEyy632k2rxqT3FgUuSVWEg8P7x/view?usp=drive_link"
+            "issuer": "Fundación Carlos Slim / Capacítate para el Empleo",
+            "issuedAt": "2025-11-07",
+            "driveFileId": "1Z-ir-TEyy632k2rxqT3FgUuSVWEg8P7x"
         },
         {
             "id": "platzi-frontend-javascript",
-            "url": "https://platzi.com/p/JeissonR115/ruta/30065-ruta/diploma/detalle/"
+            "issuer": "Platzi",
+            "issuedAt": "2026-09-08",
+            "driveFileId": "1Zu2beFH8dfSBLMKc2SFogfX9fIs3g1d8"
         },
         {
-            "id": "platzi-react",
-            "url": "https://platzi.com/p/JeissonR115/ruta/7043-ruta/diploma/detalle/"
+            "id": "its-javascript",
+            "issuer": "Certiport / Pearson VUE",
+            "issuedAt": "2026-11-18",
+            "driveFileId": "1_dS7Szi374UVbLiykJmITsLi1y_vhRUe"
         },
         {
-            "id": "platzi-programming-foundations",
-            "url": "https://platzi.com/p/JeissonR115/ruta/7039-ruta/diploma/detalle/"
-        },
-        {
-            "id": "platzi-node-express",
-            "url": null
+            "id": "platzi-html-css-depth",
+            "issuer": "Platzi",
+            "issuedAt": "2023-07-11",
+            "driveFileId": "1CxZQXkD38r_ag4z0_rNQ5wqr4W243mXX"
         },
         {
             "id": "platzi-backend-java",
-            "url": "https://platzi.com/p/JeissonR115/ruta/30074-ruta/diploma/detalle/"
+            "issuer": "Platzi",
+            "issuedAt": "2026-10-06",
+            "driveFileId": "16p9IXKUM6yUXwPrwsw3GlGFD8QQvilKq"
+        },
+        {
+            "id": "platzi-programming-foundations",
+            "issuer": "Platzi",
+            "issuedAt": "2023-08-08",
+            "driveFileId": "1eiVtaYBAPpq7R-e3ejhzTlvrwz6Aq6kM"
+        },
+        {
+            "id": "platzi-logical-thinking",
+            "issuer": "Platzi",
+            "issuedAt": "2023-02-04",
+            "driveFileId": "1n56pbL6SJIOOX_QBZIMY60OcRbBH2DVc"
         },
         {
             "id": "mobile-development",
-            "url": null
+            "issuer": "Fundación Carlos Slim / Capacítate para el Empleo",
+            "issuedAt": "2025-11-07",
+            "driveFileId": "1iEBj-k6UfojqbjBAviVhhV2KB3B-_wo2"
         },
         {
             "id": "creative-industries-module-1",
-            "url": "https://drive.google.com/file/d/13_ABot6e2sfk2KxJ3u04hY3HjFrhYSNt/view?usp=drive_link"
+            "issuer": "MinTIC / Universidad Tecnológica de Pereira (Misión TIC 2022)",
+            "issuedAt": "2021-11-18",
+            "driveFileId": "13_ABot6e2sfk2KxJ3u04hY3HjFrhYSNt"
         }
     ],
     "experience": [

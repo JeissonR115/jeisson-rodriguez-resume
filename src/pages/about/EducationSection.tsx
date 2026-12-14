@@ -1,4 +1,5 @@
 import profile from '@/data/profile.json';
+import { DocumentPreview } from '@/components/ui/documentPreview';
 import Tag from '@/components/ui/tag';
 import type { AppResources } from '@/locales/types';
 import { useTranslation } from 'react-i18next';
@@ -11,8 +12,19 @@ type CertificationId = keyof EducationT['certifications'];
 type LanguageNameId = keyof EducationT['languages']['names'];
 type LanguageLevelId = keyof EducationT['languages']['levels'];
 
+function formatEducationDate(
+    date: string,
+    language: string,
+    options: Intl.DateTimeFormatOptions,
+) {
+    const [year, month, day] = date.split('-').map(Number);
+    return new Intl.DateTimeFormat(language, options).format(
+        new Date(year, month - 1, day || 1),
+    );
+}
+
 export function EducationSection() {
-    const { t } = useTranslation('education');
+    const { t, i18n } = useTranslation('education');
 
     return (
         <section className="education container">
@@ -24,52 +36,56 @@ export function EducationSection() {
                     </h3>
                     <p className="education__institution">{edu.institution}</p>
                     <p className="education__period">
-                        {edu.start} — {edu.end ?? t('present')}
+                        {edu.start} —{' '}
+                        {edu.end
+                            ? formatEducationDate(edu.end, i18n.language, {
+                                  month: 'long',
+                                  year: 'numeric',
+                              })
+                            : t('present')}
                     </p>
                 </div>
             ))}
 
             <h2>{t('certificationsTitle')}</h2>
             <div className="education__grid">
-                {profile.certifications.map((cert) => (
-                    <div key={cert.id} className="education__item">
-                        <h3>
-                            {cert.url ? (
-                                <a
-                                    href={cert.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    {t(
-                                        `certifications.${cert.id as CertificationId}.name`,
-                                    )}
-                                </a>
-                            ) : (
-                                t(
-                                    `certifications.${cert.id as CertificationId}.name`,
-                                )
-                            )}
-                        </h3>
-                        <p className="education__institution">
-                            {t('certificationLabels.issuer')}:{' '}
-                            {t(
-                                `certifications.${cert.id as CertificationId}.issuer`,
-                            )}
-                        </p>
-                        <p className="education__period">
-                            {t('certificationLabels.date')}:{' '}
-                            {t(
-                                `certifications.${cert.id as CertificationId}.date`,
-                            )}
-                        </p>
-                        {!cert.url && (
-                            <p className="education__period">
-                                {t('certificationLabels.link')}:{' '}
-                                {t('certificationLabels.linkPending')}
+                {profile.certifications.map((cert) => {
+                    const title = t(
+                        `certifications.${cert.id as CertificationId}.name`,
+                    );
+                    const driveUrl = `https://drive.google.com/file/d/${cert.driveFileId}`;
+
+                    return (
+                        <div key={cert.id} className="education__item">
+                            <DocumentPreview
+                                trigger="thumbnail"
+                                document={{
+                                    title,
+                                    thumbnailUrl: `https://drive.google.com/thumbnail?id=${cert.driveFileId}&sz=w640`,
+                                    previewUrl: `${driveUrl}/preview`,
+                                    openUrl: `${driveUrl}/view`,
+                                    downloadUrl: `https://drive.google.com/uc?export=download&id=${cert.driveFileId}`,
+                                }}
+                            />
+                            <h3>{title}</h3>
+                            <p className="education__institution">
+                                {t('certificationLabels.issuer')}: {cert.issuer}
                             </p>
-                        )}
-                    </div>
-                ))}
+                            <p className="education__period">
+                                {t('certificationLabels.date')}:{' '}
+                                {formatEducationDate(
+                                    cert.issuedAt,
+                                    i18n.language,
+                                    {
+                                        day: 'numeric',
+                                        month: 'long',
+                                        year: 'numeric',
+                                    },
+                                )}
+                            </p>
+                        </div>
+                    );
+                })}
             </div>
 
             <h2>{t('languages.title')}</h2>
