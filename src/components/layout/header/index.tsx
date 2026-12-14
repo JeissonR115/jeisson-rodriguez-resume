@@ -30,12 +30,31 @@ function Header() {
 
     return (
         <header className="header">
-            <nav className="header__nav container">
+            <nav className="header__nav container" aria-label={t('navigation')}>
                 <NavLink to="/" onClick={closeMenu}>
                     <Logo collapsed={menuOpen} />
                 </NavLink>
 
+                <Button
+                    className="header__hamburger"
+                    variant="ghost"
+                    size="sm"
+                    iconOnly
+                    icon={
+                        menuOpen ? (
+                            <X size={iconSizes.sm} />
+                        ) : (
+                            <Menu size={iconSizes.sm} />
+                        )
+                    }
+                    onClick={() => setMenuOpen((o) => !o)}
+                    aria-label={t(menuOpen ? 'closeMenu' : 'openMenu')}
+                    aria-controls="primary-navigation"
+                    aria-expanded={menuOpen}
+                />
+
                 <ul
+                    id="primary-navigation"
                     className={`header__links ${menuOpen ? 'header__links--open' : ''}`}
                 >
                     <li className="header__links-bracket header__links-bracket--open">
@@ -76,24 +95,9 @@ function Header() {
                             )
                         }
                         onClick={toggleTheme}
-                        aria-label={
-                            theme === 'dark' ? 'Light mode' : 'Dark mode'
-                        }
-                    />
-                    <Button
-                        className="header__hamburger"
-                        variant="ghost"
-                        size="sm"
-                        iconOnly
-                        icon={
-                            menuOpen ? (
-                                <X size={iconSizes.sm} />
-                            ) : (
-                                <Menu size={iconSizes.sm} />
-                            )
-                        }
-                        onClick={() => setMenuOpen((o) => !o)}
-                        aria-label="Menu"
+                        aria-label={t(
+                            theme === 'dark' ? 'lightTheme' : 'darkTheme',
+                        )}
                     />
                 </div>
             </nav>

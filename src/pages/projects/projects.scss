@@ -33,7 +33,7 @@
     &__count {
         font-family: $font-mono;
         font-size: $font-size-sm;
-        color: color-mix(in srgb, var(--color-text) 70%, transparent);
+        color: $text;
     }
 
     // ─── Grid ────────────────────────────────────
@@ -84,8 +84,8 @@
         font-family: $font-mono;
         font-size: $font-size-sm;
         font-weight: $font-weight-bold;
-        color: $color-primary;
-        background: color-mix(in srgb, var(--color-black) 50%, transparent);
+        color: var(--color-white);
+        background: rgba(11, 11, 12, 0.85);
         padding: 2px 8px;
         border-radius: $radius-sm;
     }

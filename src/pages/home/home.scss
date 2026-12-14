@@ -113,7 +113,7 @@
         border-left: 3px solid $color-primary;
         font-size: $font-size-md;
 
-        color: color-mix(in srgb, $accent-hover 70%, transparent);
+        color: $text;
         text-wrap: balance;
     }
 
@@ -216,10 +216,10 @@
         overflow-x: auto;
 
         .cm {
-            color: #6b7280;
+            color: #9ca3af;
         }
         .kw {
-            color: #f2441d;
+            color: #ff6f4f;
         }
         .ty {
             color: #7fb0ec;
@@ -270,7 +270,7 @@
             font-family: $font-mono;
             font-style: normal;
             font-size: 0.66rem;
-            color: color-mix(in srgb, var(--color-text) 70%, transparent);
+            color: $text;
         }
 
         &--dotnet {
@@ -330,7 +330,7 @@
                 var(--color-bg-secondary) 80%,
                 transparent
             );
-            color: #9cc1ff;
+            color: $text-strong;
         }
         &--amber {
             background: color-mix(
@@ -371,7 +371,7 @@
         }
 
         .hero__flow-mid {
-            color: var(--color-white);
+            color: $color-on-primary;
             background: $color-primary;
         }
 

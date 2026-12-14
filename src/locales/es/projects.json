@@ -13,6 +13,11 @@
         "description": "Portafolio personal construido con React, TypeScript y SCSS.",
         "source": "Ver el código fuente"
     },
+    "carousel": {
+        "previous": "Elemento anterior",
+        "next": "Elemento siguiente",
+        "goToSlide": "Mostrar elemento {{current}} de {{total}}"
+    },
     "items": {
         "open-garage-flow": {
             "name": "OpenGarageFlow",

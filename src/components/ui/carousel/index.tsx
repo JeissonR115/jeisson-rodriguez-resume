@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import './carousel.scss';
 
 type CarouselMedia =
@@ -12,6 +13,7 @@ type CarouselProps = {
 };
 
 function Carousel({ images, videos, alt }: CarouselProps) {
+    const { t } = useTranslation('projects');
     const [current, setCurrent] = useState(0);
     const media: CarouselMedia[] = [
         ...images.map((src): CarouselMedia => ({ type: 'image', src })),
@@ -52,12 +54,16 @@ function Carousel({ images, videos, alt }: CarouselProps) {
                     <button
                         className="carousel__btn carousel__btn--prev"
                         onClick={prev}
+                        aria-label={t('carousel.previous')}
+                        type="button"
                     >
                         ‹
                     </button>
                     <button
                         className="carousel__btn carousel__btn--next"
                         onClick={next}
+                        aria-label={t('carousel.next')}
+                        type="button"
                     >
                         ›
                     </button>
@@ -67,6 +73,14 @@ function Carousel({ images, videos, alt }: CarouselProps) {
                                 key={i}
                                 className={`carousel__dot ${i === current ? 'carousel__dot--active' : ''}`}
                                 onClick={() => setCurrent(i)}
+                                aria-label={t('carousel.goToSlide', {
+                                    current: i + 1,
+                                    total: media.length,
+                                })}
+                                aria-current={
+                                    i === current ? 'true' : undefined
+                                }
+                                type="button"
                             />
                         ))}
                     </div>

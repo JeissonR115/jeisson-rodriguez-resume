@@ -16,7 +16,7 @@
 ## 4. Metadata and accessibility
 
 - [x] 4.1 Add descriptive default title/description, canonical public URL, Open Graph and Twitter metadata; synchronize `document.documentElement.lang` and localized metadata with i18next. Keep social image `[PENDIENTE]` and omit its metadata URL until the asset exists. Verify metadata on initial Spanish load and after switching to English, without changing HashRouter or the GitHub Pages base path. Commit separately, e.g. `🔎 Add localized metadata`.
-- [ ] 4.2 Add one meaningful `h1` per route; localize the mobile-menu and carousel accessible names, expose menu expanded state, and ensure visible focus, keyboard operation, and WCAG AA text/control contrast in light and dark themes. Verify keyboard-only operation and contrast thresholds in both themes and locales. Commit separately, e.g. `♿ Improve accessible navigation`.
+- [x] 4.2 Add one meaningful `h1` per route; localize the mobile-menu and carousel accessible names, expose menu expanded state, and ensure visible focus, keyboard operation, and WCAG AA text/control contrast in light and dark themes. Verify keyboard-only operation and contrast thresholds in both themes and locales. Commit separately, e.g. `♿ Improve accessible navigation`.
 
 ## 5. Documentation
 

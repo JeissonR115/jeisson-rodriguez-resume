@@ -67,6 +67,11 @@
     @media (max-width: 768px) {
         &__hamburger {
             display: inline-flex;
+            order: 2;
+        }
+
+        &__actions {
+            order: 1;
         }
 
         &__links {
