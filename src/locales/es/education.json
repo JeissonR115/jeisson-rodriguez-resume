@@ -2,14 +2,63 @@
     "title": "Educación",
     "certificationsTitle": "Certificados & Cursos",
     "present": "Presente",
+    "certificationLabels": {
+        "issuer": "Entidad",
+        "date": "Fecha",
+        "link": "Enlace",
+        "linkPending": "[PENDIENTE: enlace al certificado]"
+    },
     "degrees": {
         "software-engineering": {
             "degree": "Egresado de Ingeniería en Desarrollo de Software — diploma en trámite"
         }
     },
     "certifications": {
-        "mision-tic": { "name": "Misión TIC" },
-        "platzi": { "name": "Platzi Cursos" }
+        "its-javascript": {
+            "name": "Especialista en Tecnología de la Información en JavaScript",
+            "issuer": "Certiport",
+            "date": "[PENDIENTE: fecha de emisión]"
+        },
+        "javascript-react": {
+            "name": "Desarrollador de JavaScript (React)",
+            "issuer": "[PENDIENTE: entidad emisora]",
+            "date": "[PENDIENTE: fecha de emisión]"
+        },
+        "platzi-frontend-javascript": {
+            "name": "Desarrollo Frontend con JavaScript",
+            "issuer": "Platzi",
+            "date": "[PENDIENTE: fecha de emisión]"
+        },
+        "platzi-react": {
+            "name": "Frontend con React.js",
+            "issuer": "Platzi",
+            "date": "[PENDIENTE: fecha de emisión]"
+        },
+        "platzi-programming-foundations": {
+            "name": "Fundamentos de Programación y Desarrollo Web",
+            "issuer": "Platzi",
+            "date": "[PENDIENTE: fecha de emisión]"
+        },
+        "platzi-node-express": {
+            "name": "Backend con Node.js y Express",
+            "issuer": "Platzi",
+            "date": "[PENDIENTE: fecha de emisión]"
+        },
+        "platzi-backend-java": {
+            "name": "Desarrollo Backend con Java",
+            "issuer": "Platzi",
+            "date": "[PENDIENTE: fecha de emisión]"
+        },
+        "mobile-development": {
+            "name": "Formación para el empleo — Desarrollo móvil",
+            "issuer": "[PENDIENTE: entidad emisora]",
+            "date": "nov 2025"
+        },
+        "creative-industries-module-1": {
+            "name": "Certificación Módulo 1 Industrias Creativas",
+            "issuer": "[PENDIENTE: entidad emisora]",
+            "date": "[PENDIENTE: fecha de emisión]"
+        }
     },
     "languages": {
         "title": "Idiomas",

@@ -2,14 +2,63 @@
     "title": "Education",
     "certificationsTitle": "Certificates & Courses",
     "present": "Present",
+    "certificationLabels": {
+        "issuer": "Issuer",
+        "date": "Date",
+        "link": "Link",
+        "linkPending": "[PENDING: certificate link]"
+    },
     "degrees": {
         "software-engineering": {
             "degree": "Software Development Engineering graduate — diploma in process"
         }
     },
     "certifications": {
-        "mision-tic": { "name": "Misión TIC" },
-        "platzi": { "name": "Platzi Courses" }
+        "its-javascript": {
+            "name": "Information Technology Specialist in JavaScript",
+            "issuer": "Certiport",
+            "date": "[PENDING: issue date]"
+        },
+        "javascript-react": {
+            "name": "JavaScript Developer (React)",
+            "issuer": "[PENDING: issuing organization]",
+            "date": "[PENDING: issue date]"
+        },
+        "platzi-frontend-javascript": {
+            "name": "Frontend Development with JavaScript",
+            "issuer": "Platzi",
+            "date": "[PENDING: issue date]"
+        },
+        "platzi-react": {
+            "name": "Frontend with React.js",
+            "issuer": "Platzi",
+            "date": "[PENDING: issue date]"
+        },
+        "platzi-programming-foundations": {
+            "name": "Programming and Web Development Fundamentals",
+            "issuer": "Platzi",
+            "date": "[PENDING: issue date]"
+        },
+        "platzi-node-express": {
+            "name": "Backend with Node.js and Express",
+            "issuer": "Platzi",
+            "date": "[PENDING: issue date]"
+        },
+        "platzi-backend-java": {
+            "name": "Backend Development with Java",
+            "issuer": "Platzi",
+            "date": "[PENDING: issue date]"
+        },
+        "mobile-development": {
+            "name": "Employment Training — Mobile Development",
+            "issuer": "[PENDING: issuing organization]",
+            "date": "Nov 2025"
+        },
+        "creative-industries-module-1": {
+            "name": "Creative Industries Module 1 Certification",
+            "issuer": "[PENDING: issuing organization]",
+            "date": "[PENDING: issue date]"
+        }
     },
     "languages": {
         "title": "Languages",
