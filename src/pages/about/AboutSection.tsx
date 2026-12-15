@@ -1,4 +1,5 @@
 import profile from '@/data/profile.json';
+import { CodeSymbol, DecorShape, SectionDivider } from '@/components/decor';
 import type { AppResources } from '@/locales/types';
 import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -70,20 +71,12 @@ export function AboutSection() {
 
                     <div className="about__visual-cube-stage">
                         <div className="about__visual-cube">
-                            <span className="about__visual-cube-face about__visual-cube-face--front">
-                                {'{ }'}
-                            </span>
-                            <span className="about__visual-cube-face about__visual-cube-face--back">
-                                01
-                            </span>
-                            <span className="about__visual-cube-face about__visual-cube-face--right">
-                                {'</>'}
-                            </span>
-                            <span className="about__visual-cube-face about__visual-cube-face--left">
-                                {'<>'}
-                            </span>
-                            <span className="about__visual-cube-face about__visual-cube-face--top" />
-                            <span className="about__visual-cube-face about__visual-cube-face--bottom" />
+                            <DecorShape
+                                variant="cube"
+                                size="lg"
+                                color="primary"
+                                animated
+                            />
                         </div>
                     </div>
 
@@ -164,7 +157,16 @@ export function AboutSection() {
                 </div>
             </div>
 
-            <h2>{t('highlights.title')}</h2>
+            <SectionDivider
+                variant="braces"
+                size="sm"
+                color="muted"
+                animated={false}
+            />
+            <h2 className="about__section-heading">
+                <CodeSymbol variant="braces" size="sm" color="primary" />
+                {t('highlights.title')}
+            </h2>
             <ul className="about__highlights">
                 {highlights.map((item, i) => (
                     <li key={item} className="about__highlight">
@@ -176,11 +178,22 @@ export function AboutSection() {
                 ))}
             </ul>
 
+            <SectionDivider
+                variant="comment"
+                size="sm"
+                color="muted"
+                animated={false}
+            />
             <nav
                 className="about__section-nav"
                 aria-label={t('sectionLinks.title')}
             >
                 <h2 className="about__section-nav-title">
+                    <CodeSymbol
+                        variant="paired-tags"
+                        size="sm"
+                        color="primary"
+                    />
                     {t('sectionLinks.title')}
                 </h2>
                 <div className="about__section-grid">

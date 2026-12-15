@@ -59,8 +59,6 @@
     }
 
     &__visual-cube-stage {
-        --cube-depth: clamp(48px, 17.8cqw, 75px);
-
         position: absolute;
         z-index: 1;
         inset: 0;
@@ -69,59 +67,20 @@
     }
 
     &__visual-cube {
+        --about-cube-scale: 2.083;
+
         position: absolute;
         top: 60.5%;
         left: 50%;
-        width: calc(var(--cube-depth) * 2);
-        aspect-ratio: 1;
-        transform-style: preserve-3d;
-        animation: about-cube-rotation 240s linear infinite;
-    }
+        transform: translate(-50%, -50%) scale(var(--about-cube-scale));
 
-    &__visual-cube-face {
-        position: absolute;
-        inset: 0;
-        display: grid;
-        place-items: center;
-        border: 1.5px solid color-mix(in srgb, $color-primary 65%, transparent);
-        backface-visibility: hidden;
-        box-shadow: inset 0 0 18px
-            color-mix(in srgb, $color-primary 12%, transparent);
-        font-family: $font-mono;
-        font-size: clamp(14px, 5cqw, 21px);
-        font-weight: $font-weight-bold;
-        color: $color-primary;
-    }
+        @media (max-width: 900px) {
+            --about-cube-scale: 1.68;
+        }
 
-    &__visual-cube-face--front {
-        background: color-mix(in srgb, $color-primary 8%, $bg-elevated);
-        font-size: clamp(20px, 7.5cqw, 32px);
-        transform: translateZ(var(--cube-depth));
-    }
-
-    &__visual-cube-face--back {
-        background: color-mix(in srgb, $color-primary 12%, $bg-elevated);
-        transform: rotateY(180deg) translateZ(var(--cube-depth));
-    }
-
-    &__visual-cube-face--right {
-        background: color-mix(in srgb, $color-primary 24%, $bg-elevated);
-        transform: rotateY(90deg) translateZ(var(--cube-depth));
-    }
-
-    &__visual-cube-face--left {
-        background: color-mix(in srgb, $color-primary 4%, $bg-elevated);
-        transform: rotateY(-90deg) translateZ(var(--cube-depth));
-    }
-
-    &__visual-cube-face--top {
-        background: color-mix(in srgb, $color-primary 30%, $bg-elevated);
-        transform: rotateX(90deg) translateZ(var(--cube-depth));
-    }
-
-    &__visual-cube-face--bottom {
-        background: color-mix(in srgb, $color-primary 16%, $bg-elevated);
-        transform: rotateX(-90deg) translateZ(var(--cube-depth));
+        @media (max-width: 640px) {
+            --about-cube-scale: 1.5;
+        }
     }
 
     &__visual-foreground {
@@ -233,6 +192,13 @@
         margin-top: $space-xxl;
     }
 
+    &__section-heading,
+    &__section-nav-title {
+        display: flex;
+        align-items: center;
+        gap: $space-sm;
+    }
+
     &__section-nav-title {
         margin-bottom: $space-md;
     }
@@ -335,21 +301,5 @@
     }
     50% {
         opacity: 0.4;
-    }
-}
-
-@keyframes about-cube-rotation {
-    from {
-        transform: translate(-50%, -50%) rotateX(-30deg) rotateY(-45deg);
-    }
-    to {
-        transform: translate(-50%, -50%) rotateX(-30deg) rotateY(315deg);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .about__visual-cube {
-        animation: none;
-        transform: translate(-50%, -50%) rotateX(-30deg) rotateY(-45deg);
     }
 }

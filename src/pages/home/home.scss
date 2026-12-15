@@ -7,30 +7,6 @@
     gap: $space-xxl;
     overflow: hidden;
 
-    // Subtle dotted grid that adapts to the active theme
-    &::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background-image: radial-gradient(
-            circle,
-            color-mix(in srgb, var(--color-text-strong) 8%, transparent) 1px,
-            transparent 1px
-        );
-        background-size: 28px 28px;
-        -webkit-mask-image: radial-gradient(
-            120% 120% at 50% 30%,
-            #000 35%,
-            transparent 80%
-        );
-        mask-image: radial-gradient(
-            120% 120% at 50% 30%,
-            #000 35%,
-            transparent 80%
-        );
-        pointer-events: none;
-    }
-
     // ─── Copy ──────────────────────────────────────
     &__content {
         position: relative;
@@ -155,6 +131,34 @@
         );
         filter: blur(40px);
         pointer-events: none;
+    }
+
+    &__ornaments {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        pointer-events: none;
+    }
+
+    &__ornament {
+        position: absolute;
+        display: block;
+        opacity: 0.42;
+
+        &--sphere {
+            top: 18%;
+            left: 8%;
+        }
+
+        &--ring {
+            top: 14%;
+            right: 12%;
+        }
+
+        &--pyramid {
+            right: 5%;
+            bottom: 20%;
+        }
     }
 
     // Editor card — intentionally always dark (editor motif)
@@ -394,6 +398,9 @@
 
     @media (max-width: 560px) {
         display: block;
+        &__ornaments {
+            display: none;
+        }
         &__chip {
             display: none;
         }

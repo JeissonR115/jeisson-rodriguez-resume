@@ -1,8 +1,11 @@
 import Button from '@/components/ui/button';
 import Carousel from '@/components/ui/carousel';
 import Tag from '@/components/ui/tag';
+import { CodeSymbol, ScoreDots, SectionDivider } from '@/components/decor';
 import projectsData from '@/data/projects.json';
 import type { AppResources } from '@/locales/types';
+import { useModal } from '@/services/modal/useModal';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import './projects.scss';
 
@@ -11,6 +14,10 @@ type ProjectId = keyof ProjectsT['items'];
 
 function Projects() {
     const { t } = useTranslation('projects');
+    const { openModal } = useModal();
+    const [carouselIndexes, setCarouselIndexes] = useState<
+        Record<string, number>
+    >({});
     const projects = projectsData.items;
 
     return (
@@ -21,7 +28,10 @@ function Projects() {
                         <span className="projects__eyebrow-line" />
                         {t('eyebrow')}
                     </span>
-                    <h1>{t('title')}</h1>
+                    <h1 className="projects__title">
+                        <CodeSymbol variant="paired-tags" size="sm" />
+                        {t('title')}
+                    </h1>
                 </div>
                 <span className="projects__count">
                     {String(projects.length).padStart(2, '0')} {t('countLabel')}
@@ -35,6 +45,13 @@ function Projects() {
                     const index = String(i + 1).padStart(2, '0');
                     const hasMedia =
                         project.images.length > 0 || project.videos.length > 0;
+                    const currentSlide = carouselIndexes[project.id] ?? 0;
+                    const updateCurrentSlide = (slide: number) => {
+                        setCarouselIndexes((indexes) => ({
+                            ...indexes,
+                            [project.id]: slide,
+                        }));
+                    };
 
                     return (
                         <article key={project.id} className="projects__card">
@@ -44,6 +61,10 @@ function Projects() {
                                         images={project.images}
                                         videos={project.videos}
                                         alt={name}
+                                        currentIndex={currentSlide}
+                                        onCurrentIndexChange={
+                                            updateCurrentSlide
+                                        }
                                     />
                                 ) : (
                                     <div
@@ -57,6 +78,58 @@ function Projects() {
                                             &lt;/&gt;
                                         </span>
                                     </div>
+                                )}
+                                {hasMedia ? (
+                                    <button
+                                        type="button"
+                                        className="projects__card-decoration"
+                                        aria-label={t('actions.expandGallery', {
+                                            project: name,
+                                        })}
+                                        onClick={() =>
+                                            openModal(
+                                                <div className="projects__gallery-modal">
+                                                    <Carousel
+                                                        images={project.images}
+                                                        videos={project.videos}
+                                                        alt={name}
+                                                        initialIndex={
+                                                            currentSlide
+                                                        }
+                                                        onCurrentIndexChange={
+                                                            updateCurrentSlide
+                                                        }
+                                                    />
+                                                </div>,
+                                                {
+                                                    title: t(
+                                                        'actions.galleryTitle',
+                                                        { project: name },
+                                                    ),
+                                                    closeLabel: t(
+                                                        'actions.closeGallery',
+                                                    ),
+                                                },
+                                            )
+                                        }
+                                    >
+                                        <ScoreDots
+                                            variant="cluster"
+                                            size="sm"
+                                            color="primary-light"
+                                        />
+                                    </button>
+                                ) : (
+                                    <span
+                                        className="projects__card-decoration"
+                                        aria-hidden="true"
+                                    >
+                                        <ScoreDots
+                                            variant="cluster"
+                                            size="sm"
+                                            color="primary-light"
+                                        />
+                                    </span>
                                 )}
                                 <span className="projects__index">{index}</span>
                             </div>
@@ -110,11 +183,20 @@ function Projects() {
                 })}
             </div>
 
+            <SectionDivider
+                variant="braces"
+                size="sm"
+                color="muted"
+                animated={false}
+            />
             <section
                 className="projects__about-site"
                 aria-labelledby="projects-about-site-title"
             >
-                <h2 id="projects-about-site-title">{t('site.title')}</h2>
+                <h2 id="projects-about-site-title">
+                    <CodeSymbol variant="braces" size="sm" />
+                    {t('site.title')}
+                </h2>
                 <p>{t('site.description')}</p>
                 <Button
                     as="a"
