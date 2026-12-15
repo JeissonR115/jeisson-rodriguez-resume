@@ -1,4 +1,5 @@
 import Button from '@/components/ui/button';
+import { DecorBackground, DecorShape } from '@/components/decor';
 import { DocumentPreview } from '@/components/ui/documentPreview';
 import { isVariant } from '@/components/ui/button/button.utils';
 import Tag from '@/components/ui/tag';
@@ -28,6 +29,8 @@ function Home() {
 
     return (
         <section className="hero container">
+            <DecorBackground variant="dots" animated parallax />
+
             {/* ─── Copy ─────────────────────────────── */}
             <div className="hero__content">
                 {profile.available && (
@@ -95,6 +98,33 @@ function Home() {
             {/* ─── Visual: composición tecnológica ──── */}
             <div className="hero__visual" aria-hidden>
                 <div className="hero__glow" />
+
+                <div className="hero__ornaments">
+                    <span className="hero__ornament hero__ornament--sphere">
+                        <DecorShape
+                            variant="wireframe-sphere"
+                            size="sm"
+                            color="primary-light"
+                            animated
+                        />
+                    </span>
+                    <span className="hero__ornament hero__ornament--ring">
+                        <DecorShape
+                            variant="ring"
+                            size="md"
+                            color="primary"
+                            animated
+                        />
+                    </span>
+                    <span className="hero__ornament hero__ornament--pyramid">
+                        <DecorShape
+                            variant="pyramid"
+                            size="sm"
+                            color="muted"
+                            animated
+                        />
+                    </span>
+                </div>
 
                 <div className="hero__code">
                     <div className="hero__code-bar">

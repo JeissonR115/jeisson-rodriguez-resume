@@ -4,6 +4,7 @@
     "present": "Presente",
     "certificationLabels": {
         "issuer": "Entidad",
+        "holder": "Titular",
         "date": "Fecha"
     },
     "documentPreview": {
@@ -51,7 +52,7 @@
             "name": "Desarrollo móvil en línea"
         },
         "creative-industries-module-1": {
-            "name": "Certificación Módulo 1 Industrias Creativas"
+            "name": "Módulo 1 del programa de Industrias Creativas (Misión TIC 2022)"
         }
     },
     "languages": {

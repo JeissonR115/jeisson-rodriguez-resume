@@ -1,6 +1,6 @@
-import profile from '@/data/profile.json';
 import { DocumentPreview } from '@/components/ui/documentPreview';
 import Tag from '@/components/ui/tag';
+import profile from '@/data/profile.json';
 import type { AppResources } from '@/locales/types';
 import { useTranslation } from 'react-i18next';
 import './educationSection.scss';
@@ -67,7 +67,7 @@ export function EducationSection({
                                 trigger="thumbnail"
                                 document={{
                                     title,
-                                    thumbnailUrl: `https://drive.google.com/thumbnail?id=${cert.driveFileId}&sz=w640`,
+                                    thumbnailUrl: `${import.meta.env.BASE_URL}certificates/${cert.id}.png`,
                                     previewUrl: `${driveUrl}/preview`,
                                     openUrl: `${driveUrl}/view`,
                                     downloadUrl: `https://drive.google.com/uc?export=download&id=${cert.driveFileId}`,
@@ -77,6 +77,12 @@ export function EducationSection({
                             <p className="education__institution">
                                 {t('certificationLabels.issuer')}: {cert.issuer}
                             </p>
+                            {'holder' in cert && (
+                                <p className="education__institution">
+                                    {t('certificationLabels.holder')}:{' '}
+                                    {cert.holder}
+                                </p>
+                            )}
                             <p className="education__period">
                                 {t('certificationLabels.date')}:{' '}
                                 {formatEducationDate(

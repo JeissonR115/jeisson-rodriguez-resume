@@ -6,7 +6,10 @@
         "demo": "Jugar en el navegador",
         "source": "Ver en GitHub",
         "role": "Mi rol",
-        "demoUnavailable": "Demo en vivo no disponible por ahora"
+        "demoUnavailable": "Demo en vivo no disponible por ahora",
+        "expandGallery": "Ampliar galería de {{project}}",
+        "galleryTitle": "Galería: {{project}}",
+        "closeGallery": "Cerrar galería"
     },
     "site": {
         "title": "Sobre este sitio",
