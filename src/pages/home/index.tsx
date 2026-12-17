@@ -1,9 +1,9 @@
-import Button from '@/components/ui/button';
 import { DecorBackground, DecorShape } from '@/components/decor';
-import { DocumentPreview } from '@/components/ui/documentPreview';
-import { isVariant } from '@/components/ui/button/button.utils';
 import { SkillMention } from '@/components/skills/SkillMention';
-import { SkillText } from '@/components/skills/SkillText';
+import SkillText from '@/components/skills/SkillText';
+import Button from '@/components/ui/button';
+import { isVariant } from '@/components/ui/button/button.utils';
+import { DocumentPreview } from '@/components/ui/documentPreview';
 import profile from '@/data/profile.json';
 import type { AppResources } from '@/locales/types';
 import { useTranslation } from 'react-i18next';
@@ -17,13 +17,6 @@ function Home() {
     const { t: tAbout } = useTranslation('about');
 
     const actions = tHome('hero.actions', { returnObjects: true }) as Action[];
-    const techSkillIds = [
-        'react',
-        'typescript',
-        'csharp',
-        'dotnet-8',
-        'sql-server',
-    ];
     const cvUrl = `${import.meta.env.BASE_URL}jeisson-rodriguez-cv.pdf`;
     const cvDocument = {
         title: tHome('hero.cvTitle'),
@@ -91,17 +84,6 @@ function Home() {
                         trigger="button"
                         label={tHome('hero.downloadCv')}
                     />
-                </div>
-
-                <div className="hero__tags">
-                    {techSkillIds.map((skillId, i) => (
-                        <SkillMention
-                            key={skillId}
-                            skillId={skillId}
-                            variant="tag"
-                            tone={i === 0 ? 'accent' : 'default'}
-                        />
-                    ))}
                 </div>
             </div>
 

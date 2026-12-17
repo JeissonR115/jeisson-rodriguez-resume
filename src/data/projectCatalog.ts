@@ -1,30 +1,39 @@
 import projectData from './projects.json';
-import { skillsById } from './skillCatalog';
-import type { LocalizedExample } from './careerRecords';
+import skillCatalog from './skillCatalog';
+import type CareerRecordTypes from './careerRecordTypes';
+import type ProjectRecordTypes from './projectRecordTypes';
+import type SkillTypes from './skillTypes';
 
-export type ProjectRecord = {
-    id: string;
-    titleKey: string;
-    skillIds: string[];
-    examples: Record<string, LocalizedExample | null>;
-    kind: 'project' | 'site';
-};
+const { skillsById } = skillCatalog;
+type SkillId = SkillTypes['SkillId'];
+type ProjectId = SkillTypes['ProjectId'];
+type SkillTranslationKey = SkillTypes['SkillTranslationKey'];
+type LocalizedExample = CareerRecordTypes['LocalizedExample'];
+type ProjectRecord = ProjectRecordTypes['ProjectRecord'];
 
-type ProjectItem = (typeof projectData.items)[number] & ProjectRecord;
+type ProjectItem = Omit<
+    (typeof projectData.items)[number],
+    'id' | 'skillIds'
+> &
+    ProjectRecord;
 
-function assertKnownSkills(skillIds: string[], recordId: string) {
-    for (const skillId of skillIds) {
-        if (!skillsById.has(skillId)) {
+function parseSkillIds(skillIds: string[], recordId: string): SkillId[] {
+    return skillIds.map((skillId) => {
+        const knownSkillId = [...skillsById.keys()].find(
+            (id) => id === skillId,
+        );
+        if (!knownSkillId) {
             throw new Error(
                 `Unknown skill ID in project ${recordId}: ${skillId}`,
             );
         }
-    }
+        return knownSkillId;
+    });
 }
 
 function parseExamples(
     value: unknown,
-    skillIds: string[],
+    skillIds: SkillId[],
     recordId: string,
 ): Record<string, LocalizedExample | null> {
     if (value === undefined) return {};
@@ -34,13 +43,14 @@ function parseExamples(
 
     const examples: Record<string, LocalizedExample | null> = {};
     for (const [skillId, example] of Object.entries(value)) {
-        if (!skillIds.includes(skillId)) {
+        const knownSkillId = skillIds.find((id) => id === skillId);
+        if (!knownSkillId) {
             throw new Error(
                 `Example references unrelated skill ${recordId}/${skillId}`,
             );
         }
         if (example === null) {
-            examples[skillId] = null;
+            examples[knownSkillId] = null;
             continue;
         }
         if (
@@ -55,47 +65,66 @@ function parseExamples(
                 `Invalid example for project ${recordId}/${skillId}`,
             );
         }
-        examples[skillId] = { es: example.es, en: example.en };
+        examples[knownSkillId] = { es: example.es, en: example.en };
     }
     return examples;
 }
 
-const projectIds = new Set<string>();
-function registerProject(id: string, skillIds: string[]) {
+const projectIds = new Set<ProjectId>();
+function registerProject(id: ProjectId) {
     if (projectIds.has(id)) {
         throw new Error(`Duplicate project ID: ${id}`);
     }
     projectIds.add(id);
-    assertKnownSkills(skillIds, id);
 }
 
-export const projects: ProjectItem[] = projectData.items.map((project) => {
-    registerProject(project.id, project.skillIds);
+const projects: ProjectItem[] = projectData.items.map((project) => {
+    const skillIds = parseSkillIds(project.skillIds, project.id);
+    const id = project.id as ProjectId;
+    registerProject(id);
     const rawExamples: unknown =
         'examples' in project ? project.examples : undefined;
     return {
         ...project,
-        titleKey: `items.${project.id}.name`,
-        examples: parseExamples(rawExamples, project.skillIds, project.id),
+        id,
+        skillIds,
+        titleKey: `items.${project.id}.name` as SkillTranslationKey,
+        examples: parseExamples(rawExamples, skillIds, project.id),
         kind: 'project',
     };
 });
 
-registerProject(projectData.site.id, projectData.site.skillIds);
+const siteSkillIds = parseSkillIds(
+    projectData.site.skillIds,
+    projectData.site.id,
+);
+registerProject(projectData.site.id as ProjectId);
 const rawSiteExamples: unknown =
     'examples' in projectData.site ? projectData.site.examples : undefined;
-export const portfolioProject: ProjectRecord = {
+const portfolioProject: ProjectRecord = {
     ...projectData.site,
+    id: projectData.site.id as ProjectId,
+    skillIds: siteSkillIds,
+    titleKey: 'site.title',
     examples: parseExamples(
         rawSiteExamples,
-        projectData.site.skillIds,
+        siteSkillIds,
         projectData.site.id,
     ),
     kind: 'site',
 };
 
-export const projectRecords: ProjectRecord[] = [...projects, portfolioProject];
+const projectRecords: ProjectRecord[] = [...projects, portfolioProject];
 
-export function getProjectExample(record: ProjectRecord, skillId: string) {
+function getProjectExample(record: ProjectRecord, skillId: SkillId) {
     return record.examples[skillId] ?? null;
 }
+
+const projectCatalog = {
+    projects,
+    portfolioProject,
+    projectRecords,
+    getProjectExample,
+};
+
+export default projectCatalog;

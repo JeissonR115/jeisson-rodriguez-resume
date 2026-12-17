@@ -7,7 +7,7 @@ import './app.scss';
 import Footer from './components/layout/footer';
 import Header from './components/layout/header';
 import { ModalPortal } from './services/modal/ModalPortal';
-import { SkillExplorerProvider } from '@/components/skills/SkillExplorer';
+import SkillExplorer from '@/components/skills/SkillExplorer';
 
 function App() {
     const location = useLocation();
@@ -22,7 +22,7 @@ function App() {
     }, [location]);
 
     return (
-        <SkillExplorerProvider>
+        <SkillExplorer>
             <div className="app">
                 <Header />
                 <main
@@ -35,7 +35,7 @@ function App() {
                 <FabPortal />
                 <ModalPortal />
             </div>
-        </SkillExplorerProvider>
+        </SkillExplorer>
     );
 }
 

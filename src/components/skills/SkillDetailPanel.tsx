@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import Modal from '@/components/ui/Modal';
-
-export const SKILL_DETAIL_PANEL_ID = 'skill-detail-panel';
+import skillDetailPanelId from './skillDetailPanelId';
 
 type SkillDetailPanelProps = {
     isOpen: boolean;
@@ -12,7 +11,7 @@ type SkillDetailPanelProps = {
     children: ReactNode;
 };
 
-export function SkillDetailPanel({
+function SkillDetailPanel({
     isOpen,
     title,
     closeLabel,
@@ -25,7 +24,7 @@ export function SkillDetailPanel({
             onClose={onClose}
             title={title}
             closeLabel={closeLabel}
-            panelId={SKILL_DETAIL_PANEL_ID}
+            panelId={skillDetailPanelId}
             variant="skill-detail"
         >
             <div className="skill-detail-panel">{children}</div>
@@ -33,3 +32,5 @@ export function SkillDetailPanel({
         document.body,
     );
 }
+
+export default SkillDetailPanel;

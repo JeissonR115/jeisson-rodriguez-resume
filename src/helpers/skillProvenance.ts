@@ -1,33 +1,22 @@
 import profile from '@/data/profile.json';
-import { experiences, studies, type CareerRecord } from '@/data/careerRecords';
-import { skillsById, type SkillRecord } from '@/data/skillCatalog';
-import { projectRecords, type ProjectRecord } from '@/data/projectCatalog';
+import careerRecords from '@/data/careerRecords';
+import skillCatalog from '@/data/skillCatalog';
+import projectCatalog from '@/data/projectCatalog';
+import type SkillTypes from '@/data/skillTypes';
+import type SkillProvenanceTypes from './skillProvenanceTypes';
 
-export type ProfileCertificate = (typeof profile.certifications)[number];
+type SkillId = SkillTypes['SkillId'];
+type SkillProvenance = SkillProvenanceTypes['SkillProvenance'];
+type SkillEvidence = SkillProvenanceTypes['SkillEvidence'];
 
-export type StudyProvenance = {
-    record: CareerRecord;
-    certificates: ProfileCertificate[];
-};
-
-export type SkillProvenance = {
-    skill: SkillRecord;
-    experiences: CareerRecord[];
-    studies: StudyProvenance[];
-    projects: ProjectRecord[];
-    certificates: ProfileCertificate[];
-};
-
-export type SkillEvidence = 'professional' | 'academic' | 'training' | 'personal';
-
-export function getSkillProvenance(skillId: string): SkillProvenance | null {
-    const skill = skillsById.get(skillId);
+function getSkillProvenance(skillId: SkillId): SkillProvenance | null {
+    const skill = skillCatalog.skillsById.get(skillId);
     if (!skill) return null;
 
-    const relatedExperiences = experiences.filter((experience) =>
+    const relatedExperiences = careerRecords.experiences.filter((experience) =>
         experience.skillIds.includes(skillId),
     );
-    const relatedStudies = studies
+    const relatedStudies = careerRecords.studies
         .filter((study) => study.skillIds.includes(skillId))
         .map((record) => {
             const linkedIds = new Set(record.certificateIds ?? []);
@@ -46,7 +35,7 @@ export function getSkillProvenance(skillId: string): SkillProvenance | null {
     const certificates = profile.certifications.filter(({ id }) =>
         linkedCertificateIds.has(id),
     );
-    const relatedProjects = projectRecords.filter((project) =>
+    const relatedProjects = projectCatalog.projectRecords.filter((project) =>
         project.skillIds.includes(skillId),
     );
 
@@ -59,10 +48,14 @@ export function getSkillProvenance(skillId: string): SkillProvenance | null {
     };
 }
 
-export function getSkillEvidence(provenance: SkillProvenance): SkillEvidence[] {
+function getSkillEvidence(provenance: SkillProvenance): SkillEvidence[] {
     const sources = new Set<SkillEvidence>();
     provenance.experiences.forEach((record) => sources.add(record.evidenceType));
     provenance.studies.forEach(({ record }) => sources.add(record.evidenceType));
     if (provenance.projects.length > 0) sources.add('personal');
     return [...sources];
 }
+
+const skillProvenance = { getSkillProvenance, getSkillEvidence };
+
+export default skillProvenance;

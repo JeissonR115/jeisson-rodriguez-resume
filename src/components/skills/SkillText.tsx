@@ -1,6 +1,9 @@
 import { Trans } from 'react-i18next';
+import type { ComponentType, ReactElement } from 'react';
+import type { AppResources } from '@/locales/types';
+import type SkillTypes from '@/data/skillTypes';
+import type SkillOrigin from './SkillOrigin';
 import { SkillMention } from './SkillMention';
-import type { SkillOrigin } from './SkillGroups';
 
 const skillTags = {
     vbnet: 'vb-dotnet',
@@ -30,15 +33,23 @@ const skillTags = {
     jquery: 'jquery',
     dotnetframework: 'dotnet-framework',
     wcf: 'wcf',
-} as const;
+} as const satisfies Record<string, SkillTypes['SkillId']>;
 
 type SkillTextProps = {
-    ns: string;
-    i18nKey: string;
+    ns: keyof AppResources;
+    i18nKey: SkillTypes['SkillTranslationKey'];
     origin?: SkillOrigin;
 };
 
-export function SkillText({ ns, i18nKey, origin }: SkillTextProps) {
+type TypedTransProps = {
+    ns: keyof AppResources;
+    i18nKey: SkillTypes['SkillTranslationKey'];
+    components: Record<string, ReactElement>;
+};
+
+const TypedTrans = Trans as ComponentType<TypedTransProps>;
+
+function SkillText({ ns, i18nKey, origin }: SkillTextProps) {
     const components = Object.fromEntries(
         Object.entries(skillTags).map(([tag, skillId]) => [
             tag,
@@ -47,10 +58,12 @@ export function SkillText({ ns, i18nKey, origin }: SkillTextProps) {
     );
 
     return (
-        <Trans
-            ns={ns as never}
-            i18nKey={i18nKey as never}
+        <TypedTrans
+            ns={ns}
+            i18nKey={i18nKey}
             components={components}
         />
     );
 }
+
+export default SkillText;

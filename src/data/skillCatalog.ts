@@ -1,15 +1,10 @@
+import type SkillCatalogTypes from './skillCatalogTypes';
 import skillData from './skills.json';
+import type SkillTypes from './skillTypes';
 
-export type SkillType = 'technical' | 'soft';
-export type SkillCategory = 'frontend' | 'backend' | 'databases' | 'vcs';
-
-export type SkillRecord = {
-    id: string;
-    type: SkillType;
-    name: { es: string; en: string };
-    category?: SkillCategory;
-    showInSkills?: boolean;
-};
+type SkillId = SkillTypes['SkillId'];
+type SkillCategory = SkillCatalogTypes['SkillCategory'];
+type SkillRecord = SkillCatalogTypes['SkillRecord'];
 
 function isObject(value: unknown): value is Record<string, unknown> {
     return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -24,21 +19,25 @@ function isSkillCategory(value: unknown): value is SkillCategory {
     );
 }
 
-function parseSkill(value: unknown): SkillRecord {
+function isSkillId(value: string): value is SkillId {
+    return Object.hasOwn(skillData, value);
+}
+
+function parseSkill(id: string, value: unknown): SkillRecord {
     if (!isObject(value) || !isObject(value.name)) {
         throw new Error('Invalid skill record in skills.json');
     }
 
-    const { id, type, name, category, showInSkills } = value;
+    const { type, name, category, showInSkills } = value;
     if (
-        typeof id !== 'string' ||
+        !isSkillId(id) ||
         (type !== 'technical' && type !== 'soft') ||
         typeof name.es !== 'string' ||
         typeof name.en !== 'string' ||
         (category !== undefined && !isSkillCategory(category)) ||
         (showInSkills !== undefined && typeof showInSkills !== 'boolean')
     ) {
-        throw new Error(`Invalid skill record: ${String(id)}`);
+        throw new Error(`Invalid skill record: ${id}`);
     }
 
     return {
@@ -51,26 +50,22 @@ function parseSkill(value: unknown): SkillRecord {
 }
 
 function parseSkillCatalog(value: unknown): SkillRecord[] {
-    if (!Array.isArray(value)) {
-        throw new Error('skills.json must contain an array of skill records');
+    if (!isObject(value)) {
+        throw new Error('skills.json must contain a record keyed by skill ID');
     }
 
-    const records = value.map(parseSkill);
-    const ids = new Set<string>();
-
-    for (const skill of records) {
-        if (ids.has(skill.id)) {
-            throw new Error(`Duplicate skill ID: ${skill.id}`);
-        }
-        ids.add(skill.id);
-    }
-
-    return records;
+    return Object.entries(value).map(([id, skill]) => parseSkill(id, skill));
 }
 
-export const skills = parseSkillCatalog(skillData);
-export const skillsById = new Map(skills.map((skill) => [skill.id, skill]));
+const skills = parseSkillCatalog(skillData);
+const skillsById = new Map(skills.map((skill) => [skill.id, skill]));
 
-export function getSkillName(skill: SkillRecord, language: string) {
-    return language.toLowerCase().startsWith('es') ? skill.name.es : skill.name.en;
+function getSkillName(skill: SkillRecord, language: string) {
+    return language.toLowerCase().startsWith('es')
+        ? skill.name.es
+        : skill.name.en;
 }
+
+const skillCatalog = { getSkillName, skills, skillsById };
+
+export default skillCatalog;

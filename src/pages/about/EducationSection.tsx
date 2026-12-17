@@ -1,10 +1,10 @@
 import { DocumentPreview } from '@/components/ui/documentPreview';
 import Tag from '@/components/ui/tag';
 import profile from '@/data/profile.json';
-import { studies } from '@/data/careerRecords';
-import { useSkillExplorer } from '@/components/skills/SkillExplorer';
+import careerRecords from '@/data/careerRecords';
+import useSkillExplorer from '@/components/skills/useSkillExplorer';
 import { SkillGroups } from '@/components/skills/SkillGroups';
-import { SkillText } from '@/components/skills/SkillText';
+import SkillText from '@/components/skills/SkillText';
 import type { AppResources } from '@/locales/types';
 import { useTranslation } from 'react-i18next';
 import { useEffect } from 'react';
@@ -48,6 +48,7 @@ export function EducationSection({
     const DegreeHeading = pageTitle ? 'h2' : 'h3';
     const location = useLocation();
     const { selectedSkillId, onSelect } = useSkillExplorer();
+    const { studies } = careerRecords;
     const degreeStudies = studies.filter(
         (study) => study.id === 'software-engineering',
     );

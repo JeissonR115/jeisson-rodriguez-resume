@@ -1,13 +1,17 @@
+import skillCatalog from '@/data/skillCatalog';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { SKILL_DETAIL_PANEL_ID } from './SkillDetailPanel';
-import { useSkillExplorer } from './SkillExplorer';
-import type { SkillOrigin } from './SkillGroups';
-import { getSkillName, skillsById } from '@/data/skillCatalog';
+import skillDetailPanelId from './skillDetailPanelId';
+import useSkillExplorer from './useSkillExplorer';
+import type SkillOrigin from './SkillOrigin';
+import type SkillTypes from '@/data/skillTypes';
 import './skillMention.scss';
 
+type SkillId = SkillTypes['SkillId'];
+const { getSkillName, skillsById } = skillCatalog;
+
 type SkillMentionProps = {
-    skillId: string;
+    skillId: SkillId;
     origin?: SkillOrigin;
     children?: ReactNode;
     variant?: 'inline' | 'tag';
@@ -40,7 +44,7 @@ export function SkillMention({
             title={label}
             aria-label={label}
             aria-expanded={selected}
-            aria-controls={SKILL_DETAIL_PANEL_ID}
+            aria-controls={skillDetailPanelId}
             onClick={() => onSelect(skillId, origin)}
         >
             {children ?? label}
