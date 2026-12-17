@@ -15,6 +15,14 @@ type DecorShapeProps = DecorBaseProps & {
 };
 
 const cubeFaces = ['front', 'back', 'right', 'left', 'top', 'bottom'];
+const cubeFaceGlyphs: Record<(typeof cubeFaces)[number], string> = {
+    front: '{}',
+    back: '</>',
+    right: '[]',
+    left: 'JS',
+    top: '//',
+    bottom: '=>',
+};
 const sphereWires = ['equator', 'meridian', 'meridian-alt'];
 const pyramidFaces = ['front', 'right', 'back', 'left'];
 
@@ -25,7 +33,11 @@ function renderShape(variant: DecorShapeVariant) {
                 <span
                     key={face}
                     className={`decor-shape__face decor-shape__face--${face}`}
-                />
+                >
+                    <span className="decor-shape__face-glyph">
+                        {cubeFaceGlyphs[face]}
+                    </span>
+                </span>
             ));
         case 'wireframe-sphere':
             return sphereWires.map((wire) => (

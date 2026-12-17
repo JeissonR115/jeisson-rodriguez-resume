@@ -6,26 +6,25 @@
             "role": "Intern",
             "description": "Experience analyzing and responding to technical support requests.",
             "worksTitle": "General scope",
-            "works": [
-                "Analysis and follow-up of support requests"
-            ]
+            "works": ["Analysis and follow-up of support requests"]
         },
         "mectronics-developer": {
             "role": "Junior Developer",
-            "description": "Contributed to the development and maintenance of business applications with React, TypeScript, C#/.NET 8, and SQL Server. For a fleet-monitoring dashboard, developed reusable components and a real-time tracking view; also worked on endpoints for general queries and unit details.",
+            "contractNote": "Contractual title: Applications Support Analyst. The duties included software development and application support.",
+            "description": "Developed and maintained business applications with <csharp>C#</csharp>, <dotnet8>.NET 8</dotnet8>, <sqlserver>SQL Server</sqlserver>, <react>React</react>, and <typescript>TypeScript</typescript>. For a fleet-monitoring dashboard, developed reusable components and a real-time tracking view; also worked on query and unit-detail endpoints.",
             "worksTitle": "General contributions",
             "works": [
                 "Reusable interface components, including modals, buttons, and date-time pickers",
-                "A fleet-tracking web screen and query endpoints, described without internal information"
+                "A fleet-tracking screen and query and detail endpoints, without metrics or internal information"
             ]
         },
         "ambidata-pia": {
             "role": "University Project",
-            "description": "Environmental monitoring system using ESP32 to collect temperature and humidity data. Real-time data visualization through web-based charts, focused on crop monitoring.",
+            "description": "Academic project monitoring temperature and humidity for crop tracking. Implemented the backend with <nodejs>Node.js</nodejs>, <express>Express</express>, and <mongodb>MongoDB</mongodb>, as well as charts with <chartjs>Chart.js</chartjs>.",
             "worksTitle": "Technologies",
             "works": [
-                "ESP32 for data collection",
-                "Web dashboard with real-time charts"
+                "Backend and REST API for querying and managing sensor data",
+                "Charts with <chartjs>Chart.js</chartjs> to display environmental data"
             ]
         }
     }

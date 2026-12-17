@@ -1,11 +1,13 @@
 {
     "title": "Educación",
-    "certificationsTitle": "Certificados & Cursos",
+    "certificationsTitle": "Certificados",
+    "coursesTitle": "Cursos",
     "present": "Presente",
     "certificationLabels": {
         "issuer": "Entidad",
         "holder": "Titular",
-        "date": "Fecha"
+        "date": "Fecha",
+        "openCourse": "Ver diploma en Platzi"
     },
     "documentPreview": {
         "preview": "Ver documento",
@@ -20,27 +22,36 @@
     },
     "degrees": {
         "software-engineering": {
-            "degree": "Egresado de Ingeniería en Desarrollo de Software — diploma en trámite"
+            "degree": "Ingeniería de Desarrollo de Software — estudios culminados en noviembre de 2026; diploma en trámite, con entrega estimada a principios de 2027"
         }
+    },
+    "studiesTitle": "Cursos y formación",
+    "studies": {
+        "platzi-nodejs-fundamentals": { "title": "Curso de Fundamentos de <nodejs>Node.js</nodejs>" },
+        "platzi-nodejs-rest-express": { "title": "Backend con <nodejs>Node.js</nodejs>: API REST con <express>Express.js</express>" },
+        "platzi-spa-router-workshop": { "title": "Taller de creación de router para SPA con <javascript>JavaScript</javascript>" },
+        "platzi-spa-vanilla": { "title": "Curso de Single Page Application con <javascript>JavaScript</javascript> Vanilla" },
+        "platzi-javascript-from-zero": { "title": "Curso de <javascript>JavaScript</javascript> desde cero" },
+        "platzi-ecmascript-history": { "title": "Curso de ECMAScript: historia y versiones de <javascript>JavaScript</javascript>" }
     },
     "certifications": {
         "master-react": {
-            "name": "Master en React"
+            "name": "Master en <react>React</react>"
         },
         "javascript-react": {
-            "name": "Desarrollador de JavaScript (React)"
+            "name": "Desarrollador de <javascript>JavaScript</javascript> (<react>React</react>)"
         },
         "platzi-frontend-javascript": {
-            "name": "Ruta de Desarrollo Frontend con JavaScript"
+            "name": "Ruta de Desarrollo Frontend con <javascript>JavaScript</javascript>"
         },
         "its-javascript": {
-            "name": "Especialista en Tecnología de la Información en JavaScript"
+            "name": "Especialista en Tecnología de la Información en <javascript>JavaScript</javascript>"
         },
         "platzi-html-css-depth": {
-            "name": "HTML y CSS a Profundidad"
+            "name": "<html>HTML</html> y <css>CSS</css> a Profundidad"
         },
         "platzi-backend-java": {
-            "name": "Desarrollo Backend con Java"
+            "name": "Desarrollo Backend con <java>Java</java>"
         },
         "platzi-programming-foundations": {
             "name": "Fundamentos de Programación"

@@ -1,12 +1,15 @@
 import Button from '@/components/ui/button';
 import Carousel from '@/components/ui/carousel';
-import Tag from '@/components/ui/tag';
+import { SkillMention } from '@/components/skills/SkillMention';
+import { SkillText } from '@/components/skills/SkillText';
 import { CodeSymbol, ScoreDots, SectionDivider } from '@/components/decor';
 import projectsData from '@/data/projects.json';
+import { projects } from '@/data/projectCatalog';
 import type { AppResources } from '@/locales/types';
 import { useModal } from '@/services/modal/useModal';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router-dom';
 import './projects.scss';
 
 type ProjectsT = AppResources['projects'];
@@ -18,7 +21,15 @@ function Projects() {
     const [carouselIndexes, setCarouselIndexes] = useState<
         Record<string, number>
     >({});
-    const projects = projectsData.items;
+    const location = useLocation();
+
+    useEffect(() => {
+        const entryId = new URLSearchParams(location.search).get('entry');
+        if (!entryId) return;
+        const target = document.getElementById(`project-${entryId}`);
+        target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target?.focus({ preventScroll: true });
+    }, [location.search]);
 
     return (
         <section className="projects container">
@@ -54,7 +65,12 @@ function Projects() {
                     };
 
                     return (
-                        <article key={project.id} className="projects__card">
+                        <article
+                            key={project.id}
+                            id={`project-${project.id}`}
+                            className="projects__card"
+                            tabIndex={-1}
+                        >
                             <div className="projects__media">
                                 {hasMedia ? (
                                     <Carousel
@@ -136,14 +152,38 @@ function Projects() {
 
                             <div className="projects__body">
                                 <h2>{name}</h2>
-                                <p>{t(`items.${pid}.description`)}</p>
+                                <p>
+                                    <SkillText
+                                        ns="projects"
+                                        i18nKey={`items.${pid}.description`}
+                                        origin={{
+                                            kind: 'project',
+                                            id: project.id,
+                                        }}
+                                    />
+                                </p>
                                 <p className="projects__role">
                                     <strong>{t('actions.role')}:</strong>{' '}
-                                    {t(`items.${pid}.role`)}
+                                    <SkillText
+                                        ns="projects"
+                                        i18nKey={`items.${pid}.role`}
+                                        origin={{
+                                            kind: 'project',
+                                            id: project.id,
+                                        }}
+                                    />
                                 </p>
                                 <div className="projects__tech">
-                                    {project.tech.map((tech) => (
-                                        <Tag key={tech} label={tech} />
+                                    {project.skillIds.map((skillId) => (
+                                        <SkillMention
+                                            key={skillId}
+                                            skillId={skillId}
+                                            variant="tag"
+                                            origin={{
+                                                kind: 'project',
+                                                id: project.id,
+                                            }}
+                                        />
                                     ))}
                                 </div>
                                 {!project.demoUrl && (
@@ -190,6 +230,8 @@ function Projects() {
                 animated={false}
             />
             <section
+                id="project-portfolio-site"
+                tabIndex={-1}
                 className="projects__about-site"
                 aria-labelledby="projects-about-site-title"
             >
@@ -197,7 +239,13 @@ function Projects() {
                     <CodeSymbol variant="braces" size="sm" />
                     {t('site.title')}
                 </h2>
-                <p>{t('site.description')}</p>
+                <p>
+                    <SkillText
+                        ns="projects"
+                        i18nKey="site.description"
+                        origin={{ kind: 'project', id: 'portfolio-site' }}
+                    />
+                </p>
                 <Button
                     as="a"
                     href={projectsData.siteSource}

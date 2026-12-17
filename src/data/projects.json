@@ -1,9 +1,14 @@
 {
     "siteSource": "https://github.com/JeissonR115/jeisson-rodriguez-resume",
+    "site": {
+        "id": "portfolio-site",
+        "titleKey": "site.title",
+        "skillIds": ["react", "typescript", "scss"]
+    },
     "items": [
         {
             "id": "open-garage-flow",
-            "tech": ["Next.js", "NestJS", "Prisma", "PostgreSQL"],
+            "skillIds": ["nextjs", "nestjs", "prisma", "postgresql"],
             "href": "https://github.com/JeissonR115/OpenGarageFlow",
             "demoUrl": null,
             "images": [
@@ -16,7 +21,7 @@
         },
         {
             "id": "keepy-uppy",
-            "tech": ["Godot 4", "GDScript"],
+            "skillIds": ["godot-4", "gdscript"],
             "href": "https://github.com/JeissonR115/keepy-uppy",
             "demoUrl": "https://jeissonr115.github.io/keepy-uppy/",
             "images": [

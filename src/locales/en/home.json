@@ -1,13 +1,12 @@
 {
     "hero": {
         "greeting": "Hi, I'm",
-        "badge": "Seeking junior roles",
-        "subtitle": "Seeking junior frontend opportunities (React, TypeScript) or backend roles with C#/.NET 8 and SQL Server.",
-        "quote": "I've worked on frontend with React and TypeScript, and backend with C#/.NET and SQL Server.",
-        "tech": ["React", "TypeScript", "C#/.NET 8", "SQL Server"],
+        "badge": "Available for opportunities",
+        "subtitle": "Software developer focused on backend, with experience in <csharp>C#</csharp>, <dotnet8>.NET</dotnet8>, <sqlserver>SQL Server</sqlserver>, and REST APIs.",
+        "quote": "Additional frontend experience with <react>React</react>, <javascript>JavaScript</javascript>, and <typescript>TypeScript</typescript>.",
         "contact": "Contact by email",
         "downloadCv": "View and download CV",
-        "cvTitle": "Jeisson Rodriguez CV",
+        "cvTitle": "Jeisson Felipe Rodríguez CV",
         "actions": [
             {
                 "label": "Learn more about me",

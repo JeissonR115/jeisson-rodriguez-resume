@@ -2,12 +2,12 @@
     "title": "About me",
     "role": "Software Developer",
     "available": "Available for work",
-    "summary": "Software developer in Bogotá and a graduate of Software Development Engineering (diploma in process). I have one year of experience as a junior developer with React, TypeScript, C#/.NET 8, and SQL Server, plus six months as a support analyst. I am seeking junior frontend (React/TypeScript) or C#/.NET backend roles. At Mectronics, I contributed reusable components, a fleet-tracking view, and query endpoints.",
+    "summary": "Backend-focused software developer in Bogotá. I completed Software Development Engineering in November 2026; my diploma is in process and expected in early 2027. From December 2024 to July 2026, I worked on developing and maintaining applications with <csharp>C#</csharp>, <dotnet8>.NET</dotnet8>, <vbnet>VB.NET</vbnet>, and <sqlserver>SQL Server</sqlserver>, with additional frontend contributions using <react>React</react> and <typescript>TypeScript</typescript>.",
     "highlights": {
         "title": "What I'm good at",
         "items": [
-            "Web interfaces with React and TypeScript",
-            "Complex business logic in .NET and SQL Server",
+            "Web interfaces with <react>React</react> and <typescript>TypeScript</typescript>",
+            "Complex business logic in <dotnet8>.NET</dotnet8> and <sqlserver>SQL Server</sqlserver>",
             "Clean, well-structured code",
             "Frontend-backend integration"
         ]

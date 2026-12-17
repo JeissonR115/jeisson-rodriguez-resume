@@ -2,7 +2,8 @@ import Button from '@/components/ui/button';
 import { DecorBackground, DecorShape } from '@/components/decor';
 import { DocumentPreview } from '@/components/ui/documentPreview';
 import { isVariant } from '@/components/ui/button/button.utils';
-import Tag from '@/components/ui/tag';
+import { SkillMention } from '@/components/skills/SkillMention';
+import { SkillText } from '@/components/skills/SkillText';
 import profile from '@/data/profile.json';
 import type { AppResources } from '@/locales/types';
 import { useTranslation } from 'react-i18next';
@@ -16,7 +17,13 @@ function Home() {
     const { t: tAbout } = useTranslation('about');
 
     const actions = tHome('hero.actions', { returnObjects: true }) as Action[];
-    const tech = tHome('hero.tech', { returnObjects: true }) as string[];
+    const techSkillIds = [
+        'react',
+        'typescript',
+        'csharp',
+        'dotnet-8',
+        'sql-server',
+    ];
     const cvUrl = `${import.meta.env.BASE_URL}jeisson-rodriguez-cv.pdf`;
     const cvDocument = {
         title: tHome('hero.cvTitle'),
@@ -47,10 +54,12 @@ function Home() {
 
                 <p className="hero__role">&lt; {tAbout('role')} /&gt;</p>
 
-                <p className="hero__subtitle">{tHome('hero.subtitle')}</p>
+                <p className="hero__subtitle">
+                    <SkillText ns="home" i18nKey="hero.subtitle" />
+                </p>
 
                 <blockquote className="hero__quote">
-                    {tHome('hero.quote')}
+                    <SkillText ns="home" i18nKey="hero.quote" />
                 </blockquote>
 
                 <div className="hero__actions">
@@ -85,21 +94,22 @@ function Home() {
                 </div>
 
                 <div className="hero__tags">
-                    {tech.map((label, i) => (
-                        <Tag
-                            key={label}
-                            label={label}
-                            variant={i === 0 ? 'accent' : 'default'}
+                    {techSkillIds.map((skillId, i) => (
+                        <SkillMention
+                            key={skillId}
+                            skillId={skillId}
+                            variant="tag"
+                            tone={i === 0 ? 'accent' : 'default'}
                         />
                     ))}
                 </div>
             </div>
 
             {/* ─── Visual: composición tecnológica ──── */}
-            <div className="hero__visual" aria-hidden>
-                <div className="hero__glow" />
+            <div className="hero__visual">
+                <div className="hero__glow" aria-hidden="true" />
 
-                <div className="hero__ornaments">
+                <div className="hero__ornaments" aria-hidden="true">
                     <span className="hero__ornament hero__ornament--sphere">
                         <DecorShape
                             variant="wireframe-sphere"
@@ -126,7 +136,7 @@ function Home() {
                     </span>
                 </div>
 
-                <div className="hero__code">
+                <div className="hero__code" aria-hidden="true">
                     <div className="hero__code-bar">
                         <span className="hero__dot hero__dot--a" />
                         <span className="hero__dot hero__dot--b" />
@@ -164,41 +174,72 @@ function Home() {
                 </div>
 
                 <div className="hero__chip hero__chip--dotnet">
-                    <span className="hero__chip-icon">.N</span>
+                    <span className="hero__chip-icon" aria-hidden="true">
+                        .N
+                    </span>
                     <span className="hero__chip-text">
-                        <strong>.NET</strong>
-                        <em>C# · Backend</em>
+                        <strong>
+                            <SkillMention skillId="dotnet-8">.NET</SkillMention>
+                        </strong>
+                        <em>
+                            <SkillMention skillId="csharp">C#</SkillMention> ·{' '}
+                            Backend
+                        </em>
                     </span>
                 </div>
 
                 <div className="hero__chip hero__chip--sql">
-                    <span className="hero__chip-icon hero__chip-icon--blue">
+                    <span
+                        className="hero__chip-icon hero__chip-icon--blue"
+                        aria-hidden="true"
+                    >
                         DB
                     </span>
                     <span className="hero__chip-text">
-                        <strong>SQL Server</strong>
-                        <em>Datos · T-SQL</em>
+                        <strong>
+                            <SkillMention skillId="sql-server">
+                                SQL Server
+                            </SkillMention>
+                        </strong>
+                        <em>
+                            Datos ·{' '}
+                            <SkillMention skillId="sql-server">
+                                T-SQL
+                            </SkillMention>
+                        </em>
                     </span>
                 </div>
 
                 <div className="hero__chip hero__chip--js">
-                    <span className="hero__chip-icon hero__chip-icon--amber">
+                    <span
+                        className="hero__chip-icon hero__chip-icon--amber"
+                        aria-hidden="true"
+                    >
                         JS
                     </span>
                     <span className="hero__chip-text">
-                        <strong>JavaScript</strong>
+                        <strong>
+                            <SkillMention skillId="javascript" />
+                        </strong>
                         <em>Frontend · SPA</em>
                     </span>
                 </div>
 
                 <div className="hero__chip hero__chip--api">
-                    <span className="hero__chip-label">Arquitectura API</span>
+                    <span className="hero__chip-label">
+                        Arquitectura{' '}
+                        <SkillMention skillId="rest-apis">API</SkillMention>
+                    </span>
                     <div className="hero__flow">
-                        <span>Client</span>
+                        <span aria-hidden="true">Client</span>
                         <i>→</i>
-                        <span className="hero__flow-mid">API</span>
+                        <span className="hero__flow-mid">
+                            <SkillMention skillId="rest-apis">API</SkillMention>
+                        </span>
                         <i>→</i>
-                        <span>DB</span>
+                        <span className="hero__flow-mid">
+                            <SkillMention skillId="databases">DB</SkillMention>
+                        </span>
                     </div>
                 </div>
             </div>
