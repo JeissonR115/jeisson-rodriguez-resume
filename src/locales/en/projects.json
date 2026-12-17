@@ -13,7 +13,7 @@
     },
     "site": {
         "title": "About this site",
-        "description": "Personal portfolio built with React, TypeScript, and SCSS.",
+        "description": "Personal portfolio built with <react>React</react>, <typescript>TypeScript</typescript>, and <scss>SCSS</scss>.",
         "source": "View the source code"
     },
     "carousel": {
@@ -24,13 +24,13 @@
     "items": {
         "open-garage-flow": {
             "name": "OpenGarageFlow",
-            "description": "A workshop management platform built with Next.js and NestJS. The work spanned architecture through a documented API.",
-            "role": "Contributed to the architecture design and development of the documented API."
+            "description": "A workshop-management project in early development. The repository organizes a <nextjs>Next.js</nextjs> frontend and a <nestjs>NestJS</nestjs> backend API with Prisma and PostgreSQL.",
+            "role": "Set up the initial frontend structure in the monorepo and contributed to a modular REST API with validation and Swagger documentation, plus Prisma and PostgreSQL integration."
         },
         "keepy-uppy": {
             "name": "Keepy Uppy",
-            "description": "A local 2D game for two players, who can compete against each other or an AI opponent. It features physics and turn-based play.",
-            "role": "Developed the gameplay in Godot, including physics, turn-based play, and the AI opponent."
+            "description": "A local two-player 2D game prototype made with <godot4>Godot 4</godot4>. It supports human-versus-human and bot play and is still in development.",
+            "role": "Worked on movement mechanics, balloon interaction, level design, and a CPU-controlled opponent."
         }
     }
 }

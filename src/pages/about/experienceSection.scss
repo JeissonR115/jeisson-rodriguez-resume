@@ -96,10 +96,16 @@
 
     &__role {
         font-family: $font-mono;
-        font-size: $font-size-sm;
-        font-weight: $font-weight-medium;
+        font-size: 1.125rem;
+        font-weight: $font-weight-bold;
         color: $color-primary-light;
         margin: $space-sm 0 0;
+    }
+
+    &__contract-note {
+        color: color-mix(in srgb, var(--color-text) 72%, transparent);
+        font-size: 0.75rem;
+        margin: 0.25rem 0 0;
     }
 
     &__description {

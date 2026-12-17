@@ -4,6 +4,7 @@ import type { AppResources } from '@/locales/types';
 import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import './aboutSection.scss';
+import { SkillText } from '@/components/skills/SkillText';
 type AboutT = AppResources['about'];
 type AboutSectionLinkId = keyof AboutT['sectionLinks']['items'];
 
@@ -39,7 +40,9 @@ export function AboutSection() {
                         </span>
                     )}
 
-                    <p className="about__summary">{t('summary')}</p>
+                    <p className="about__summary">
+                        <SkillText ns="about" i18nKey="summary" />
+                    </p>
                 </div>
 
                 <div className="about__visual" aria-hidden="true">
@@ -173,7 +176,12 @@ export function AboutSection() {
                         <span className="about__highlight-num">
                             {String(i + 1).padStart(2, '0')}
                         </span>
-                        <span className="about__highlight-text">{item}</span>
+                        <span className="about__highlight-text">
+                            <SkillText
+                                ns="about"
+                                i18nKey={`highlights.items.${i}`}
+                            />
+                        </span>
                     </li>
                 ))}
             </ul>

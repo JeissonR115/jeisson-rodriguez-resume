@@ -37,7 +37,7 @@ src/
 ├── styles/           # Global styles, reset, typography, and variables
 ├── App.tsx           # Shared page layout
 └── main.tsx          # Application entry point and providers
-public/               # Public assets, including project media
+public/               # Public assets, including project media and certificate thumbnails
 ```
 
 Factual portfolio content lives in `src/data/`; translated interface copy
@@ -62,8 +62,13 @@ pnpm build      # Type-check and create the production build in dist/
 pnpm preview    # Preview the production build locally
 pnpm lint       # Run ESLint
 pnpm format     # Format the repository with Prettier
+pnpm generate:certificate-thumbnails # Refresh local previews from Google Drive
 pnpm deploy     # Build and publish dist/ to GitHub Pages
 ```
+
+The deploy pre-step refreshes certificate thumbnails from publicly accessible
+Google Drive files before building. The page then lazy-loads the local images
+from `public/certificates/`.
 
 The site is deployed to GitHub Pages. Production assets use the
 `/jeisson-rodriguez-resume/` base path configured in `vite.config.ts`;

@@ -37,7 +37,7 @@ src/
 ├── styles/           # Estilos globales, reset, tipografía y variables
 ├── App.tsx           # Diseño compartido de las páginas
 └── main.tsx          # Punto de entrada y proveedores de la aplicación
-public/               # Recursos públicos, incluidos medios de proyectos
+public/               # Recursos públicos, incluidos medios y miniaturas de certificados
 ```
 
 Los datos factuales del portafolio están en `src/data/`; los textos traducidos
@@ -63,8 +63,13 @@ pnpm build      # Verifica tipos y crea la versión de producción en dist/
 pnpm preview    # Previsualiza localmente la versión de producción
 pnpm lint       # Ejecuta ESLint
 pnpm format     # Formatea el repositorio con Prettier
+pnpm generate:certificate-thumbnails # Actualiza vistas previas locales desde Google Drive
 pnpm deploy     # Compila y publica dist/ en GitHub Pages
 ```
+
+El paso previo al despliegue actualiza las miniaturas desde los archivos
+públicos de Google Drive. La página carga de forma diferida las imágenes locales
+de `public/certificates/`.
 
 El sitio está publicado en GitHub Pages. Los recursos de producción usan la
 ruta base `/jeisson-rodriguez-resume/`, configurada en `vite.config.ts`;

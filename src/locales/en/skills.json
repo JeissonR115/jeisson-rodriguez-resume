@@ -1,5 +1,16 @@
 {
     "title": "Skills",
+    "groups": {
+        "technical": "Technical",
+        "soft": "Soft"
+    },
+    "detail": {
+        "close": "Close skill details",
+        "example": "Usage example",
+        "learnedAt": "Where I learned it",
+        "openEntry": "View experience or study",
+        "openCertificate": "View certificate"
+    },
     "technical": {
         "title": "Technical Skills",
         "categories": {
@@ -10,8 +21,9 @@
         },
         "evidence": {
             "professional": "Professional experience",
+            "academic": "Academic projects",
             "personal": "Personal projects",
-            "learning": "Currently learning"
+            "training": "Training"
         }
     },
     "soft": {

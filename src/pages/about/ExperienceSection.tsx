@@ -1,35 +1,66 @@
-import profile from '@/data/profile.json';
+import { experiences } from '@/data/careerRecords';
+import { useSkillExplorer } from '@/components/skills/SkillExplorer';
+import { SkillGroups } from '@/components/skills/SkillGroups';
 import type { AppResources } from '@/locales/types';
 import { useTranslation } from 'react-i18next';
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import './experienceSection.scss';
+import { SkillText } from '@/components/skills/SkillText';
 
 type ExperienceT = AppResources['experience'];
 type ExperienceItemId = keyof ExperienceT['items'];
+type ExperienceTitleKey = `items.${ExperienceItemId}.role`;
 
 export function ExperienceSection({
     pageTitle = false,
 }: {
     pageTitle?: boolean;
 }) {
-    const { t } = useTranslation('experience');
+    const { t, i18n } = useTranslation('experience');
     const SectionHeading = pageTitle ? 'h1' : 'h2';
     const CompanyHeading = pageTitle ? 'h2' : 'h3';
     const WorksHeading = pageTitle ? 'h3' : 'h4';
+    const language = i18n.resolvedLanguage ?? i18n.language;
+    const location = useLocation();
+    const { selectedSkillId, onSelect } = useSkillExplorer();
+
+    useEffect(() => {
+        const entryId = new URLSearchParams(location.search).get('entry');
+        if (!entryId) return;
+        const target = document.getElementById(`experience-${entryId}`);
+        target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target?.focus({ preventScroll: true });
+    }, [location.search]);
+
+    function formatMonth(value: string) {
+        const [year, month] = value.split('-').map(Number);
+        if (!year || !month) return value;
+        return new Intl.DateTimeFormat(language, {
+            month: 'short',
+            year: 'numeric',
+        }).format(new Date(year, month - 1, 1));
+    }
 
     return (
         <section className="experience container">
             <SectionHeading>{t('title')}</SectionHeading>
 
             <div className="experience__timeline">
-                {profile.experience.map((exp, i) => {
+                {experiences.map((exp, i) => {
                     const expId = exp.id as ExperienceItemId;
                     const works = t(`items.${expId}.works`, {
                         returnObjects: true,
                     }) as string[];
-                    const current = exp.end == null;
+                    const current = exp.period?.end == null;
 
                     return (
-                        <div key={exp.id} className="experience__item">
+                        <div
+                            key={exp.id}
+                            id={`experience-${exp.id}`}
+                            tabIndex={-1}
+                            className="experience__item"
+                        >
                             <span
                                 className={
                                     'experience__marker' +
@@ -40,9 +71,7 @@ export function ExperienceSection({
                             />
                             <div className="experience__card">
                                 <div className="experience__header">
-                                    <CompanyHeading>
-                                        {exp.company}
-                                    </CompanyHeading>
+                                    <CompanyHeading>{exp.org}</CompanyHeading>
                                     <span
                                         className={
                                             'experience__period' +
@@ -51,23 +80,55 @@ export function ExperienceSection({
                                                 : '')
                                         }
                                     >
-                                        {exp.start} — {exp.end ?? t('present')}
+                                        {exp.period
+                                            ? `${formatMonth(exp.period.start)} — ${formatMonth(exp.period.end)}`
+                                            : t('present')}
                                     </span>
                                 </div>
                                 <p className="experience__role">
-                                    {t(`items.${expId}.role`)}
+                                    {t(exp.titleKey as ExperienceTitleKey)}
                                 </p>
+                                {exp.id === 'mectronics-developer' && (
+                                    <p className="experience__contract-note">
+                                        {t('items.mectronics-developer.contractNote')}
+                                    </p>
+                                )}
                                 <p className="experience__description">
-                                    {t(`items.${expId}.description`)}
+                                    <SkillText
+                                        ns="experience"
+                                        i18nKey={`items.${expId}.description`}
+                                        origin={{
+                                            kind: 'experience',
+                                            id: exp.id,
+                                        }}
+                                    />
                                 </p>
                                 <WorksHeading className="experience__works-title">
                                     {t(`items.${expId}.worksTitle`)}
                                 </WorksHeading>
                                 <ul className="experience__works">
-                                    {works.map((work) => (
-                                        <li key={work}>{work}</li>
+                                    {works.map((work, workIndex) => (
+                                        <li key={work}>
+                                            <SkillText
+                                                ns="experience"
+                                                i18nKey={`items.${expId}.works.${workIndex}`}
+                                                origin={{
+                                                    kind: 'experience',
+                                                    id: exp.id,
+                                                }}
+                                            />
+                                        </li>
                                     ))}
                                 </ul>
+                                <SkillGroups
+                                    skillIds={exp.skillIds}
+                                    origin={{
+                                        kind: 'experience',
+                                        id: exp.id,
+                                    }}
+                                    selectedSkillId={selectedSkillId}
+                                    onSelect={onSelect}
+                                />
                             </div>
                         </div>
                     );

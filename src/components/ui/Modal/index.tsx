@@ -8,6 +8,8 @@ export type ModalOptions = {
     showClose?: boolean;
     closeOnOverlay?: boolean;
     closeOnEscape?: boolean;
+    panelId?: string;
+    variant?: 'default' | 'skill-detail';
 };
 
 type ModalProps = ModalOptions & {
@@ -25,9 +27,15 @@ function Modal({
     closeOnEscape = true,
     title,
     closeLabel,
+    panelId,
+    variant = 'default',
 }: ModalProps) {
     const panelRef = useRef<HTMLDivElement>(null);
     const [mounted, setMounted] = useState(isOpen);
+    const variantClass = variant === 'default' ? '' : `modal--${variant}`;
+    const panelVariantClass =
+        variant === 'default' ? '' : `modal__panel--${variant}`;
+    const titleId = panelId && title ? `${panelId}-title` : undefined;
 
     // Mount/unmount con delay para animación de salida
     useEffect(() => {
@@ -94,7 +102,7 @@ function Modal({
     }, [isOpen]);
 
     useEffect(() => {
-        if (isOpen) {
+        if (isOpen && mounted) {
             const previouslyFocused =
                 document.activeElement instanceof HTMLElement
                     ? document.activeElement
@@ -106,29 +114,35 @@ function Modal({
                 }
             };
         }
-    }, [isOpen]);
+    }, [isOpen, mounted]);
 
     // return después de todos los hooks
     if (!mounted) return null;
 
     return (
         <div
-            className={`modal ${isOpen ? 'modal--open' : ''}`}
+            className={`modal ${variantClass} ${isOpen ? 'modal--open' : ''}`}
             onClick={closeOnOverlay ? onClose : undefined}
             role="presentation"
         >
             <div
                 ref={panelRef}
-                className="modal__panel"
+                id={panelId}
+                className={`modal__panel ${panelVariantClass}`}
                 onClick={(e) => e.stopPropagation()}
                 role="dialog"
                 aria-modal="true"
-                aria-label={title}
+                aria-labelledby={titleId}
+                aria-label={titleId ? undefined : title}
                 tabIndex={-1}
             >
                 {(showClose || title) && (
                     <div className="modal__header">
-                        {title && <h2 className="modal__title">{title}</h2>}
+                        {title && (
+                            <h2 id={titleId} className="modal__title">
+                                {title}
+                            </h2>
+                        )}
                         {showClose && (
                             <button
                                 type="button"

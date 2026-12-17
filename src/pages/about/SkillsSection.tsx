@@ -1,26 +1,46 @@
-import skillsData from '@/data/skills.json';
-import Tag from '@/components/ui/tag';
-import { typedEntries } from '@/helpers/typedEntries';
+import {
+    getSkillName,
+    skills,
+    type SkillCategory,
+    type SkillRecord,
+} from '@/data/skillCatalog';
 import type { AppResources } from '@/locales/types';
 import { useTranslation } from 'react-i18next';
+import { useSkillExplorer } from '@/components/skills/SkillExplorer';
+import { SKILL_DETAIL_PANEL_ID } from '@/components/skills/SkillDetailPanel';
+import '@/components/skills/skillGroups.scss';
 import './skillsSection.scss';
+import { getSkillEvidence, getSkillProvenance } from '@/helpers/skillProvenance';
 
 type SkillsT = AppResources['skills'];
 type SkillCategoryId = keyof SkillsT['technical']['categories'];
 type SkillEvidenceId = keyof SkillsT['technical']['evidence'];
-type SkillItem = { name: string; evidence: SkillEvidenceId };
 
 export function SkillsSection({ pageTitle = false }: { pageTitle?: boolean }) {
-    const { t } = useTranslation('skills');
+    const { t, i18n } = useTranslation('skills');
     const SectionHeading = pageTitle ? 'h1' : 'h2';
     const SubsectionHeading = pageTitle ? 'h2' : 'h3';
     const CategoryHeading = pageTitle ? 'h3' : 'h4';
 
-    const skillEntries = typedEntries(skillsData.technical) as [
-        SkillCategoryId,
-        SkillItem[],
-    ][];
-    type SoftSkillId = keyof SkillsT['soft']['items'];
+    const categories: SkillCategoryId[] = [
+        'frontend',
+        'backend',
+        'databases',
+        'vcs',
+    ];
+    const skillEntries = categories.map(
+        (category): [SkillCategoryId, SkillRecord[]] => [
+            category as SkillCategory,
+            skills.filter(
+                (skill) =>
+                    skill.type === 'technical' &&
+                    skill.category === category &&
+                    skill.showInSkills === true,
+            ),
+        ],
+    );
+    const language = i18n.resolvedLanguage ?? i18n.language;
+    const { selectedSkillId, onSelect } = useSkillExplorer();
 
     return (
         <section className="skills container">
@@ -36,20 +56,41 @@ export function SkillsSection({ pageTitle = false }: { pageTitle?: boolean }) {
                             {t(`technical.categories.${category}`)}
                         </CategoryHeading>
                         <div className="skills__list">
-                            {items.map((skill) => (
-                                <div key={skill.name} className="skills__item">
-                                    <div className="skills__item-header">
-                                        <span className="skills__item-name">
-                                            {skill.name}
-                                        </span>
-                                        <span className="skills__item-evidence">
-                                            {t(
-                                                `technical.evidence.${skill.evidence}`,
-                                            )}
-                                        </span>
+                            {items.map((skill) => {
+                                const label = getSkillName(skill, language);
+                                const isSelected = selectedSkillId === skill.id;
+                                return (
+                                    <div
+                                        key={skill.id}
+                                        className="skills__item"
+                                    >
+                                        <div className="skills__item-header">
+                                            <button
+                                                type="button"
+                                                className="skills__item-name"
+                                                title={label}
+                                                aria-expanded={isSelected}
+                                                aria-controls={
+                                                    SKILL_DETAIL_PANEL_ID
+                                                }
+                                                onClick={() =>
+                                                    onSelect(skill.id)
+                                                }
+                                            >
+                                                {label}
+                                            </button>
+                                            <span className="skills__item-evidence">
+                                                {(() => {
+                                                    const provenance = getSkillProvenance(skill.id);
+                                                    return provenance
+                                                        ? getSkillEvidence(provenance).map((source) => t(`technical.evidence.${source as SkillEvidenceId}`)).join(' · ')
+                                                        : '';
+                                                })()}
+                                            </span>
+                                        </div>
                                     </div>
-                                </div>
-                            ))}
+                                );
+                            })}
                         </div>
                     </div>
                 ))}
@@ -59,12 +100,32 @@ export function SkillsSection({ pageTitle = false }: { pageTitle?: boolean }) {
                 {t('soft.title')}
             </SubsectionHeading>
             <div className="skills__tags">
-                {skillsData.softSkills.map((skill) => (
-                    <Tag
-                        key={skill.id}
-                        label={t(`soft.items.${skill.id as SoftSkillId}`)}
-                    />
-                ))}
+                {skills
+                    .filter(
+                        (skill) =>
+                            skill.type === 'soft' &&
+                            skill.showInSkills === true,
+                    )
+                    .map((skill) => {
+                        const label = getSkillName(skill, language);
+                        const isSelected = selectedSkillId === skill.id;
+                        return (
+                            <button
+                                key={skill.id}
+                                type="button"
+                                className={
+                                    'skill-chip' +
+                                    (isSelected ? ' skill-chip--active' : '')
+                                }
+                                title={label}
+                                aria-expanded={isSelected}
+                                aria-controls={SKILL_DETAIL_PANEL_ID}
+                                onClick={() => onSelect(skill.id)}
+                            >
+                                {label}
+                            </button>
+                        );
+                    })}
             </div>
         </section>
     );

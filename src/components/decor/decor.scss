@@ -146,13 +146,30 @@
 
     &__face {
         inset: 0;
+        display: grid;
+        place-items: center;
         border: 1px solid color-mix(in srgb, currentColor 78%, var(--color-bg));
+        background-color: var(--color-bg-elevated);
         background: color-mix(
             in srgb,
             currentColor 14%,
             var(--color-bg-elevated)
         );
         backface-visibility: hidden;
+    }
+
+    &__face-glyph {
+        color: currentColor;
+        font-family: $font-mono;
+        font-size: 0.42em;
+        font-weight: $font-weight-bold;
+        line-height: 1;
+        text-shadow: 0 1px 2px var(--color-bg-elevated);
+        white-space: nowrap;
+    }
+
+    &--cube {
+        transform-style: preserve-3d;
     }
 
     &__scene--cube {

@@ -9,7 +9,7 @@ type SectionDividerProps = DecorBaseProps & {
 const markers: Record<SectionDividerVariant, string> = {
     braces: '{ }',
     'section-tag': '<section>  </section>',
-    comment: '// ─────',
+    comment: '//',
 };
 
 export function SectionDivider({ variant, ...props }: SectionDividerProps) {

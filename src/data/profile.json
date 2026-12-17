@@ -1,5 +1,5 @@
 {
-    "name": "Jeisson Rodriguez",
+    "name": "Jeisson Felipe Rodríguez",
     "email": "jeissonfeliper@gmail.com",
     "phone": "3105767147",
     "location": "Bogotá, Colombia",
@@ -7,14 +7,6 @@
     "languages": [
         { "id": "spanish", "level": "native" },
         { "id": "english", "level": "B2" }
-    ],
-    "education": [
-        {
-            "id": "software-engineering",
-            "institution": "UNINPAHU",
-            "start": "2022",
-            "end": "2026-11"
-        }
     ],
     "certifications": [
         {
@@ -77,26 +69,6 @@
             "holder": "Jeisson Felipe Rodriguez Prieto",
             "issuedAt": "2021-11-18",
             "driveFileId": "13e45GULL-FFrjs1SzvMgxBz2yiWqLDTF"
-        }
-    ],
-    "experience": [
-        {
-            "id": "mectronics-support",
-            "company": "Mectronics S.A.",
-            "start": "2024-12",
-            "end": "2025-06"
-        },
-        {
-            "id": "mectronics-developer",
-            "company": "Mectronics S.A.",
-            "start": "2025-06",
-            "end": "2026-07"
-        },
-        {
-            "id": "ambidata-pia",
-            "company": "UNINPAHU",
-            "start": "2024-01",
-            "end": "2024-06"
         }
     ]
 }

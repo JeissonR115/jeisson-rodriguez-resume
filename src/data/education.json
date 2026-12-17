@@ -1,0 +1,295 @@
+[
+    {
+        "id": "software-engineering",
+        "titleKey": "degrees.software-engineering.degree",
+        "org": "UNINPAHU",
+        "period": {
+            "start": "2022",
+            "end": "2026-11"
+        },
+        "skillIds": [
+            "programming-fundamentals",
+            "databases",
+            "software-engineering",
+            "teamwork",
+            "communication"
+        ],
+        "examples": {
+            "programming-fundamentals": {
+                "es": "Apliqué estructuras de control, funciones, programación orientada a objetos y lógica para resolver problemas computacionales.",
+                "en": "Applied control structures, functions, object-oriented programming, and logic to solve computational problems."
+            },
+            "databases": {
+                "es": "Trabajé con modelado de datos, bases de datos relacionales y consultas SQL.",
+                "en": "Worked with data modeling, relational databases, and SQL queries."
+            },
+            "software-engineering": {
+                "es": "Apliqué conceptos de análisis de requerimientos, diseño, arquitectura, desarrollo y mantenimiento de software.",
+                "en": "Applied requirements analysis, design, architecture, software development, and maintenance concepts."
+            },
+            "teamwork": {
+                "es": "Desarrollé proyectos académicos colaborativos, distribuyendo responsabilidades e integrando funcionalidades.",
+                "en": "Worked on collaborative academic projects, sharing responsibilities and integrating features."
+            },
+            "communication": {
+                "es": "Presenté soluciones y documenté aspectos técnicos de proyectos académicos.",
+                "en": "Presented solutions and documented technical aspects of academic projects."
+            }
+        },
+        "certificateIds": [],
+        "evidenceType": "academic"
+    },
+    {
+        "id": "platzi-nodejs-fundamentals",
+        "titleKey": "studies.platzi-nodejs-fundamentals.title",
+        "org": "Platzi",
+        "period": null,
+        "completedAt": "2024-07",
+        "credentialUrl": "https://platzi.com/p/JeissonR115/curso/1759-course/diploma/detalle/",
+        "skillIds": [
+            "nodejs",
+            "javascript"
+        ],
+        "examples": {
+            "nodejs": {
+                "es": "Desarrollé ejercicios backend con JavaScript, Node.js, módulos y operaciones asíncronas.",
+                "en": "Built backend exercises with JavaScript, Node.js, modules, and asynchronous operations."
+            },
+            "javascript": null
+        },
+        "certificateIds": [],
+        "evidenceType": "training"
+    },
+    {
+        "id": "platzi-nodejs-rest-express",
+        "titleKey": "studies.platzi-nodejs-rest-express.title",
+        "org": "Platzi",
+        "period": null,
+        "completedAt": "2024-07",
+        "credentialUrl": "https://platzi.com/p/JeissonR115/curso/2485-course/diploma/detalle/",
+        "skillIds": [
+            "nodejs",
+            "express",
+            "rest-apis"
+        ],
+        "examples": {
+            "nodejs": {
+                "es": "Desarrollé ejercicios backend utilizando Node.js y JavaScript.",
+                "en": "Built backend exercises using Node.js and JavaScript."
+            },
+            "express": {
+                "es": "Implementé rutas y endpoints para construir servicios backend y manejar solicitudes HTTP.",
+                "en": "Implemented routes and endpoints to build backend services and handle HTTP requests."
+            },
+            "rest-apis": null
+        },
+        "certificateIds": [],
+        "evidenceType": "training"
+    },
+    {
+        "id": "platzi-spa-router-workshop",
+        "titleKey": "studies.platzi-spa-router-workshop.title",
+        "org": "Platzi",
+        "period": null,
+        "completedAt": "2024-07",
+        "credentialUrl": "https://platzi.com/p/JeissonR115/curso/1771-course/diploma/detalle/",
+        "skillIds": [
+            "javascript",
+            "web-fundamentals"
+        ],
+        "examples": {
+            "javascript": null,
+            "web-fundamentals": null
+        },
+        "certificateIds": [],
+        "evidenceType": "training"
+    },
+    {
+        "id": "platzi-spa-vanilla",
+        "titleKey": "studies.platzi-spa-vanilla.title",
+        "org": "Platzi",
+        "period": null,
+        "completedAt": "2024-07",
+        "credentialUrl": "https://platzi.com/p/JeissonR115/curso/1787-course/diploma/detalle/",
+        "skillIds": [
+            "javascript",
+            "web-fundamentals"
+        ],
+        "examples": {
+            "javascript": null,
+            "web-fundamentals": null
+        },
+        "certificateIds": [],
+        "evidenceType": "training"
+    },
+    {
+        "id": "platzi-javascript-from-zero",
+        "titleKey": "studies.platzi-javascript-from-zero.title",
+        "org": "Platzi",
+        "period": null,
+        "completedAt": "2024-04",
+        "credentialUrl": "https://platzi.com/p/JeissonR115/curso/8617-course/diploma/detalle/",
+        "skillIds": [
+            "javascript"
+        ],
+        "examples": {
+            "javascript": null
+        },
+        "certificateIds": [],
+        "evidenceType": "training"
+    },
+    {
+        "id": "platzi-ecmascript-history",
+        "titleKey": "studies.platzi-ecmascript-history.title",
+        "org": "Platzi",
+        "period": null,
+        "completedAt": "2024-04",
+        "credentialUrl": "https://platzi.com/p/JeissonR115/curso/3504-course/diploma/detalle/",
+        "skillIds": [
+            "javascript"
+        ],
+        "examples": {
+            "javascript": null
+        },
+        "certificateIds": [],
+        "evidenceType": "training"
+    },
+    {
+        "id": "javascript-react",
+        "titleKey": "certifications.javascript-react.name",
+        "org": null,
+        "period": null,
+        "skillIds": [
+            "javascript",
+            "react"
+        ],
+        "examples": {
+            "javascript": null,
+            "react": null
+        },
+        "certificateIds": [
+            "javascript-react"
+        ],
+        "evidenceType": "training"
+    },
+    {
+        "id": "master-react",
+        "titleKey": "certifications.master-react.name",
+        "org": null,
+        "period": null,
+        "skillIds": [
+            "react"
+        ],
+        "examples": {
+            "react": null
+        },
+        "certificateIds": [
+            "master-react"
+        ],
+        "evidenceType": "training"
+    },
+    {
+        "id": "platzi-frontend-javascript",
+        "titleKey": "certifications.platzi-frontend-javascript.name",
+        "org": null,
+        "period": null,
+        "skillIds": [
+            "javascript",
+            "react",
+            "web-fundamentals"
+        ],
+        "examples": {
+            "javascript": null,
+            "react": null,
+            "web-fundamentals": null
+        },
+        "certificateIds": [
+            "platzi-frontend-javascript"
+        ],
+        "evidenceType": "training"
+    },
+    {
+        "id": "its-javascript",
+        "titleKey": "certifications.its-javascript.name",
+        "org": null,
+        "period": null,
+        "skillIds": [
+            "javascript"
+        ],
+        "examples": {
+            "javascript": null
+        },
+        "certificateIds": [
+            "its-javascript"
+        ],
+        "evidenceType": "training"
+    },
+    {
+        "id": "platzi-html-css-depth",
+        "titleKey": "certifications.platzi-html-css-depth.name",
+        "org": null,
+        "period": null,
+        "skillIds": [
+            "html",
+            "css",
+            "web-fundamentals"
+        ],
+        "examples": {
+            "html": null,
+            "css": null,
+            "web-fundamentals": null
+        },
+        "certificateIds": [
+            "platzi-html-css-depth"
+        ],
+        "evidenceType": "training"
+    },
+    {
+        "id": "platzi-backend-java",
+        "titleKey": "certifications.platzi-backend-java.name",
+        "org": null,
+        "period": null,
+        "skillIds": [
+            "java"
+        ],
+        "examples": {
+            "java": null
+        },
+        "certificateIds": [
+            "platzi-backend-java"
+        ],
+        "evidenceType": "training"
+    },
+    {
+        "id": "platzi-programming-foundations",
+        "titleKey": "certifications.platzi-programming-foundations.name",
+        "org": null,
+        "period": null,
+        "skillIds": [
+            "programming-fundamentals"
+        ],
+        "examples": {
+            "programming-fundamentals": null
+        },
+        "certificateIds": [
+            "platzi-programming-foundations"
+        ],
+        "evidenceType": "training"
+    },
+    {
+        "id": "platzi-logical-thinking",
+        "titleKey": "certifications.platzi-logical-thinking.name",
+        "org": null,
+        "period": null,
+        "skillIds": [
+            "problem-solving"
+        ],
+        "examples": {
+            "problem-solving": null
+        },
+        "certificateIds": [
+            "platzi-logical-thinking"
+        ],
+        "evidenceType": "training"
+    }
+]

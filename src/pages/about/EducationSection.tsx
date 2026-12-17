@@ -1,16 +1,25 @@
 import { DocumentPreview } from '@/components/ui/documentPreview';
 import Tag from '@/components/ui/tag';
 import profile from '@/data/profile.json';
+import { studies } from '@/data/careerRecords';
+import { useSkillExplorer } from '@/components/skills/SkillExplorer';
+import { SkillGroups } from '@/components/skills/SkillGroups';
+import { SkillText } from '@/components/skills/SkillText';
 import type { AppResources } from '@/locales/types';
 import { useTranslation } from 'react-i18next';
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import './educationSection.scss';
 
 type EducationT = AppResources['education'];
 
-type EducationDegreeId = keyof EducationT['degrees'];
 type CertificationId = keyof EducationT['certifications'];
 type LanguageNameId = keyof EducationT['languages']['names'];
 type LanguageLevelId = keyof EducationT['languages']['levels'];
+type StudyTitleKey =
+    | `degrees.${keyof EducationT['degrees']}.degree`
+    | `certifications.${CertificationId}.name`
+    | `studies.${keyof EducationT['studies']}.title`;
 
 function formatEducationDate(
     date: string,
@@ -18,6 +27,12 @@ function formatEducationDate(
     options: Intl.DateTimeFormatOptions,
 ) {
     const [year, month, day] = date.split('-').map(Number);
+    if (!year) return date;
+    if (!month) {
+        return new Intl.DateTimeFormat(language, { year: 'numeric' }).format(
+            new Date(year, 0, 1),
+        );
+    }
     return new Intl.DateTimeFormat(language, options).format(
         new Date(year, month - 1, day || 1),
     );
@@ -31,25 +46,64 @@ export function EducationSection({
     const { t, i18n } = useTranslation('education');
     const SectionHeading = pageTitle ? 'h1' : 'h2';
     const DegreeHeading = pageTitle ? 'h2' : 'h3';
+    const location = useLocation();
+    const { selectedSkillId, onSelect } = useSkillExplorer();
+    const degreeStudies = studies.filter(
+        (study) => study.id === 'software-engineering',
+    );
+    const standaloneCourses = studies.filter(
+        (study) =>
+            study.id !== 'software-engineering' &&
+            (study.certificateIds?.length ?? 0) === 0,
+    );
+
+    useEffect(() => {
+        const entryId = new URLSearchParams(location.search).get('entry');
+        if (!entryId) return;
+        const target = document.getElementById(`education-${entryId}`);
+        target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target?.focus({ preventScroll: true });
+    }, [location.search]);
 
     return (
         <section className="education container">
             <SectionHeading>{t('title')}</SectionHeading>
-            {profile.education.map((edu) => (
-                <div key={edu.id} className="education__item">
+            {degreeStudies.map((study) => (
+                <div
+                    key={study.id}
+                    id={`education-${study.id}`}
+                    tabIndex={-1}
+                    className="education__item"
+                >
                     <DegreeHeading>
-                        {t(`degrees.${edu.id as EducationDegreeId}.degree`)}
+                        <SkillText
+                            ns="education"
+                            i18nKey={study.titleKey as StudyTitleKey}
+                            origin={{ kind: 'education', id: study.id }}
+                        />
                     </DegreeHeading>
-                    <p className="education__institution">{edu.institution}</p>
-                    <p className="education__period">
-                        {edu.start} —{' '}
-                        {edu.end
-                            ? formatEducationDate(edu.end, i18n.language, {
-                                  month: 'long',
-                                  year: 'numeric',
-                              })
-                            : t('present')}
-                    </p>
+                    <p className="education__institution">{study.org}</p>
+                    {study.period && (
+                        <p className="education__period">
+                            {formatEducationDate(
+                                study.period.start,
+                                i18n.language,
+                                { month: 'long', year: 'numeric' },
+                            )}{' '}
+                            —{' '}
+                            {formatEducationDate(
+                                study.period.end,
+                                i18n.language,
+                                { month: 'long', year: 'numeric' },
+                            )}
+                        </p>
+                    )}
+                    <SkillGroups
+                        skillIds={study.skillIds}
+                        origin={{ kind: 'education', id: study.id }}
+                        selectedSkillId={selectedSkillId}
+                        onSelect={onSelect}
+                    />
                 </div>
             ))}
 
@@ -60,9 +114,17 @@ export function EducationSection({
                         `certifications.${cert.id as CertificationId}.name`,
                     );
                     const driveUrl = `https://drive.google.com/file/d/${cert.driveFileId}`;
+                    const study = studies.find((item) =>
+                        item.certificateIds?.includes(cert.id),
+                    );
 
                     return (
-                        <div key={cert.id} className="education__item">
+                        <div
+                            key={cert.id}
+                            id={study ? `education-${study.id}` : undefined}
+                            tabIndex={study ? -1 : undefined}
+                            className="education__item"
+                        >
                             <DocumentPreview
                                 trigger="thumbnail"
                                 document={{
@@ -73,7 +135,20 @@ export function EducationSection({
                                     downloadUrl: `https://drive.google.com/uc?export=download&id=${cert.driveFileId}`,
                                 }}
                             />
-                            <h3>{title}</h3>
+                            <h3>
+                                <SkillText
+                                    ns="education"
+                                    i18nKey={`certifications.${cert.id as CertificationId}.name`}
+                                    origin={
+                                        study
+                                            ? {
+                                                  kind: 'education',
+                                                  id: study.id,
+                                              }
+                                            : undefined
+                                    }
+                                />
+                            </h3>
                             <p className="education__institution">
                                 {t('certificationLabels.issuer')}: {cert.issuer}
                             </p>
@@ -95,9 +170,76 @@ export function EducationSection({
                                     },
                                 )}
                             </p>
+                            {study && (
+                                <SkillGroups
+                                    skillIds={study.skillIds}
+                                    origin={{
+                                        kind: 'education',
+                                        id: study.id,
+                                    }}
+                                    selectedSkillId={selectedSkillId}
+                                    onSelect={onSelect}
+                                />
+                            )}
                         </div>
                     );
                 })}
+            </div>
+
+            <h2>{t('coursesTitle')}</h2>
+            <div className="education__grid">
+                {standaloneCourses.map((study) => (
+                    <div
+                        key={`course-${study.id}`}
+                        id={`education-${study.id}`}
+                        tabIndex={-1}
+                        className="education__item"
+                    >
+                        <h3>
+                            <SkillText
+                                ns="education"
+                                i18nKey={study.titleKey as StudyTitleKey}
+                                origin={{ kind: 'education', id: study.id }}
+                            />
+                        </h3>
+                        {study.org && (
+                            <p className="education__institution">{study.org}</p>
+                        )}
+                        {study.period && (
+                            <p className="education__period">
+                                {formatEducationDate(
+                                    study.period.start,
+                                    i18n.language,
+                                    { month: 'long', year: 'numeric' },
+                                )}{' '}
+                                —{' '}
+                                {formatEducationDate(
+                                    study.period.end,
+                                    i18n.language,
+                                    { month: 'long', year: 'numeric' },
+                                )}
+                            </p>
+                        )}
+                        {study.completedAt && (
+                            <p className="education__period">
+                                {t('certificationLabels.date')}: {formatEducationDate(study.completedAt, i18n.language, { month: 'long', year: 'numeric' })}
+                            </p>
+                        )}
+                        {study.credentialUrl && (
+                            <p className="education__credential-link">
+                                <a href={study.credentialUrl} target="_blank" rel="noopener noreferrer">
+                                    {t('certificationLabels.openCourse')}
+                                </a>
+                            </p>
+                        )}
+                        <SkillGroups
+                            skillIds={study.skillIds}
+                            origin={{ kind: 'education', id: study.id }}
+                            selectedSkillId={selectedSkillId}
+                            onSelect={onSelect}
+                        />
+                    </div>
+                ))}
             </div>
 
             <h2>{t('languages.title')}</h2>

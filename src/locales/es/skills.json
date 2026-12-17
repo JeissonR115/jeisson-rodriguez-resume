@@ -1,5 +1,16 @@
 {
     "title": "Habilidades",
+    "groups": {
+        "technical": "Técnicas",
+        "soft": "Blandas"
+    },
+    "detail": {
+        "close": "Cerrar detalles de habilidad",
+        "example": "Ejemplo de uso",
+        "learnedAt": "Dónde la aprendí",
+        "openEntry": "Ver experiencia o estudio",
+        "openCertificate": "Ver certificado"
+    },
     "technical": {
         "title": "Habilidades Técnicas",
         "categories": {
@@ -10,8 +21,9 @@
         },
         "evidence": {
             "professional": "Experiencia profesional",
+            "academic": "Proyectos académicos",
             "personal": "Proyectos personales",
-            "learning": "En aprendizaje"
+            "training": "Formación"
         }
     },
     "soft": {
