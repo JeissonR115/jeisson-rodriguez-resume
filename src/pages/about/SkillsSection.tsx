@@ -1,20 +1,21 @@
-import {
-    getSkillName,
-    skills,
-    type SkillCategory,
-    type SkillRecord,
-} from '@/data/skillCatalog';
+import skillCatalog from '@/data/skillCatalog';
+import type SkillCatalogTypes from '@/data/skillCatalogTypes';
 import type { AppResources } from '@/locales/types';
 import { useTranslation } from 'react-i18next';
-import { useSkillExplorer } from '@/components/skills/SkillExplorer';
-import { SKILL_DETAIL_PANEL_ID } from '@/components/skills/SkillDetailPanel';
+import useSkillExplorer from '@/components/skills/useSkillExplorer';
+import skillDetailPanelId from '@/components/skills/skillDetailPanelId';
 import '@/components/skills/skillGroups.scss';
 import './skillsSection.scss';
-import { getSkillEvidence, getSkillProvenance } from '@/helpers/skillProvenance';
+import skillProvenance from '@/helpers/skillProvenance';
+
+const { getSkillName, skills } = skillCatalog;
+const { getSkillEvidence, getSkillProvenance } = skillProvenance;
 
 type SkillsT = AppResources['skills'];
 type SkillCategoryId = keyof SkillsT['technical']['categories'];
 type SkillEvidenceId = keyof SkillsT['technical']['evidence'];
+type SkillCategory = SkillCatalogTypes['SkillCategory'];
+type SkillRecord = SkillCatalogTypes['SkillRecord'];
 
 export function SkillsSection({ pageTitle = false }: { pageTitle?: boolean }) {
     const { t, i18n } = useTranslation('skills');
@@ -70,9 +71,7 @@ export function SkillsSection({ pageTitle = false }: { pageTitle?: boolean }) {
                                                 className="skills__item-name"
                                                 title={label}
                                                 aria-expanded={isSelected}
-                                                aria-controls={
-                                                    SKILL_DETAIL_PANEL_ID
-                                                }
+                                                aria-controls={skillDetailPanelId}
                                                 onClick={() =>
                                                     onSelect(skill.id)
                                                 }
@@ -119,7 +118,7 @@ export function SkillsSection({ pageTitle = false }: { pageTitle?: boolean }) {
                                 }
                                 title={label}
                                 aria-expanded={isSelected}
-                                aria-controls={SKILL_DETAIL_PANEL_ID}
+                                aria-controls={skillDetailPanelId}
                                 onClick={() => onSelect(skill.id)}
                             >
                                 {label}

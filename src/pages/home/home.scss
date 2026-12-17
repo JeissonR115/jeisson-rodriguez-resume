@@ -15,7 +15,6 @@
         flex-direction: column;
         width: 100%;
         min-width: 250px;
-        max-width: 600px;
     }
 
     &__badge {
@@ -78,7 +77,6 @@
         color: $text;
         font-size: $font-size-md;
         line-height: 1.62;
-        max-width: 540px;
         text-wrap: pretty;
         margin: $space-md 0 0;
     }

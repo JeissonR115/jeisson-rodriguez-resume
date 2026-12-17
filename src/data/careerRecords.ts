@@ -1,24 +1,22 @@
 import educationData from './education.json';
 import experienceData from './experiences.json';
+import en from '@/locales/en';
 import profile from './profile.json';
-import { skillsById } from './skillCatalog';
+import skillCatalog from './skillCatalog';
+import type SkillTypes from './skillTypes';
+import type CareerRecordTypes from './careerRecordTypes';
 
-export type LocalizedExample = { es: string; en: string };
-export type CareerPeriod = { start: string; end: string } | null;
-export type EvidenceType = 'professional' | 'academic' | 'training';
+const { skillsById } = skillCatalog;
 
-export type CareerRecord = {
-    id: string;
-    titleKey: string;
-    org: string | null;
-    period: CareerPeriod;
-    skillIds: string[];
-    examples: Record<string, LocalizedExample | null>;
-    certificateIds?: string[];
-    evidenceType: EvidenceType;
-    completedAt?: string;
-    credentialUrl?: string;
-};
+type SkillId = SkillTypes['SkillId'];
+type CareerRecordId = SkillTypes['CareerRecordId'];
+type SkillTranslationKey = SkillTypes['SkillTranslationKey'];
+
+type CareerPeriod = CareerRecordTypes['CareerPeriod'];
+type CareerRecord<Id extends CareerRecordId = CareerRecordId> = Omit<
+    CareerRecordTypes['CareerRecord'],
+    'id'
+> & { id: Id };
 
 function isObject(value: unknown): value is Record<string, unknown> {
     return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -48,7 +46,11 @@ function parseExample(value: unknown, recordId: string, skillId: string) {
     return { es: value.es, en: value.en };
 }
 
-function parseCareerRecords(value: unknown, kind: string): CareerRecord[] {
+function parseCareerRecords<Id extends CareerRecordId>(
+    value: unknown,
+    kind: string,
+    isRecordId: (id: string) => id is Id,
+): CareerRecord<Id>[] {
     if (!Array.isArray(value)) {
         throw new Error(`${kind}.json must contain an array of records`);
     }
@@ -56,7 +58,7 @@ function parseCareerRecords(value: unknown, kind: string): CareerRecord[] {
     const certificateIds = new Set(profile.certifications.map(({ id }) => id));
     const recordIds = new Set<string>();
 
-    return value.map((item): CareerRecord => {
+    return value.map((item): CareerRecord<Id> => {
         if (!isObject(item) || !isObject(item.examples)) {
             throw new Error(`Invalid ${kind} record`);
         }
@@ -70,7 +72,6 @@ function parseCareerRecords(value: unknown, kind: string): CareerRecord[] {
             typeof titleKey !== 'string' ||
             (typeof org !== 'string' && org !== null) ||
             !Array.isArray(skillIds) ||
-            !skillIds.every((skillId) => typeof skillId === 'string') ||
             (evidenceType !== 'professional' && evidenceType !== 'academic' && evidenceType !== 'training') ||
             (completedAt !== undefined && (typeof completedAt !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])$/.test(completedAt))) ||
             (credentialUrl !== undefined && typeof credentialUrl !== 'string') ||
@@ -79,6 +80,10 @@ function parseCareerRecords(value: unknown, kind: string): CareerRecord[] {
                     !linkedIds.every((certificateId) => typeof certificateId === 'string')))
         ) {
             throw new Error(`Invalid ${kind} record: ${String(id)}`);
+        }
+
+        if (!isRecordId(id)) {
+            throw new Error(`Unknown ${kind} record ID: ${id}`);
         }
 
         if ((completedAt === undefined) !== (credentialUrl === undefined)) {
@@ -101,11 +106,20 @@ function parseCareerRecords(value: unknown, kind: string): CareerRecord[] {
         }
         recordIds.add(id);
 
-        for (const skillId of skillIds) {
-            if (!skillsById.has(skillId)) {
-                throw new Error(`Unknown skill ID in ${kind} record ${id}: ${skillId}`);
+        const typedSkillIds = skillIds.map((skillId): SkillId => {
+            const skill =
+                typeof skillId === 'string'
+                    ? [...skillsById.values()].find(
+                          ({ id: knownId }) => knownId === skillId,
+                      )
+                    : undefined;
+            if (!skill) {
+                throw new Error(
+                    `Unknown skill ID in ${kind} record ${id}: ${String(skillId)}`,
+                );
             }
-        }
+            return skill.id;
+        });
 
         const linkedCertificateIds = (linkedIds ?? []) as string[];
         for (const certificateId of linkedCertificateIds) {
@@ -118,18 +132,19 @@ function parseCareerRecords(value: unknown, kind: string): CareerRecord[] {
 
         const examples: CareerRecord['examples'] = {};
         for (const [skillId, example] of Object.entries(item.examples)) {
-            if (!skillIds.includes(skillId)) {
+            const knownSkillId = typedSkillIds.find((id) => id === skillId);
+            if (!knownSkillId) {
                 throw new Error(`Example references unrelated skill ${id}/${skillId}`);
             }
-            examples[skillId] = parseExample(example, id, skillId);
+            examples[knownSkillId] = parseExample(example, id, skillId);
         }
 
         return {
             id,
-            titleKey,
+            titleKey: titleKey as SkillTranslationKey,
             org,
             period: parsePeriod(item.period, id),
-            skillIds,
+            skillIds: typedSkillIds,
             examples,
             evidenceType,
             ...(completedAt === undefined ? {} : { completedAt }),
@@ -139,9 +154,33 @@ function parseCareerRecords(value: unknown, kind: string): CareerRecord[] {
     });
 }
 
-export const experiences = parseCareerRecords(experienceData, 'experiences');
-export const studies = parseCareerRecords(educationData, 'education');
+function isExperienceId(id: string): id is SkillTypes['ExperienceId'] {
+    return Object.hasOwn(en.experience.items, id);
+}
 
-export function getCareerExample(record: CareerRecord, skillId: string) {
+function isEducationId(id: string): id is SkillTypes['EducationId'] {
+    return (
+        Object.hasOwn(en.education.degrees, id) ||
+        Object.hasOwn(en.education.studies, id) ||
+        Object.hasOwn(en.education.certifications, id)
+    );
+}
+
+const experiences = parseCareerRecords(
+    experienceData,
+    'experiences',
+    isExperienceId,
+);
+const studies = parseCareerRecords(
+    educationData,
+    'education',
+    isEducationId,
+);
+
+function getCareerExample(record: CareerRecord, skillId: SkillId) {
     return record.examples[skillId] ?? null;
 }
+
+const careerRecords = { experiences, studies, getCareerExample };
+
+export default careerRecords;

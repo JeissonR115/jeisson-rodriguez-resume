@@ -1,10 +1,10 @@
 import Button from '@/components/ui/button';
 import Carousel from '@/components/ui/carousel';
 import { SkillMention } from '@/components/skills/SkillMention';
-import { SkillText } from '@/components/skills/SkillText';
+import SkillText from '@/components/skills/SkillText';
 import { CodeSymbol, ScoreDots, SectionDivider } from '@/components/decor';
 import projectsData from '@/data/projects.json';
-import { projects } from '@/data/projectCatalog';
+import projectCatalog from '@/data/projectCatalog';
 import type { AppResources } from '@/locales/types';
 import { useModal } from '@/services/modal/useModal';
 import { useEffect, useState } from 'react';
@@ -17,6 +17,7 @@ type ProjectId = keyof ProjectsT['items'];
 
 function Projects() {
     const { t } = useTranslation('projects');
+    const { projects } = projectCatalog;
     const { openModal } = useModal();
     const [carouselIndexes, setCarouselIndexes] = useState<
         Record<string, number>

@@ -1,60 +1,55 @@
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { getSkillName, skillsById } from '@/data/skillCatalog';
-import { SkillDetailPanel } from './SkillDetailPanel';
-import type { SkillOrigin } from './SkillGroups';
-import { getSkillProvenance } from '@/helpers/skillProvenance';
-import {
-    experiences,
-    getCareerExample,
-    type CareerRecord,
-} from '@/data/careerRecords';
-import { getProjectExample, projectRecords } from '@/data/projectCatalog';
+import skillCatalog from '@/data/skillCatalog';
+import SkillDetailPanel from './SkillDetailPanel';
+import type SkillOrigin from './SkillOrigin';
+import type SkillTypes from '@/data/skillTypes';
+import skillProvenance from '@/helpers/skillProvenance';
+import careerRecords from '@/data/careerRecords';
+import projectCatalog from '@/data/projectCatalog';
 import { Link } from 'react-router-dom';
-import { SkillText } from './SkillText';
+import SkillText from './SkillText';
+import skillExplorerContext from './skillExplorerContext';
+import type CareerRecordTypes from '@/data/careerRecordTypes';
 
-export type SkillExplorerActions = {
-    selectedSkillId: string | null;
-    onSelect: (skillId: string, origin?: SkillOrigin) => void;
-};
+const { getSkillName } = skillCatalog;
+type CareerRecord = CareerRecordTypes['CareerRecord'];
 
 type SkillSelection = {
-    skillId: string;
+    skillId: SkillTypes['SkillId'];
     origin?: SkillOrigin;
 };
 
-const SkillExplorerContext = createContext<SkillExplorerActions | null>(null);
-
-export function useSkillExplorer() {
-    const context = useContext(SkillExplorerContext);
-    if (!context) {
-        throw new Error(
-            'useSkillExplorer must be used inside SkillExplorerProvider',
-        );
-    }
-    return context;
-}
-
-export function SkillExplorerProvider({ children }: { children: ReactNode }) {
+function SkillExplorer({ children }: { children: ReactNode }) {
     const [selection, setSelection] = useState<SkillSelection | null>(null);
     const { t, i18n } = useTranslation('skills');
-    const skill = selection ? skillsById.get(selection.skillId) : undefined;
+    const skill = selection
+        ? skillCatalog.skillsById.get(selection.skillId)
+        : undefined;
     const language = i18n.resolvedLanguage ?? i18n.language;
 
-    const onSelect = (skillId: string, origin?: SkillOrigin) => {
+    const onSelect = (
+        skillId: SkillTypes['SkillId'],
+        origin?: SkillOrigin,
+    ) => {
         setSelection({ skillId, origin });
     };
     const closePanel = () => setSelection(null);
 
-    const provenance = skill ? getSkillProvenance(skill.id) : null;
+    const provenance = skill
+        ? skillProvenance.getSkillProvenance(skill.id)
+        : null;
     const exampleLanguage = language.toLowerCase().startsWith('es')
         ? 'es'
         : 'en';
     const displayExample = (record: CareerRecord) =>
-        getCareerExample(record, skill!.id)?.[exampleLanguage] ?? '[PENDIENTE]';
+        careerRecords.getCareerExample(record, skill!.id)?.[exampleLanguage] ??
+        '[PENDIENTE]';
     const originRecord = selection?.origin
         ? selection.origin.kind === 'experience'
-            ? experiences.find(({ id }) => id === selection.origin?.id)
+            ? careerRecords.experiences.find(
+                  ({ id }) => id === selection.origin?.id,
+              )
             : selection.origin.kind === 'education'
               ? provenance?.studies.find(
                     ({ record }) => record.id === selection.origin?.id,
@@ -63,11 +58,13 @@ export function SkillExplorerProvider({ children }: { children: ReactNode }) {
         : undefined;
     const originProject =
         selection?.origin?.kind === 'project'
-            ? projectRecords.find(({ id }) => id === selection.origin?.id)
+            ? projectCatalog.projectRecords.find(
+                  ({ id }) => id === selection.origin?.id,
+              )
             : undefined;
 
     return (
-        <SkillExplorerContext.Provider
+        <skillExplorerContext.Provider
             value={{
                 selectedSkillId: selection?.skillId ?? null,
                 onSelect,
@@ -95,13 +92,14 @@ export function SkillExplorerProvider({ children }: { children: ReactNode }) {
                             ) : selection?.origin?.kind === 'education' &&
                               originRecord ? (
                                 <p>
-                                    {getCareerExample(originRecord, skill.id)?.[
-                                        exampleLanguage
-                                    ] ?? '[PENDIENTE]'}
+                                    {careerRecords.getCareerExample(
+                                        originRecord,
+                                        skill.id,
+                                    )?.[exampleLanguage] ?? '[PENDIENTE]'}
                                 </p>
                             ) : originProject ? (
                                 <p>
-                                    {getProjectExample(
+                                    {projectCatalog.getProjectExample(
                                         originProject,
                                         skill.id,
                                     )?.[exampleLanguage] ?? '[PENDIENTE]'}
@@ -111,8 +109,11 @@ export function SkillExplorerProvider({ children }: { children: ReactNode }) {
                                     {provenance?.experiences.map((record) => (
                                         <li key={record.id}>
                                             <strong>
-                                                <SkillText ns="experience" i18nKey={record.titleKey} />{' '}—{' '}
-                                                {record.org}
+                                                <SkillText
+                                                    ns="experience"
+                                                    i18nKey={record.titleKey}
+                                                />{' '}
+                                                — {record.org}
                                             </strong>
                                             <p>{displayExample(record)}</p>
                                         </li>
@@ -120,11 +121,14 @@ export function SkillExplorerProvider({ children }: { children: ReactNode }) {
                                     {provenance?.studies.map(({ record }) => (
                                         <li key={record.id}>
                                             <strong>
-                                                <SkillText ns="education" i18nKey={record.titleKey} />{' '}—{' '}
-                                                {record.org}
+                                                <SkillText
+                                                    ns="education"
+                                                    i18nKey={record.titleKey}
+                                                />{' '}
+                                                — {record.org}
                                             </strong>
                                             <p>
-                                                {getCareerExample(
+                                                {careerRecords.getCareerExample(
                                                     record,
                                                     skill.id,
                                                 )?.[exampleLanguage] ??
@@ -135,10 +139,13 @@ export function SkillExplorerProvider({ children }: { children: ReactNode }) {
                                     {provenance?.projects.map((project) => (
                                         <li key={`project-${project.id}`}>
                                             <strong>
-                                                <SkillText ns="projects" i18nKey={project.titleKey} />
+                                                <SkillText
+                                                    ns="projects"
+                                                    i18nKey={project.titleKey}
+                                                />
                                             </strong>
                                             <p>
-                                                {getProjectExample(
+                                                {projectCatalog.getProjectExample(
                                                     project,
                                                     skill.id,
                                                 )?.[exampleLanguage] ??
@@ -154,10 +161,13 @@ export function SkillExplorerProvider({ children }: { children: ReactNode }) {
                                 {t('detail.learnedAt')}
                             </h3>
                             <ul>
-                                {provenance?.experiences.map((record) => (
+                            {provenance?.experiences.map((record) => (
                                     <li key={`experience-${record.id}`}>
-                                        <SkillText ns="experience" i18nKey={record.titleKey} />{' '}—{' '}
-                                        {record.org}{' '}
+                                        <SkillText
+                                            ns="experience"
+                                            i18nKey={record.titleKey}
+                                        />{' '}
+                                        — {record.org}{' '}
                                         <Link
                                             to={`/experience?entry=${record.id}`}
                                             onClick={closePanel}
@@ -169,8 +179,13 @@ export function SkillExplorerProvider({ children }: { children: ReactNode }) {
                                 {provenance?.studies.map(
                                     ({ record, certificates }) => (
                                         <li key={`study-${record.id}`}>
-                                            <SkillText ns="education" i18nKey={record.titleKey} />
-                                            {record.org ? ` — ${record.org}` : ''}{' '}
+                                            <SkillText
+                                                ns="education"
+                                                i18nKey={record.titleKey}
+                                            />
+                                            {record.org
+                                                ? ` — ${record.org}`
+                                                : ''}{' '}
                                             <Link
                                                 to={`/education?entry=${record.id}`}
                                                 onClick={closePanel}
@@ -178,8 +193,14 @@ export function SkillExplorerProvider({ children }: { children: ReactNode }) {
                                                 {t('detail.openEntry')}
                                             </Link>
                                             {record.credentialUrl && (
-                                                <a href={record.credentialUrl} target="_blank" rel="noopener noreferrer">
-                                                    {t('detail.openCertificate')}
+                                                <a
+                                                    href={record.credentialUrl}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                >
+                                                    {t(
+                                                        'detail.openCertificate',
+                                                    )}
                                                 </a>
                                             )}
                                             {certificates.map((certificate) => (
@@ -189,7 +210,9 @@ export function SkillExplorerProvider({ children }: { children: ReactNode }) {
                                                     target="_blank"
                                                     rel="noreferrer noopener"
                                                 >
-                                                    {t('detail.openCertificate')}
+                                                    {t(
+                                                        'detail.openCertificate',
+                                                    )}
                                                 </a>
                                             ))}
                                         </li>
@@ -197,7 +220,10 @@ export function SkillExplorerProvider({ children }: { children: ReactNode }) {
                                 )}
                                 {provenance?.projects.map((project) => (
                                     <li key={`project-${project.id}`}>
-                                        <SkillText ns="projects" i18nKey={project.titleKey} />{' '}
+                                        <SkillText
+                                            ns="projects"
+                                            i18nKey={project.titleKey}
+                                        />{' '}
                                         <Link
                                             to={`/projects?entry=${project.id}`}
                                             onClick={closePanel}
@@ -211,6 +237,8 @@ export function SkillExplorerProvider({ children }: { children: ReactNode }) {
                     </div>
                 )}
             </SkillDetailPanel>
-        </SkillExplorerContext.Provider>
+        </skillExplorerContext.Provider>
     );
 }
+
+export default SkillExplorer;

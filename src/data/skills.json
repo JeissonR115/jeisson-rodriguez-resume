@@ -1,22 +1,19 @@
-[
-    {
-        "id": "vb-dotnet",
+{
+    "vb-dotnet": {
         "type": "technical",
         "name": {
             "es": "VB.NET",
             "en": "VB.NET"
         }
     },
-    {
-        "id": "csharp",
+    "csharp": {
         "type": "technical",
         "name": {
             "es": "C#",
             "en": "C#"
         }
     },
-    {
-        "id": "react",
+    "react": {
         "type": "technical",
         "name": {
             "es": "React.js",
@@ -25,8 +22,7 @@
         "category": "frontend",
         "showInSkills": true
     },
-    {
-        "id": "javascript",
+    "javascript": {
         "type": "technical",
         "name": {
             "es": "JavaScript",
@@ -35,8 +31,7 @@
         "category": "frontend",
         "showInSkills": true
     },
-    {
-        "id": "sql-server",
+    "sql-server": {
         "type": "technical",
         "name": {
             "es": "SQL Server",
@@ -45,8 +40,7 @@
         "category": "databases",
         "showInSkills": true
     },
-    {
-        "id": "rest-apis",
+    "rest-apis": {
         "type": "technical",
         "name": {
             "es": "APIs REST",
@@ -55,8 +49,7 @@
         "category": "backend",
         "showInSkills": true
     },
-    {
-        "id": "git",
+    "git": {
         "type": "technical",
         "name": {
             "es": "Git",
@@ -65,8 +58,7 @@
         "category": "vcs",
         "showInSkills": true
     },
-    {
-        "id": "github",
+    "github": {
         "type": "technical",
         "name": {
             "es": "GitHub",
@@ -74,16 +66,14 @@
         },
         "category": "vcs"
     },
-    {
-        "id": "technical-documentation",
+    "technical-documentation": {
         "type": "technical",
         "name": {
             "es": "Documentación técnica",
             "en": "Technical documentation"
         }
     },
-    {
-        "id": "dotnet-8",
+    "dotnet-8": {
         "type": "technical",
         "name": {
             "es": ".NET 8",
@@ -92,8 +82,7 @@
         "category": "backend",
         "showInSkills": true
     },
-    {
-        "id": "aspnet-core",
+    "aspnet-core": {
         "type": "technical",
         "name": {
             "es": "ASP.NET Core",
@@ -101,8 +90,7 @@
         },
         "category": "backend"
     },
-    {
-        "id": "entity-framework-core",
+    "entity-framework-core": {
         "type": "technical",
         "name": {
             "es": "Entity Framework Core",
@@ -111,8 +99,7 @@
         "category": "backend",
         "showInSkills": true
     },
-    {
-        "id": "wcf-microservices",
+    "wcf-microservices": {
         "type": "technical",
         "name": {
             "es": "Migración de WCF a microservicios",
@@ -120,8 +107,7 @@
         },
         "category": "backend"
     },
-    {
-        "id": "sql-procedures",
+    "sql-procedures": {
         "type": "technical",
         "name": {
             "es": "Consultas y procedimientos almacenados",
@@ -129,8 +115,7 @@
         },
         "category": "databases"
     },
-    {
-        "id": "typescript",
+    "typescript": {
         "type": "technical",
         "name": {
             "es": "TypeScript",
@@ -139,8 +124,7 @@
         "category": "frontend",
         "showInSkills": true
     },
-    {
-        "id": "react-context-hooks",
+    "react-context-hooks": {
         "type": "technical",
         "name": {
             "es": "Context API y custom hooks",
@@ -148,8 +132,7 @@
         },
         "category": "frontend"
     },
-    {
-        "id": "reusable-components",
+    "reusable-components": {
         "type": "technical",
         "name": {
             "es": "Componentes reutilizables",
@@ -157,16 +140,14 @@
         },
         "category": "frontend"
     },
-    {
-        "id": "agile-methodologies",
+    "agile-methodologies": {
         "type": "technical",
         "name": {
             "es": "Metodologías ágiles",
             "en": "Agile methodologies"
         }
     },
-    {
-        "id": "nodejs",
+    "nodejs": {
         "type": "technical",
         "name": {
             "es": "Node.js",
@@ -174,8 +155,7 @@
         },
         "category": "backend"
     },
-    {
-        "id": "express",
+    "express": {
         "type": "technical",
         "name": {
             "es": "Express",
@@ -183,8 +163,7 @@
         },
         "category": "backend"
     },
-    {
-        "id": "mongodb",
+    "mongodb": {
         "type": "technical",
         "name": {
             "es": "MongoDB",
@@ -192,8 +171,7 @@
         },
         "category": "databases"
     },
-    {
-        "id": "chartjs",
+    "chartjs": {
         "type": "technical",
         "name": {
             "es": "Chart.js",
@@ -201,8 +179,7 @@
         },
         "category": "frontend"
     },
-    {
-        "id": "sensor-data-visualization",
+    "sensor-data-visualization": {
         "type": "technical",
         "name": {
             "es": "Visualización de datos de sensores",
@@ -210,32 +187,28 @@
         },
         "category": "frontend"
     },
-    {
-        "id": "programming-fundamentals",
+    "programming-fundamentals": {
         "type": "technical",
         "name": {
             "es": "Fundamentos de programación",
             "en": "Programming fundamentals"
         }
     },
-    {
-        "id": "databases",
+    "databases": {
         "type": "technical",
         "name": {
             "es": "Bases de datos",
             "en": "Databases"
         }
     },
-    {
-        "id": "software-engineering",
+    "software-engineering": {
         "type": "technical",
         "name": {
             "es": "Ingeniería de software",
             "en": "Software engineering"
         }
     },
-    {
-        "id": "web-fundamentals",
+    "web-fundamentals": {
         "type": "technical",
         "name": {
             "es": "Fundamentos web",
@@ -243,8 +216,7 @@
         },
         "category": "frontend"
     },
-    {
-        "id": "java",
+    "java": {
         "type": "technical",
         "name": {
             "es": "Java",
@@ -252,8 +224,7 @@
         },
         "category": "backend"
     },
-    {
-        "id": "html",
+    "html": {
         "type": "technical",
         "name": {
             "es": "HTML",
@@ -262,8 +233,7 @@
         "category": "frontend",
         "showInSkills": true
     },
-    {
-        "id": "css",
+    "css": {
         "type": "technical",
         "name": {
             "es": "CSS",
@@ -272,8 +242,7 @@
         "category": "frontend",
         "showInSkills": true
     },
-    {
-        "id": "jquery",
+    "jquery": {
         "type": "technical",
         "name": {
             "es": "jQuery",
@@ -281,8 +250,7 @@
         },
         "category": "frontend"
     },
-    {
-        "id": "dotnet-framework",
+    "dotnet-framework": {
         "type": "technical",
         "name": {
             "es": ".NET Framework",
@@ -290,8 +258,7 @@
         },
         "category": "backend"
     },
-    {
-        "id": "wcf",
+    "wcf": {
         "type": "technical",
         "name": {
             "es": "WCF",
@@ -299,8 +266,7 @@
         },
         "category": "backend"
     },
-    {
-        "id": "communication",
+    "communication": {
         "type": "soft",
         "name": {
             "es": "Comunicación",
@@ -308,8 +274,7 @@
         },
         "showInSkills": true
     },
-    {
-        "id": "teamwork",
+    "teamwork": {
         "type": "soft",
         "name": {
             "es": "Trabajo en equipo",
@@ -317,16 +282,14 @@
         },
         "showInSkills": true
     },
-    {
-        "id": "fast-learning",
+    "fast-learning": {
         "type": "soft",
         "name": {
             "es": "Aprendizaje rápido",
             "en": "Fast learning"
         }
     },
-    {
-        "id": "adaptability",
+    "adaptability": {
         "type": "soft",
         "name": {
             "es": "Adaptabilidad",
@@ -334,16 +297,14 @@
         },
         "showInSkills": true
     },
-    {
-        "id": "attention-to-detail",
+    "attention-to-detail": {
         "type": "soft",
         "name": {
             "es": "Atención al detalle",
             "en": "Attention to detail"
         }
     },
-    {
-        "id": "problem-solving",
+    "problem-solving": {
         "type": "soft",
         "name": {
             "es": "Resolución de problemas",
@@ -351,24 +312,21 @@
         },
         "showInSkills": true
     },
-    {
-        "id": "responsibility",
+    "responsibility": {
         "type": "soft",
         "name": {
             "es": "Responsabilidad",
             "en": "Responsibility"
         }
     },
-    {
-        "id": "deadline-commitment",
+    "deadline-commitment": {
         "type": "soft",
         "name": {
             "es": "Cumplimiento de plazos",
             "en": "Meeting deadlines"
         }
     },
-    {
-        "id": "nextjs",
+    "nextjs": {
         "type": "technical",
         "name": {
             "es": "Next.js",
@@ -376,8 +334,7 @@
         },
         "category": "frontend"
     },
-    {
-        "id": "nestjs",
+    "nestjs": {
         "type": "technical",
         "name": {
             "es": "NestJS",
@@ -385,8 +342,7 @@
         },
         "category": "backend"
     },
-    {
-        "id": "prisma",
+    "prisma": {
         "type": "technical",
         "name": {
             "es": "Prisma",
@@ -394,8 +350,7 @@
         },
         "category": "backend"
     },
-    {
-        "id": "postgresql",
+    "postgresql": {
         "type": "technical",
         "name": {
             "es": "PostgreSQL",
@@ -403,24 +358,21 @@
         },
         "category": "databases"
     },
-    {
-        "id": "godot-4",
+    "godot-4": {
         "type": "technical",
         "name": {
             "es": "Godot 4",
             "en": "Godot 4"
         }
     },
-    {
-        "id": "gdscript",
+    "gdscript": {
         "type": "technical",
         "name": {
             "es": "GDScript",
             "en": "GDScript"
         }
     },
-    {
-        "id": "scss",
+    "scss": {
         "type": "technical",
         "name": {
             "es": "SCSS",
@@ -428,12 +380,11 @@
         },
         "category": "frontend"
     },
-    {
-        "id": "esp32",
+    "esp32": {
         "type": "technical",
         "name": {
             "es": "ESP32",
             "en": "ESP32"
         }
     }
-]
+}

@@ -1,18 +1,18 @@
+import skillCatalog from '@/data/skillCatalog';
+import type SkillTypes from '@/data/skillTypes';
 import { useTranslation } from 'react-i18next';
-import { getSkillName, skillsById } from '@/data/skillCatalog';
-import { SKILL_DETAIL_PANEL_ID } from './SkillDetailPanel';
+import skillDetailPanelId from './skillDetailPanelId';
 import './skillGroups.scss';
+import type SkillOrigin from './SkillOrigin';
 
-export type SkillOrigin = {
-    kind: 'experience' | 'education' | 'project';
-    id: string;
-};
+type SkillId = SkillTypes['SkillId'];
+const { getSkillName, skillsById } = skillCatalog;
 
 type SkillGroupsProps = {
-    skillIds: string[];
+    skillIds: SkillId[];
     origin: SkillOrigin;
-    selectedSkillId: string | null;
-    onSelect: (skillId: string, origin: SkillOrigin) => void;
+    selectedSkillId: SkillId | null;
+    onSelect: (skillId: SkillId, origin: SkillOrigin) => void;
 };
 
 export function SkillGroups({
@@ -66,7 +66,7 @@ export function SkillGroups({
                                         }
                                         title={label}
                                         aria-expanded={isSelected}
-                                        aria-controls={SKILL_DETAIL_PANEL_ID}
+                                        aria-controls={skillDetailPanelId}
                                         onClick={() =>
                                             onSelect(skill.id, origin)
                                         }

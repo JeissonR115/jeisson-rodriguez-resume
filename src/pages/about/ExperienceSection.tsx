@@ -1,12 +1,12 @@
-import { experiences } from '@/data/careerRecords';
-import { useSkillExplorer } from '@/components/skills/SkillExplorer';
+import careerRecords from '@/data/careerRecords';
+import useSkillExplorer from '@/components/skills/useSkillExplorer';
 import { SkillGroups } from '@/components/skills/SkillGroups';
 import type { AppResources } from '@/locales/types';
 import { useTranslation } from 'react-i18next';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import './experienceSection.scss';
-import { SkillText } from '@/components/skills/SkillText';
+import SkillText from '@/components/skills/SkillText';
 
 type ExperienceT = AppResources['experience'];
 type ExperienceItemId = keyof ExperienceT['items'];
@@ -24,6 +24,7 @@ export function ExperienceSection({
     const language = i18n.resolvedLanguage ?? i18n.language;
     const location = useLocation();
     const { selectedSkillId, onSelect } = useSkillExplorer();
+    const { experiences } = careerRecords;
 
     useEffect(() => {
         const entryId = new URLSearchParams(location.search).get('entry');
