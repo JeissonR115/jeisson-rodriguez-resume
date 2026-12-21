@@ -26,6 +26,7 @@
     &--tag {
         display: inline-flex;
         align-items: center;
+        gap: $space-xs;
         text-decoration: none;
         transition:
             color $transition-fast,

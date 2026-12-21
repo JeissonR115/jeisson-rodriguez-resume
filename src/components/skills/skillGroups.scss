@@ -23,6 +23,9 @@
 }
 
 .skill-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-xs;
     max-width: 100%;
     overflow: hidden;
     padding: $space-xs $space-sm;

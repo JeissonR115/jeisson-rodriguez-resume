@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import skillDetailPanelId from './skillDetailPanelId';
 import './skillGroups.scss';
 import type SkillOrigin from './SkillOrigin';
+import SkillIcon from './SkillIcon';
 
 type SkillId = SkillTypes['SkillId'];
 const { getSkillName, skillsById } = skillCatalog;
@@ -13,6 +14,7 @@ type SkillGroupsProps = {
     origin: SkillOrigin;
     selectedSkillId: SkillId | null;
     onSelect: (skillId: SkillId, origin: SkillOrigin) => void;
+    showIcons?: boolean;
 };
 
 export function SkillGroups({
@@ -20,6 +22,7 @@ export function SkillGroups({
     origin,
     selectedSkillId,
     onSelect,
+    showIcons = false,
 }: SkillGroupsProps) {
     const { t, i18n } = useTranslation('skills');
     const language = i18n.resolvedLanguage ?? i18n.language;
@@ -71,6 +74,9 @@ export function SkillGroups({
                                             onSelect(skill.id, origin)
                                         }
                                     >
+                                        {showIcons && (
+                                            <SkillIcon skillId={skill.id} />
+                                        )}{' '}
                                         {label}
                                     </button>
                                 );

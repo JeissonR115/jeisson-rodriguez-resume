@@ -6,9 +6,8 @@
     },
     "detail": {
         "close": "Close skill details",
-        "example": "Usage example",
         "learnedAt": "Where I learned it",
-        "openEntry": "View experience or study",
+        "openEntry": "View context",
         "openCertificate": "View certificate"
     },
     "technical": {

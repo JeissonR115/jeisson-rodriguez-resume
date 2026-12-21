@@ -209,13 +209,8 @@
         gap: $space-xs;
     }
 
-    &__role,
-    &__demo-status {
+    &__role {
         flex: none;
-    }
-
-    &__demo-status {
-        font-size: $font-size-sm;
     }
 
     &__gallery-modal {

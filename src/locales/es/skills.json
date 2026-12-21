@@ -6,9 +6,8 @@
     },
     "detail": {
         "close": "Cerrar detalles de habilidad",
-        "example": "Ejemplo de uso",
         "learnedAt": "Dónde la aprendí",
-        "openEntry": "Ver experiencia o estudio",
+        "openEntry": "Ver contexto",
         "openCertificate": "Ver certificado"
     },
     "technical": {

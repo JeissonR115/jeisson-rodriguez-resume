@@ -64,6 +64,9 @@
         }
 
         &-name {
+            display: inline-flex;
+            align-items: center;
+            gap: $space-xs;
             font-size: $font-size-sm;
             font-weight: $font-weight-medium;
             color: $text-strong;

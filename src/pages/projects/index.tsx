@@ -180,6 +180,7 @@ function Projects() {
                                             key={skillId}
                                             skillId={skillId}
                                             variant="tag"
+                                            showIcon
                                             origin={{
                                                 kind: 'project',
                                                 id: project.id,
@@ -187,11 +188,6 @@ function Projects() {
                                         />
                                     ))}
                                 </div>
-                                {!project.demoUrl && (
-                                    <p className="projects__demo-status">
-                                        {t('actions.demoUnavailable')}
-                                    </p>
-                                )}
                                 <div className="projects__footer">
                                     <div className="projects__actions">
                                         {project.demoUrl && (

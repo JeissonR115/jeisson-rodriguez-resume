@@ -83,27 +83,31 @@ export function EducationSection({
                             origin={{ kind: 'education', id: study.id }}
                         />
                     </DegreeHeading>
-                    <p className="education__institution">{study.org}</p>
-                    {study.period && (
-                        <p className="education__period">
-                            {formatEducationDate(
-                                study.period.start,
-                                i18n.language,
-                                { month: 'long', year: 'numeric' },
-                            )}{' '}
-                            —{' '}
-                            {formatEducationDate(
-                                study.period.end,
-                                i18n.language,
-                                { month: 'long', year: 'numeric' },
-                            )}
-                        </p>
+                    {study.org?.trim() && (
+                        <p className="education__institution">{study.org}</p>
                     )}
+                    {study.period?.start?.trim() &&
+                        study.period.end?.trim() && (
+                            <p className="education__period">
+                                {formatEducationDate(
+                                    study.period.start,
+                                    i18n.language,
+                                    { month: 'long', year: 'numeric' },
+                                )}{' '}
+                                —{' '}
+                                {formatEducationDate(
+                                    study.period.end,
+                                    i18n.language,
+                                    { month: 'long', year: 'numeric' },
+                                )}
+                            </p>
+                        )}
                     <SkillGroups
                         skillIds={study.skillIds}
                         origin={{ kind: 'education', id: study.id }}
                         selectedSkillId={selectedSkillId}
                         onSelect={onSelect}
+                        showIcons
                     />
                 </div>
             ))}
@@ -126,16 +130,18 @@ export function EducationSection({
                             tabIndex={study ? -1 : undefined}
                             className="education__item"
                         >
-                            <DocumentPreview
-                                trigger="thumbnail"
-                                document={{
-                                    title,
-                                    thumbnailUrl: `${import.meta.env.BASE_URL}certificates/${cert.id}.png`,
-                                    previewUrl: `${driveUrl}/preview`,
-                                    openUrl: `${driveUrl}/view`,
-                                    downloadUrl: `https://drive.google.com/uc?export=download&id=${cert.driveFileId}`,
-                                }}
-                            />
+                            {cert.driveFileId?.trim() && (
+                                <DocumentPreview
+                                    trigger="thumbnail"
+                                    document={{
+                                        title,
+                                        thumbnailUrl: `${import.meta.env.BASE_URL}certificates/${cert.id}.png`,
+                                        previewUrl: `${driveUrl}/preview`,
+                                        openUrl: `${driveUrl}/view`,
+                                        downloadUrl: `https://drive.google.com/uc?export=download&id=${cert.driveFileId}`,
+                                    }}
+                                />
+                            )}
                             <h3>
                                 <SkillText
                                     ns="education"
@@ -150,27 +156,32 @@ export function EducationSection({
                                     }
                                 />
                             </h3>
-                            <p className="education__institution">
-                                {t('certificationLabels.issuer')}: {cert.issuer}
-                            </p>
-                            {'holder' in cert && (
+                            {cert.issuer?.trim() && (
+                                <p className="education__institution">
+                                    {t('certificationLabels.issuer')}:{' '}
+                                    {cert.issuer}
+                                </p>
+                            )}
+                            {'holder' in cert && cert.holder?.trim() && (
                                 <p className="education__institution">
                                     {t('certificationLabels.holder')}:{' '}
                                     {cert.holder}
                                 </p>
                             )}
-                            <p className="education__period">
-                                {t('certificationLabels.date')}:{' '}
-                                {formatEducationDate(
-                                    cert.issuedAt,
-                                    i18n.language,
-                                    {
-                                        day: 'numeric',
-                                        month: 'long',
-                                        year: 'numeric',
-                                    },
-                                )}
-                            </p>
+                            {cert.issuedAt?.trim() && (
+                                <p className="education__period">
+                                    {t('certificationLabels.date')}:{' '}
+                                    {formatEducationDate(
+                                        cert.issuedAt,
+                                        i18n.language,
+                                        {
+                                            day: 'numeric',
+                                            month: 'long',
+                                            year: 'numeric',
+                                        },
+                                    )}
+                                </p>
+                            )}
                             {study && (
                                 <SkillGroups
                                     skillIds={study.skillIds}
@@ -180,6 +191,7 @@ export function EducationSection({
                                     }}
                                     selectedSkillId={selectedSkillId}
                                     onSelect={onSelect}
+                                    showIcons
                                 />
                             )}
                         </div>
@@ -203,32 +215,44 @@ export function EducationSection({
                                 origin={{ kind: 'education', id: study.id }}
                             />
                         </h3>
-                        {study.org && (
-                            <p className="education__institution">{study.org}</p>
+                        {study.org?.trim() && (
+                            <p className="education__institution">
+                                {study.org}
+                            </p>
                         )}
-                        {study.period && (
+                        {study.period?.start?.trim() &&
+                            study.period.end?.trim() && (
+                                <p className="education__period">
+                                    {formatEducationDate(
+                                        study.period.start,
+                                        i18n.language,
+                                        { month: 'long', year: 'numeric' },
+                                    )}{' '}
+                                    —{' '}
+                                    {formatEducationDate(
+                                        study.period.end,
+                                        i18n.language,
+                                        { month: 'long', year: 'numeric' },
+                                    )}
+                                </p>
+                            )}
+                        {study.completedAt?.trim() && (
                             <p className="education__period">
+                                {t('certificationLabels.date')}:{' '}
                                 {formatEducationDate(
-                                    study.period.start,
-                                    i18n.language,
-                                    { month: 'long', year: 'numeric' },
-                                )}{' '}
-                                —{' '}
-                                {formatEducationDate(
-                                    study.period.end,
+                                    study.completedAt,
                                     i18n.language,
                                     { month: 'long', year: 'numeric' },
                                 )}
                             </p>
                         )}
-                        {study.completedAt && (
-                            <p className="education__period">
-                                {t('certificationLabels.date')}: {formatEducationDate(study.completedAt, i18n.language, { month: 'long', year: 'numeric' })}
-                            </p>
-                        )}
-                        {study.credentialUrl && (
+                        {study.credentialUrl?.trim() && (
                             <p className="education__credential-link">
-                                <a href={study.credentialUrl} target="_blank" rel="noopener noreferrer">
+                                <a
+                                    href={study.credentialUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
                                     {t('certificationLabels.openCourse')}
                                 </a>
                             </p>
@@ -238,6 +262,7 @@ export function EducationSection({
                             origin={{ kind: 'education', id: study.id }}
                             selectedSkillId={selectedSkillId}
                             onSelect={onSelect}
+                            showIcons
                         />
                     </div>
                 ))}

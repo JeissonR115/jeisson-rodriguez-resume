@@ -5,6 +5,7 @@ import skillDetailPanelId from './skillDetailPanelId';
 import useSkillExplorer from './useSkillExplorer';
 import type SkillOrigin from './SkillOrigin';
 import type SkillTypes from '@/data/skillTypes';
+import SkillIcon from './SkillIcon';
 import './skillMention.scss';
 
 type SkillId = SkillTypes['SkillId'];
@@ -16,6 +17,7 @@ type SkillMentionProps = {
     children?: ReactNode;
     variant?: 'inline' | 'tag';
     tone?: 'default' | 'accent';
+    showIcon?: boolean;
 };
 
 export function SkillMention({
@@ -24,6 +26,7 @@ export function SkillMention({
     children,
     variant = 'inline',
     tone = 'default',
+    showIcon = false,
 }: SkillMentionProps) {
     const { i18n } = useTranslation();
     const { selectedSkillId, onSelect } = useSkillExplorer();
@@ -47,6 +50,7 @@ export function SkillMention({
             aria-controls={skillDetailPanelId}
             onClick={() => onSelect(skillId, origin)}
         >
+            {showIcon && <SkillIcon skillId={skillId} />}
             {children ?? label}
         </button>
     );

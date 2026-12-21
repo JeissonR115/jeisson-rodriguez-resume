@@ -53,8 +53,6 @@ export function ExperienceSection({
                     const works = t(`items.${expId}.works`, {
                         returnObjects: true,
                     }) as string[];
-                    const current = exp.period?.end == null;
-
                     return (
                         <div
                             key={exp.id}
@@ -65,33 +63,34 @@ export function ExperienceSection({
                             <span
                                 className={
                                     'experience__marker' +
-                                    (current || i === 0
+                                    (i === 0
                                         ? ' experience__marker--active'
                                         : '')
                                 }
                             />
                             <div className="experience__card">
                                 <div className="experience__header">
-                                    <CompanyHeading>{exp.org}</CompanyHeading>
-                                    <span
-                                        className={
-                                            'experience__period' +
-                                            (current
-                                                ? ' experience__period--current'
-                                                : '')
-                                        }
-                                    >
-                                        {exp.period
-                                            ? `${formatMonth(exp.period.start)} — ${formatMonth(exp.period.end)}`
-                                            : t('present')}
-                                    </span>
+                                    {exp.org?.trim() && (
+                                        <CompanyHeading>
+                                            {exp.org}
+                                        </CompanyHeading>
+                                    )}
+                                    {exp.period?.start?.trim() &&
+                                        exp.period.end?.trim() && (
+                                            <span className="experience__period">
+                                                {formatMonth(exp.period.start)}{' '}
+                                                — {formatMonth(exp.period.end)}
+                                            </span>
+                                        )}
                                 </div>
                                 <p className="experience__role">
                                     {t(exp.titleKey as ExperienceTitleKey)}
                                 </p>
                                 {exp.id === 'mectronics-developer' && (
                                     <p className="experience__contract-note">
-                                        {t('items.mectronics-developer.contractNote')}
+                                        {t(
+                                            'items.mectronics-developer.contractNote',
+                                        )}
                                     </p>
                                 )}
                                 <p className="experience__description">

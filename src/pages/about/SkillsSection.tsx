@@ -7,6 +7,7 @@ import skillDetailPanelId from '@/components/skills/skillDetailPanelId';
 import '@/components/skills/skillGroups.scss';
 import './skillsSection.scss';
 import skillProvenance from '@/helpers/skillProvenance';
+import SkillIcon from '@/components/skills/SkillIcon';
 
 const { getSkillName, skills } = skillCatalog;
 const { getSkillEvidence, getSkillProvenance } = skillProvenance;
@@ -71,18 +72,32 @@ export function SkillsSection({ pageTitle = false }: { pageTitle?: boolean }) {
                                                 className="skills__item-name"
                                                 title={label}
                                                 aria-expanded={isSelected}
-                                                aria-controls={skillDetailPanelId}
+                                                aria-controls={
+                                                    skillDetailPanelId
+                                                }
                                                 onClick={() =>
                                                     onSelect(skill.id)
                                                 }
                                             >
+                                                <SkillIcon skillId={skill.id} />{' '}
                                                 {label}
                                             </button>
                                             <span className="skills__item-evidence">
                                                 {(() => {
-                                                    const provenance = getSkillProvenance(skill.id);
+                                                    const provenance =
+                                                        getSkillProvenance(
+                                                            skill.id,
+                                                        );
                                                     return provenance
-                                                        ? getSkillEvidence(provenance).map((source) => t(`technical.evidence.${source as SkillEvidenceId}`)).join(' · ')
+                                                        ? getSkillEvidence(
+                                                              provenance,
+                                                          )
+                                                              .map((source) =>
+                                                                  t(
+                                                                      `technical.evidence.${source as SkillEvidenceId}`,
+                                                                  ),
+                                                              )
+                                                              .join(' · ')
                                                         : '';
                                                 })()}
                                             </span>

@@ -6,7 +6,6 @@
         "demo": "Play in browser",
         "source": "View on GitHub",
         "role": "My role",
-        "demoUnavailable": "No live demo available yet",
         "expandGallery": "Enlarge {{project}} gallery",
         "galleryTitle": "{{project}} gallery",
         "closeGallery": "Close gallery"
