@@ -4,7 +4,9 @@
     "countLabel": "proyectos",
     "actions": {
         "demo": "Jugar en el navegador",
-        "source": "Ver en GitHub",
+        "source": "Ver repositorio",
+        "frontendSource": "Ver repositorio frontend",
+        "relatedExperience": "Experiencia relacionada",
         "role": "Mi rol",
         "expandGallery": "Ampliar galería de {{project}}",
         "galleryTitle": "Galería: {{project}}",
@@ -18,6 +20,7 @@
     "carousel": {
         "previous": "Elemento anterior",
         "next": "Elemento siguiente",
+        "videoTitle": "Video de {{project}}",
         "goToSlide": "Mostrar elemento {{current}} de {{total}}"
     },
     "items": {
@@ -30,6 +33,11 @@
             "name": "Keepy Uppy",
             "description": "Prototipo de juego local 2D para dos jugadores, hecho con <godot4>Godot 4</godot4>. Permite jugar contra otra persona o contra un bot y está en desarrollo.",
             "role": "Trabajé en mecánicas de movimiento, interacción con el globo, diseño de niveles y un oponente controlado por CPU."
+        },
+        "ambidata-pia": {
+            "name": "Ambidata",
+            "description": "Aplicación web universitaria colaborativa para monitorear temperatura y humedad en cultivos. Fue desarrollada con JavaScript, <react>React</react>, <express>Express</express> y <chartjs>Chart.js</chartjs>.",
+            "role": "Colaboré con compañeros mientras aprendía desarrollo web. Lo completamos aproximadamente el 24 de abril de 2024; refleja mi progreso en esa etapa y no representa mi nivel actual."
         }
     }
 }

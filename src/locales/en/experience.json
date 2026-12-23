@@ -1,29 +1,36 @@
 {
     "title": "Experience",
+    "actions": {
+        "relatedProject": "View related project"
+    },
     "items": {
         "mectronics-support": {
             "role": "Intern",
-            "description": "Experience analyzing and responding to technical support requests.",
-            "worksTitle": "General scope",
-            "works": ["Analysis and follow-up of support requests"]
-        },
-        "mectronics-developer": {
-            "role": "Junior Developer",
-            "contractNote": "Contractual title: Applications Support Analyst. The duties included software development and application support.",
-            "description": "Developed and maintained business applications with <csharp>C#</csharp>, <dotnet8>.NET 8</dotnet8>, <sqlserver>SQL Server</sqlserver>, <react>React</react>, and <typescript>TypeScript</typescript>. For a fleet-monitoring dashboard, developed reusable components and a real-time tracking view; also worked on query and unit-detail endpoints.",
+            "description": "Supported, maintained, and improved internal systems using <vbnet>VB.NET</vbnet>, <csharp>C#</csharp>, <react>React</react>, <javascript>JavaScript</javascript>, and <sqlserver>SQL Server</sqlserver>. Documented processes and worked with REST APIs.",
             "worksTitle": "General contributions",
             "works": [
-                "Reusable interface components, including modals, buttons, and date-time pickers",
-                "A fleet-tracking screen and query and detail endpoints, without metrics or internal information"
+                "Support and maintenance of internal systems",
+                "Process documentation and REST API work"
+            ]
+        },
+        "mectronics-developer": {
+            "role": "Junior Software Developer",
+            "description": "Developed and maintained business applications with <csharp>C#</csharp>, <dotnet8>.NET 8</dotnet8>, <sqlserver>SQL Server</sqlserver>, <react>React</react>, and <typescript>TypeScript</typescript>. Participated in migrating WCF services to .NET 8 microservices and built reusable components and a real-time fleet monitoring screen, along with bus query and detail endpoints.",
+            "worksTitle": "General contributions",
+            "works": [
+                "Reusable components for the web control dashboard, including modals, buttons, and date-time pickers",
+                "Real-time fleet monitoring screen and query and detail endpoints for each bus",
+                "Participation in migrating WCF services to .NET 8 microservices"
             ]
         },
         "ambidata-pia": {
             "role": "University Project",
-            "description": "Academic project monitoring temperature and humidity for crop tracking. Implemented the backend with <nodejs>Node.js</nodejs>, <express>Express</express>, and <mongodb>MongoDB</mongodb>, as well as charts with <chartjs>Chart.js</chartjs>.",
-            "worksTitle": "Technologies",
+            "description": "A collaborative academic project for monitoring temperature and humidity in crops, built with JavaScript while I was learning <react>React</react>, <express>Express</express>, and <chartjs>Chart.js</chartjs>. We completed it around April 24, 2024.",
+            "worksTitle": "Contributions and learning",
             "works": [
-                "Backend and REST API for querying and managing sensor data",
-                "Charts with <chartjs>Chart.js</chartjs> to display environmental data"
+                "Collaborated with classmates on a web app for monitoring temperature and humidity related to crops",
+                "Practiced frontend development with <react>React</react> and JavaScript",
+                "Worked with an <express>Express</express> API, <mongodb>MongoDB</mongodb> data storage, and <chartjs>Chart.js</chartjs> charts"
             ]
         }
     }

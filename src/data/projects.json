@@ -11,6 +11,8 @@
             "skillIds": ["nextjs", "nestjs", "prisma", "postgresql"],
             "href": "https://github.com/JeissonR115/OpenGarageFlow",
             "demoUrl": null,
+            "externalLinks": [],
+            "relatedExperienceId": null,
             "images": [
                 "open-garage-flow/home-page.png",
                 "open-garage-flow/swagger-1.png",
@@ -24,6 +26,8 @@
             "skillIds": ["godot-4", "gdscript"],
             "href": "https://github.com/JeissonR115/keepy-uppy",
             "demoUrl": "https://jeissonr115.github.io/keepy-uppy/",
+            "externalLinks": [],
+            "relatedExperienceId": null,
             "images": [
                 "keepy-uppy/menu-start.png",
                 "keepy-uppy/menu-arena.png",
@@ -33,6 +37,35 @@
                 "keepy-uppy/gameplay.mp4",
                 "keepy-uppy/node-system-demo.mp4"
             ]
+        },
+        {
+            "id": "ambidata-pia",
+            "skillIds": [
+                "javascript",
+                "react",
+                "nodejs",
+                "express",
+                "mongodb",
+                "chartjs",
+                "rest-apis",
+                "sensor-data-visualization",
+                "teamwork"
+            ],
+            "href": "https://github.com/JeissonR115/ambidada_PIA",
+            "demoUrl": null,
+            "externalLinks": [
+                {
+                    "href": "https://github.com/JeissonR115/ambidata_PIA__frontend",
+                    "labelKey": "actions.frontendSource"
+                }
+            ],
+            "relatedExperienceId": "ambidata-pia",
+            "images": [
+                "ambidata/app.jpeg",
+                "ambidata/login.jpeg",
+                "ambidata/export-csv.jpeg"
+            ],
+            "videos": ["https://www.youtube.com/watch?v=inf0czFF2mw"]
         }
     ]
 }

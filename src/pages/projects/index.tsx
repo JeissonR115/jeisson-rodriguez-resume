@@ -14,6 +14,7 @@ import './projects.scss';
 
 type ProjectsT = AppResources['projects'];
 type ProjectId = keyof ProjectsT['items'];
+type ProjectActionKey = `actions.${keyof ProjectsT['actions']}`;
 
 function Projects() {
     const { t } = useTranslation('projects');
@@ -78,6 +79,16 @@ function Projects() {
                                         images={project.images}
                                         videos={project.videos}
                                         alt={name}
+                                        imageFit={
+                                            project.id === 'open-garage-flow'
+                                                ? 'contain'
+                                                : 'cover'
+                                        }
+                                        controlsPlacement={
+                                            project.id === 'open-garage-flow'
+                                                ? 'side-rails'
+                                                : 'overlay'
+                                        }
                                         currentIndex={currentSlide}
                                         onCurrentIndexChange={
                                             updateCurrentSlide
@@ -110,6 +121,18 @@ function Projects() {
                                                         images={project.images}
                                                         videos={project.videos}
                                                         alt={name}
+                                                        imageFit={
+                                                            project.id ===
+                                                            'open-garage-flow'
+                                                                ? 'contain'
+                                                                : 'cover'
+                                                        }
+                                                        controlsPlacement={
+                                                            project.id ===
+                                                            'open-garage-flow'
+                                                                ? 'side-rails'
+                                                                : 'overlay'
+                                                        }
                                                         initialIndex={
                                                             currentSlide
                                                         }
@@ -209,9 +232,42 @@ function Projects() {
                                             rel="noopener noreferrer"
                                             variant="ghost"
                                             size="sm"
+                                            className="projects__repo-action"
                                         >
-                                            {t('actions.source')} →
+                                            <span className="projects__action-label">
+                                                {t('actions.source')} →
+                                            </span>
                                         </Button>
+                                        {project.externalLinks.map((link) => (
+                                            <Button
+                                                key={link.href}
+                                                as="a"
+                                                href={link.href}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                variant="ghost"
+                                                size="sm"
+                                                className="projects__repo-action"
+                                            >
+                                                <span className="projects__action-label">
+                                                    {t(
+                                                        link.labelKey as ProjectActionKey,
+                                                    )}{' '}
+                                                    →
+                                                </span>
+                                            </Button>
+                                        ))}
+                                        {project.relatedExperienceId && (
+                                            <Button
+                                                as="link"
+                                                to={`/experience?entry=${project.relatedExperienceId}`}
+                                                variant="ghost"
+                                                size="sm"
+                                            >
+                                                {t('actions.relatedExperience')}{' '}
+                                                →
+                                            </Button>
+                                        )}
                                     </div>
                                 </div>
                             </div>

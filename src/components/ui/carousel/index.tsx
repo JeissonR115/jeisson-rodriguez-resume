@@ -13,7 +13,34 @@ type CarouselProps = {
     initialIndex?: number;
     currentIndex?: number;
     onCurrentIndexChange?: (index: number) => void;
+    imageFit?: 'cover' | 'contain';
+    controlsPlacement?: 'overlay' | 'side-rails';
 };
+
+function getYouTubeEmbedUrl(src: string) {
+    let url: URL;
+    try {
+        url = new URL(src);
+    } catch {
+        return null;
+    }
+
+    let videoId: string | null = null;
+    if (url.hostname === 'www.youtube.com' && url.pathname === '/watch') {
+        videoId = url.searchParams.get('v');
+    } else if (url.hostname === 'youtu.be') {
+        videoId = url.pathname.slice(1);
+    } else if (
+        url.hostname === 'www.youtube-nocookie.com' &&
+        url.pathname.startsWith('/embed/')
+    ) {
+        videoId = url.pathname.slice('/embed/'.length);
+    }
+
+    return videoId
+        ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?rel=0`
+        : null;
+}
 
 function Carousel({
     images,
@@ -22,6 +49,8 @@ function Carousel({
     initialIndex = 0,
     currentIndex: controlledIndex,
     onCurrentIndexChange,
+    imageFit = 'cover',
+    controlsPlacement = 'overlay',
 }: CarouselProps) {
     const { t } = useTranslation('projects');
     const [internalIndex, setInternalIndex] = useState(initialIndex);
@@ -31,6 +60,10 @@ function Carousel({
         ...videos.map((src): CarouselMedia => ({ type: 'video', src })),
     ];
     const currentMedia = media[current];
+    const youtubeEmbedUrl =
+        currentMedia.type === 'video'
+            ? getYouTubeEmbedUrl(currentMedia.src)
+            : null;
 
     const goTo = (index: number) => {
         if (controlledIndex === undefined) setInternalIndex(index);
@@ -41,19 +74,32 @@ function Carousel({
 
     return (
         <div
-            className={`carousel ${currentMedia.type === 'video' ? 'carousel--video' : ''}`}
+            className={`carousel ${currentMedia.type === 'video' ? 'carousel--video' : ''} ${imageFit === 'contain' ? 'carousel--contain' : ''} ${controlsPlacement === 'side-rails' ? 'carousel--side-rails' : ''}`}
         >
             <div className="carousel__track">
                 {currentMedia.type === 'video' ? (
-                    <video
-                        key={currentMedia.src}
-                        src={`${import.meta.env.BASE_URL}projects/${currentMedia.src}`}
-                        controls
-                        playsInline
-                        preload="metadata"
-                        aria-label={`${alt} ${current + 1}`}
-                        className="carousel__video"
-                    />
+                    youtubeEmbedUrl ? (
+                        <iframe
+                            key={currentMedia.src}
+                            src={youtubeEmbedUrl}
+                            title={t('carousel.videoTitle', { project: alt })}
+                            loading="lazy"
+                            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowFullScreen
+                            referrerPolicy="strict-origin-when-cross-origin"
+                            className="carousel__video-frame"
+                        />
+                    ) : (
+                        <video
+                            key={currentMedia.src}
+                            src={`${import.meta.env.BASE_URL}projects/${currentMedia.src}`}
+                            controls
+                            playsInline
+                            preload="metadata"
+                            aria-label={`${alt} ${current + 1}`}
+                            className="carousel__video"
+                        />
+                    )
                 ) : (
                     <img
                         key={currentMedia.src}

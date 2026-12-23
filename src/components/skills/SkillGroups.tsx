@@ -15,6 +15,7 @@ type SkillGroupsProps = {
     selectedSkillId: SkillId | null;
     onSelect: (skillId: SkillId, origin: SkillOrigin) => void;
     showIcons?: boolean;
+    maxSkills?: number;
 };
 
 export function SkillGroups({
@@ -23,12 +24,17 @@ export function SkillGroups({
     selectedSkillId,
     onSelect,
     showIcons = false,
+    maxSkills,
 }: SkillGroupsProps) {
     const { t, i18n } = useTranslation('skills');
     const language = i18n.resolvedLanguage ?? i18n.language;
     const relatedSkills = skillIds
         .map((id) => skillsById.get(id))
         .filter((skill) => skill !== undefined);
+    const displayedSkills =
+        maxSkills === undefined
+            ? relatedSkills
+            : relatedSkills.slice(0, maxSkills);
     const groups = [
         {
             type: 'technical',
@@ -43,7 +49,7 @@ export function SkillGroups({
     return (
         <div className="skill-groups">
             {groups.map((group) => {
-                const groupSkills = relatedSkills.filter(
+                const groupSkills = displayedSkills.filter(
                     (skill) => skill.type === group.type,
                 );
                 if (groupSkills.length === 0) return null;
@@ -63,6 +69,9 @@ export function SkillGroups({
                                         type="button"
                                         className={
                                             'skill-chip' +
+                                            (group.type === 'soft'
+                                                ? ' skill-chip--soft'
+                                                : '') +
                                             (isSelected
                                                 ? ' skill-chip--active'
                                                 : '')

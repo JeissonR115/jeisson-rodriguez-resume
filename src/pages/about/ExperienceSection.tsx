@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import './experienceSection.scss';
 import SkillText from '@/components/skills/SkillText';
+import Button from '@/components/ui/button';
 
 type ExperienceT = AppResources['experience'];
 type ExperienceItemId = keyof ExperienceT['items'];
@@ -86,13 +87,6 @@ export function ExperienceSection({
                                 <p className="experience__role">
                                     {t(exp.titleKey as ExperienceTitleKey)}
                                 </p>
-                                {exp.id === 'mectronics-developer' && (
-                                    <p className="experience__contract-note">
-                                        {t(
-                                            'items.mectronics-developer.contractNote',
-                                        )}
-                                    </p>
-                                )}
                                 <p className="experience__description">
                                     <SkillText
                                         ns="experience"
@@ -128,7 +122,22 @@ export function ExperienceSection({
                                     }}
                                     selectedSkillId={selectedSkillId}
                                     onSelect={onSelect}
+                                    maxSkills={
+                                        exp.org === 'Mectronics S.A.'
+                                            ? 8
+                                            : undefined
+                                    }
                                 />
+                                {exp.id === 'ambidata-pia' && (
+                                    <Button
+                                        as="link"
+                                        to="/projects?entry=ambidata-pia"
+                                        variant="ghost"
+                                        size="sm"
+                                    >
+                                        {t('actions.relatedProject')} →
+                                    </Button>
+                                )}
                             </div>
                         </div>
                     );

@@ -209,6 +209,18 @@
         gap: $space-xs;
     }
 
+    &__repo-action {
+        max-width: 13rem;
+        white-space: normal;
+    }
+
+    &__action-label {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
     &__role {
         flex: none;
     }

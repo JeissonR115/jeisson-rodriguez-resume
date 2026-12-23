@@ -181,9 +181,11 @@
         "org": "UNINPAHU",
         "period": {
             "start": "2024-01",
-            "end": "2024-06"
+            "end": "2024-04"
         },
         "skillIds": [
+            "javascript",
+            "react",
             "nodejs",
             "express",
             "mongodb",
@@ -193,6 +195,14 @@
             "teamwork"
         ],
         "examples": {
+            "javascript": {
+                "es": "Participé en el desarrollo colaborativo de la aplicación utilizando JavaScript.",
+                "en": "Collaborated on developing the application using JavaScript."
+            },
+            "react": {
+                "es": "Practiqué desarrollo frontend con React mientras aprendía a construir interfaces para el proyecto.",
+                "en": "Practiced frontend development with React while learning to build interfaces for the project."
+            },
             "nodejs": {
                 "es": "Implementé la lógica backend del proyecto con Node.js.",
                 "en": "Implemented the project backend logic with Node.js."

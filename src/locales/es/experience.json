@@ -1,29 +1,36 @@
 {
     "title": "Experiencia",
+    "actions": {
+        "relatedProject": "Ver proyecto relacionado"
+    },
     "items": {
         "mectronics-support": {
             "role": "Practicante",
-            "description": "Experiencia en análisis y atención de solicitudes de soporte técnico.",
-            "worksTitle": "Alcance general",
-            "works": ["Análisis y seguimiento de solicitudes de soporte"]
-        },
-        "mectronics-developer": {
-            "role": "Desarrollador Junior",
-            "contractNote": "Título contractual: Analista de Soporte de Aplicaciones. Las funciones incluyeron desarrollo de software y soporte de aplicaciones.",
-            "description": "Desarrollé y mantuve aplicaciones empresariales con <csharp>C#</csharp>, <dotnet8>.NET 8</dotnet8>, <sqlserver>SQL Server</sqlserver>, <react>React</react> y <typescript>TypeScript</typescript>. En un tablero de monitoreo de flota, desarrollé componentes reutilizables y una vista de seguimiento en tiempo real; también trabajé en endpoints de consulta y detalle por unidad.",
+            "description": "Soporte, mantenimiento y mejora de sistemas internos con <vbnet>VB.NET</vbnet>, <csharp>C#</csharp>, <react>React</react>, <javascript>JavaScript</javascript> y <sqlserver>SQL Server</sqlserver>. Documentación de procesos y trabajo con APIs REST.",
             "worksTitle": "Aportes generales",
             "works": [
-                "Componentes de interfaz reutilizables, como modales, botones y selectores de fecha y hora",
-                "Pantalla web de seguimiento de flota y endpoints de consulta y detalle, sin métricas ni información interna"
+                "Soporte y mantenimiento de sistemas internos",
+                "Documentación de procesos y trabajo con APIs REST"
+            ]
+        },
+        "mectronics-developer": {
+            "role": "Desarrollador de Software Junior",
+            "description": "Desarrollé y mantuve aplicaciones empresariales con <csharp>C#</csharp>, <dotnet8>.NET 8</dotnet8>, <sqlserver>SQL Server</sqlserver>, <react>React</react> y <typescript>TypeScript</typescript>. Participé en la migración de servicios WCF a microservicios en .NET 8 y desarrollé componentes reutilizables y una pantalla de monitoreo de flota en tiempo real, junto con endpoints de consulta y detalle por bus.",
+            "worksTitle": "Aportes generales",
+            "works": [
+                "Componentes reutilizables para el tablero de control web, incluidos modales, botones y selectores de fecha y hora",
+                "Pantalla de monitoreo de flota en tiempo real y endpoints de consulta y detalle por bus",
+                "Participación en la migración de servicios WCF a microservicios en .NET 8"
             ]
         },
         "ambidata-pia": {
             "role": "Proyecto universitario",
-            "description": "Proyecto académico de monitoreo ambiental de temperatura y humedad para el seguimiento de cultivos. Implementé el backend con <nodejs>Node.js</nodejs>, <express>Express</express> y <mongodb>MongoDB</mongodb>, además de gráficos con <chartjs>Chart.js</chartjs>.",
-            "worksTitle": "Tecnologías",
+            "description": "Proyecto académico colaborativo de monitoreo de temperatura y humedad en cultivos, desarrollado en JavaScript mientras aprendía <react>React</react>, <express>Express</express> y <chartjs>Chart.js</chartjs>. Lo completamos aproximadamente el 24 de abril de 2024.",
+            "worksTitle": "Aportes y aprendizajes",
             "works": [
-                "Backend y API REST para consultar y gestionar datos de sensores",
-                "Gráficos con <chartjs>Chart.js</chartjs> para representar información ambiental"
+                "Colaboré con compañeros en una aplicación web para monitorear temperatura y humedad relacionadas con cultivos",
+                "Practiqué desarrollo frontend con <react>React</react> y JavaScript",
+                "Trabajé con una API en <express>Express</express>, almacenamiento de datos en <mongodb>MongoDB</mongodb> y gráficos con <chartjs>Chart.js</chartjs>"
             ]
         }
     }
