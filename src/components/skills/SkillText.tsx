@@ -1,5 +1,7 @@
 import { Trans } from 'react-i18next';
 import type { ComponentType, ReactElement } from 'react';
+import type { i18n as I18nInstance } from 'i18next';
+import { useTranslation } from 'react-i18next';
 import type { AppResources } from '@/locales/types';
 import type SkillTypes from '@/data/skillTypes';
 import type SkillOrigin from './SkillOrigin';
@@ -45,11 +47,13 @@ type TypedTransProps = {
     ns: keyof AppResources;
     i18nKey: SkillTypes['SkillTranslationKey'];
     components: Record<string, ReactElement>;
+    i18n: I18nInstance;
 };
 
 const TypedTrans = Trans as ComponentType<TypedTransProps>;
 
 function SkillText({ ns, i18nKey, origin }: SkillTextProps) {
+    const { i18n } = useTranslation(ns);
     const components = Object.fromEntries(
         Object.entries(skillTags).map(([tag, skillId]) => [
             tag,
@@ -62,6 +66,7 @@ function SkillText({ ns, i18nKey, origin }: SkillTextProps) {
             ns={ns}
             i18nKey={i18nKey}
             components={components}
+            i18n={i18n}
         />
     );
 }
