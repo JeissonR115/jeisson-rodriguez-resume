@@ -332,7 +332,8 @@
             "es": "Next.js",
             "en": "Next.js"
         },
-        "category": "frontend"
+        "category": "frontend",
+        "showInSkills": true
     },
     "nestjs": {
         "type": "technical",
@@ -340,7 +341,8 @@
             "es": "NestJS",
             "en": "NestJS"
         },
-        "category": "backend"
+        "category": "backend",
+        "showInSkills": true
     },
     "prisma": {
         "type": "technical",
@@ -356,7 +358,8 @@
             "es": "PostgreSQL",
             "en": "PostgreSQL"
         },
-        "category": "databases"
+        "category": "databases",
+        "showInSkills": true
     },
     "godot-4": {
         "type": "technical",

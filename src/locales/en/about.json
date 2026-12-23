@@ -6,10 +6,10 @@
     "highlights": {
         "title": "What I'm good at",
         "items": [
-            "Web interfaces with <react>React</react> and <typescript>TypeScript</typescript>",
-            "Complex business logic in <dotnet8>.NET</dotnet8> and <sqlserver>SQL Server</sqlserver>",
-            "Clean, well-structured code",
-            "Frontend-backend integration"
+            "Backend development with <dotnet8>.NET</dotnet8>",
+            "Databases with <sqlserver>SQL Server</sqlserver>",
+            "Participation in migrating WCF services to <dotnet8>.NET 8</dotnet8> microservices",
+            "Web interfaces with <react>React</react> and <typescript>TypeScript</typescript>"
         ]
     },
     "sectionLinks": {

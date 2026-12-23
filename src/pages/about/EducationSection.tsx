@@ -7,13 +7,19 @@ import { SkillGroups } from '@/components/skills/SkillGroups';
 import SkillText from '@/components/skills/SkillText';
 import type { AppResources } from '@/locales/types';
 import { useTranslation } from 'react-i18next';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import './educationSection.scss';
 
 type EducationT = AppResources['education'];
 
 type CertificationId = keyof EducationT['certifications'];
+const featuredCertificationIds = [
+    'its-javascript',
+    'master-react',
+    'javascript-react',
+    'platzi-backend-java',
+];
 type LanguageNameId = keyof EducationT['languages']['names'];
 type LanguageLevelId = keyof EducationT['languages']['levels'];
 type StudyTitleKey =
@@ -49,6 +55,7 @@ export function EducationSection({
     const location = useLocation();
     const { selectedSkillId, onSelect } = useSkillExplorer();
     const { studies } = careerRecords;
+    const [showAllCertificates, setShowAllCertificates] = useState(false);
     const degreeStudies = studies.filter(
         (study) => study.id === 'software-engineering',
     );
@@ -83,6 +90,9 @@ export function EducationSection({
                             origin={{ kind: 'education', id: study.id }}
                         />
                     </DegreeHeading>
+                    <p className="education__period">
+                        {t('degrees.software-engineering.status')}
+                    </p>
                     {study.org?.trim() && (
                         <p className="education__institution">{study.org}</p>
                     )}
@@ -113,91 +123,112 @@ export function EducationSection({
             ))}
 
             <h2>{t('certificationsTitle')}</h2>
-            <div className="education__grid">
-                {profile.certifications.map((cert) => {
-                    const title = t(
-                        `certifications.${cert.id as CertificationId}.name`,
-                    );
-                    const driveUrl = `https://drive.google.com/file/d/${cert.driveFileId}`;
-                    const study = studies.find((item) =>
-                        item.certificateIds?.includes(cert.id),
-                    );
+            <div className="education__grid" id="education-certifications">
+                {profile.certifications
+                    .filter(
+                        (cert) =>
+                            showAllCertificates ||
+                            featuredCertificationIds.includes(cert.id),
+                    )
+                    .map((cert) => {
+                        const title = t(
+                            `certifications.${cert.id as CertificationId}.name`,
+                        );
+                        const driveUrl = `https://drive.google.com/file/d/${cert.driveFileId}`;
+                        const study = studies.find((item) =>
+                            item.certificateIds?.includes(cert.id),
+                        );
 
-                    return (
-                        <div
-                            key={cert.id}
-                            id={study ? `education-${study.id}` : undefined}
-                            tabIndex={study ? -1 : undefined}
-                            className="education__item"
-                        >
-                            {cert.driveFileId?.trim() && (
-                                <DocumentPreview
-                                    trigger="thumbnail"
-                                    document={{
-                                        title,
-                                        thumbnailUrl: `${import.meta.env.BASE_URL}certificates/${cert.id}.png`,
-                                        previewUrl: `${driveUrl}/preview`,
-                                        openUrl: `${driveUrl}/view`,
-                                        downloadUrl: `https://drive.google.com/uc?export=download&id=${cert.driveFileId}`,
-                                    }}
-                                />
-                            )}
-                            <h3>
-                                <SkillText
-                                    ns="education"
-                                    i18nKey={`certifications.${cert.id as CertificationId}.name`}
-                                    origin={
-                                        study
-                                            ? {
-                                                  kind: 'education',
-                                                  id: study.id,
-                                              }
-                                            : undefined
-                                    }
-                                />
-                            </h3>
-                            {cert.issuer?.trim() && (
-                                <p className="education__institution">
-                                    {t('certificationLabels.issuer')}:{' '}
-                                    {cert.issuer}
-                                </p>
-                            )}
-                            {'holder' in cert && cert.holder?.trim() && (
-                                <p className="education__institution">
-                                    {t('certificationLabels.holder')}:{' '}
-                                    {cert.holder}
-                                </p>
-                            )}
-                            {cert.issuedAt?.trim() && (
-                                <p className="education__period">
-                                    {t('certificationLabels.date')}:{' '}
-                                    {formatEducationDate(
-                                        cert.issuedAt,
-                                        i18n.language,
-                                        {
-                                            day: 'numeric',
-                                            month: 'long',
-                                            year: 'numeric',
-                                        },
-                                    )}
-                                </p>
-                            )}
-                            {study && (
-                                <SkillGroups
-                                    skillIds={study.skillIds}
-                                    origin={{
-                                        kind: 'education',
-                                        id: study.id,
-                                    }}
-                                    selectedSkillId={selectedSkillId}
-                                    onSelect={onSelect}
-                                    showIcons
-                                />
-                            )}
-                        </div>
-                    );
-                })}
+                        return (
+                            <div
+                                key={cert.id}
+                                id={study ? `education-${study.id}` : undefined}
+                                tabIndex={study ? -1 : undefined}
+                                className="education__item"
+                            >
+                                {cert.driveFileId?.trim() && (
+                                    <DocumentPreview
+                                        trigger="thumbnail"
+                                        document={{
+                                            title,
+                                            thumbnailUrl: `${import.meta.env.BASE_URL}certificates/${cert.id}.png`,
+                                            previewUrl: `${driveUrl}/preview`,
+                                            openUrl: `${driveUrl}/view`,
+                                            downloadUrl: `https://drive.google.com/uc?export=download&id=${cert.driveFileId}`,
+                                        }}
+                                    />
+                                )}
+                                <h3>
+                                    <SkillText
+                                        ns="education"
+                                        i18nKey={`certifications.${cert.id as CertificationId}.name`}
+                                        origin={
+                                            study
+                                                ? {
+                                                      kind: 'education',
+                                                      id: study.id,
+                                                  }
+                                                : undefined
+                                        }
+                                    />
+                                </h3>
+                                {cert.issuer?.trim() && (
+                                    <p className="education__institution">
+                                        {t('certificationLabels.issuer')}:{' '}
+                                        {cert.issuer}
+                                    </p>
+                                )}
+                                {'holder' in cert && cert.holder?.trim() && (
+                                    <p className="education__institution">
+                                        {t('certificationLabels.holder')}:{' '}
+                                        {cert.holder}
+                                    </p>
+                                )}
+                                {cert.issuedAt?.trim() && (
+                                    <p className="education__period">
+                                        {t('certificationLabels.date')}:{' '}
+                                        {formatEducationDate(
+                                            cert.issuedAt,
+                                            i18n.language,
+                                            {
+                                                day: 'numeric',
+                                                month: 'long',
+                                                year: 'numeric',
+                                            },
+                                        )}
+                                    </p>
+                                )}
+                                {study && (
+                                    <SkillGroups
+                                        skillIds={study.skillIds}
+                                        origin={{
+                                            kind: 'education',
+                                            id: study.id,
+                                        }}
+                                        selectedSkillId={selectedSkillId}
+                                        onSelect={onSelect}
+                                        showIcons
+                                    />
+                                )}
+                            </div>
+                        );
+                    })}
             </div>
+            {profile.certifications.length > 4 && (
+                <button
+                    type="button"
+                    className="education__more"
+                    aria-expanded={showAllCertificates}
+                    aria-controls="education-certifications"
+                    onClick={() => setShowAllCertificates((shown) => !shown)}
+                >
+                    {t(
+                        showAllCertificates
+                            ? 'showFewerCertificates'
+                            : 'showMoreCertificates',
+                    )}
+                </button>
+            )}
 
             <h2>{t('coursesTitle')}</h2>
             <div className="education__grid">

@@ -22,17 +22,30 @@
     },
     "degrees": {
         "software-engineering": {
-            "degree": "Software Development Engineering — completed in November 2026; diploma in process, expected in early 2027"
+            "degree": "Software Development Engineering",
+            "status": "Completed in November 2026. Diploma in process, expected in early 2027."
         }
     },
     "studiesTitle": "Courses and training",
     "studies": {
-        "platzi-nodejs-fundamentals": { "title": "Node.js Fundamentals Course" },
-        "platzi-nodejs-rest-express": { "title": "Backend with Node.js: REST API with Express.js" },
-        "platzi-spa-router-workshop": { "title": "Building a Single Page App Router with JavaScript Workshop" },
-        "platzi-spa-vanilla": { "title": "Single Page Application with Vanilla JavaScript Course" },
-        "platzi-javascript-from-zero": { "title": "JavaScript from Zero Course" },
-        "platzi-ecmascript-history": { "title": "ECMAScript: JavaScript History and Versions Course" }
+        "platzi-nodejs-fundamentals": {
+            "title": "<nodejs>Node.js</nodejs> Fundamentals Course"
+        },
+        "platzi-nodejs-rest-express": {
+            "title": "Backend with <nodejs>Node.js</nodejs>: REST API with Express.js"
+        },
+        "platzi-spa-router-workshop": {
+            "title": "Building a Single Page App Router with <javascript>JavaScript</javascript> Workshop"
+        },
+        "platzi-spa-vanilla": {
+            "title": "Single Page Application with Vanilla <javascript>JavaScript</javascript> Course"
+        },
+        "platzi-javascript-from-zero": {
+            "title": "<javascript>JavaScript</javascript> from Zero Course"
+        },
+        "platzi-ecmascript-history": {
+            "title": "ECMAScript: <javascript>JavaScript</javascript> History and Versions Course"
+        }
     },
     "certifications": {
         "master-react": {
@@ -78,5 +91,7 @@
             "B1": "Pre-intermediate (B1)",
             "A2": "Basic (A2)"
         }
-    }
+    },
+    "showMoreCertificates": "Show more",
+    "showFewerCertificates": "Show less"
 }

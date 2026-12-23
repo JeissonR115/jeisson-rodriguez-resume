@@ -1,16 +1,16 @@
-import { useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
-import skillCatalog from '@/data/skillCatalog';
-import skillProvenance from '@/helpers/skillProvenance';
 import careerRecords from '@/data/careerRecords';
 import projectCatalog from '@/data/projectCatalog';
-import SkillDetailPanel from './SkillDetailPanel';
-import type SkillOrigin from './SkillOrigin';
+import skillCatalog from '@/data/skillCatalog';
 import type SkillTypes from '@/data/skillTypes';
+import skillProvenance from '@/helpers/skillProvenance';
+import { useState, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
+import SkillDetailPanel from './SkillDetailPanel';
 import skillExplorerContext from './skillExplorerContext';
-import SkillText from './SkillText';
 import SkillIcon from './SkillIcon';
+import type SkillOrigin from './SkillOrigin';
+import SkillText from './SkillText';
 
 type SkillSelection = { skillId: SkillTypes['SkillId'] };
 

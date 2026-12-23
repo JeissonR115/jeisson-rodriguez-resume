@@ -2,7 +2,6 @@ import { DecorBackground, DecorShape } from '@/components/decor';
 import { SkillMention } from '@/components/skills/SkillMention';
 import SkillText from '@/components/skills/SkillText';
 import Button from '@/components/ui/button';
-import { isVariant } from '@/components/ui/button/button.utils';
 import { DocumentPreview } from '@/components/ui/documentPreview';
 import profile from '@/data/profile.json';
 import type { AppResources } from '@/locales/types';
@@ -62,23 +61,17 @@ function Home() {
                             as="link"
                             to={action.href}
                             size="md"
-                            variant={
-                                isVariant(action.variant)
-                                    ? action.variant
-                                    : 'secondary'
-                            }
+                            variant="primary"
                         >
                             {action.label}
                         </Button>
                     ))}
-                    <Button
-                        as="a"
+                    <a
+                        className="hero__contact"
                         href={`mailto:${profile.email}`}
-                        size="md"
-                        variant="primary"
                     >
                         {tHome('hero.contact')}
-                    </Button>
+                    </a>
                     <DocumentPreview
                         document={cvDocument}
                         trigger="button"

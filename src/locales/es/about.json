@@ -6,17 +6,17 @@
     "highlights": {
         "title": "En qué destaco",
         "items": [
-            "Interfaces web con <react>React</react> y <typescript>TypeScript</typescript>",
-            "Lógica de negocio compleja en <dotnet8>.NET</dotnet8> y <sqlserver>SQL Server</sqlserver>",
-            "Código limpio y bien estructurado",
-            "Integración frontend-backend"
+            "Backend con <dotnet8>.NET</dotnet8>",
+            "Bases de datos con <sqlserver>SQL Server</sqlserver>",
+            "Participación en la migración de servicios WCF a microservicios en <dotnet8>.NET 8</dotnet8>",
+            "Interfaces web con <react>React</react> y <typescript>TypeScript</typescript>"
         ]
     },
     "sectionLinks": {
         "title": "Explora mi perfil",
         "items": {
             "experience": {
-            "title": "Experiencia",
+                "title": "Experiencia",
                 "description": "Experiencia profesional y aportes en proyectos."
             },
             "education": {

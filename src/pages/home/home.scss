@@ -98,6 +98,23 @@
         margin-top: $space-xl;
     }
 
+    &__contact {
+        align-self: flex-start;
+        margin-top: $space-sm;
+        color: $text;
+        font-size: $font-size-sm;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+
+        &:hover {
+            color: $color-primary;
+        }
+        &:focus-visible {
+            outline: 2px solid $color-primary;
+            outline-offset: 3px;
+        }
+    }
+
     &__tags {
         display: flex;
         gap: $space-sm;

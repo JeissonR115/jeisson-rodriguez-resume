@@ -9,14 +9,9 @@
         "cvTitle": "Hoja de vida de Jeisson Felipe Rodríguez",
         "actions": [
             {
-                "label": "Conocer más sobre mí",
-                "href": "/about",
-                "variant": "primary"
-            },
-            {
                 "label": "Ver proyectos",
                 "href": "/projects",
-                "variant": "secondary"
+                "variant": "primary"
             }
         ]
     }

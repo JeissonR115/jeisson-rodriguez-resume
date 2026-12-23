@@ -9,14 +9,9 @@
         "cvTitle": "Jeisson Felipe Rodríguez CV",
         "actions": [
             {
-                "label": "Learn more about me",
-                "href": "/about",
-                "variant": "primary"
-            },
-            {
                 "label": "View projects",
                 "href": "/projects",
-                "variant": "secondary"
+                "variant": "primary"
             }
         ]
     }

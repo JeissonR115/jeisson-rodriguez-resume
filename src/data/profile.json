@@ -5,10 +5,22 @@
     "location": "Bogotá, Colombia",
     "available": true,
     "languages": [
-        { "id": "spanish", "level": "native" },
-        { "id": "english", "level": "B2" }
+        {
+            "id": "spanish",
+            "level": "native"
+        },
+        {
+            "id": "english",
+            "level": "B2"
+        }
     ],
     "certifications": [
+        {
+            "id": "its-javascript",
+            "issuer": "Certiport / Pearson VUE",
+            "issuedAt": "2026-11-18",
+            "driveFileId": "1_dS7Szi374UVbLiykJmITsLi1y_vhRUe"
+        },
         {
             "id": "master-react",
             "issuer": "Udemy",
@@ -22,28 +34,22 @@
             "driveFileId": "1Z-ir-TEyy632k2rxqT3FgUuSVWEg8P7x"
         },
         {
+            "id": "platzi-backend-java",
+            "issuer": "Platzi",
+            "issuedAt": "2026-10-06",
+            "driveFileId": "16p9IXKUM6yUXwPrwsw3GlGFD8QQvilKq"
+        },
+        {
             "id": "platzi-frontend-javascript",
             "issuer": "Platzi",
             "issuedAt": "2026-09-08",
             "driveFileId": "1Zu2beFH8dfSBLMKc2SFogfX9fIs3g1d8"
         },
         {
-            "id": "its-javascript",
-            "issuer": "Certiport / Pearson VUE",
-            "issuedAt": "2026-11-18",
-            "driveFileId": "1_dS7Szi374UVbLiykJmITsLi1y_vhRUe"
-        },
-        {
             "id": "platzi-html-css-depth",
             "issuer": "Platzi",
             "issuedAt": "2023-07-11",
             "driveFileId": "1CxZQXkD38r_ag4z0_rNQ5wqr4W243mXX"
-        },
-        {
-            "id": "platzi-backend-java",
-            "issuer": "Platzi",
-            "issuedAt": "2026-10-06",
-            "driveFileId": "16p9IXKUM6yUXwPrwsw3GlGFD8QQvilKq"
         },
         {
             "id": "platzi-programming-foundations",

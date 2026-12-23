@@ -59,3 +59,22 @@
         gap: $space-sm;
     }
 }
+
+.education__more {
+    margin: $space-md 0 $space-xl;
+    padding: $space-sm $space-md;
+    color: $color-primary;
+    background: transparent;
+    border: 1px solid $border;
+    border-radius: $radius-sm;
+    font: inherit;
+    cursor: pointer;
+
+    &:hover {
+        background: $accent-bg;
+    }
+    &:focus-visible {
+        outline: 2px solid $color-primary;
+        outline-offset: 3px;
+    }
+}

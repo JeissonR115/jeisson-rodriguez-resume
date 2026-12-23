@@ -22,17 +22,30 @@
     },
     "degrees": {
         "software-engineering": {
-            "degree": "Ingeniería de Desarrollo de Software — estudios culminados en noviembre de 2026; diploma en trámite, con entrega estimada a principios de 2027"
+            "degree": "Ingeniería de Desarrollo de Software",
+            "status": "Culminada en noviembre de 2026. Diploma en trámite, con entrega estimada a principios de 2027."
         }
     },
     "studiesTitle": "Cursos y formación",
     "studies": {
-        "platzi-nodejs-fundamentals": { "title": "Curso de Fundamentos de <nodejs>Node.js</nodejs>" },
-        "platzi-nodejs-rest-express": { "title": "Backend con <nodejs>Node.js</nodejs>: API REST con <express>Express.js</express>" },
-        "platzi-spa-router-workshop": { "title": "Taller de creación de router para SPA con <javascript>JavaScript</javascript>" },
-        "platzi-spa-vanilla": { "title": "Curso de Single Page Application con <javascript>JavaScript</javascript> Vanilla" },
-        "platzi-javascript-from-zero": { "title": "Curso de <javascript>JavaScript</javascript> desde cero" },
-        "platzi-ecmascript-history": { "title": "Curso de ECMAScript: historia y versiones de <javascript>JavaScript</javascript>" }
+        "platzi-nodejs-fundamentals": {
+            "title": "Curso de Fundamentos de <nodejs>Node.js</nodejs>"
+        },
+        "platzi-nodejs-rest-express": {
+            "title": "Backend con <nodejs>Node.js</nodejs>: API REST con <express>Express.js</express>"
+        },
+        "platzi-spa-router-workshop": {
+            "title": "Taller de creación de router para SPA con <javascript>JavaScript</javascript>"
+        },
+        "platzi-spa-vanilla": {
+            "title": "Curso de Single Page Application con <javascript>JavaScript</javascript> Vanilla"
+        },
+        "platzi-javascript-from-zero": {
+            "title": "Curso de <javascript>JavaScript</javascript> desde cero"
+        },
+        "platzi-ecmascript-history": {
+            "title": "Curso de ECMAScript: historia y versiones de <javascript>JavaScript</javascript>"
+        }
     },
     "certifications": {
         "master-react": {
@@ -78,5 +91,7 @@
             "B1": "Pre-intermedio (B1)",
             "A2": "Básico (A2)"
         }
-    }
+    },
+    "showMoreCertificates": "Ver más",
+    "showFewerCertificates": "Ver menos"
 }
