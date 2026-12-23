@@ -34,6 +34,11 @@
             border-color $transition-fast;
     }
 
+    &--tag.skill-mention--soft {
+        border: 1px dashed $color-primary-light;
+        background: color-mix(in srgb, $color-primary-light 9%, transparent);
+    }
+
     &--tag:hover,
     &--tag.skill-mention--active {
         background: $accent-bg;

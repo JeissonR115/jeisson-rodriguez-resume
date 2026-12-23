@@ -38,6 +38,9 @@ export function SkillMention({
     const className =
         `skill-mention skill-mention--${variant}` +
         (variant === 'tag' ? ` tag tag--${tone}` : '') +
+        (variant === 'tag' && skill.type === 'soft'
+            ? ' skill-mention--soft'
+            : '') +
         (selected ? ' skill-mention--active' : '');
 
     return (

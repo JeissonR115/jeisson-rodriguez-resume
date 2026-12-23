@@ -50,6 +50,11 @@
         color: $color-primary;
     }
 
+    &--soft {
+        border-style: dashed;
+        background: color-mix(in srgb, $color-primary-light 9%, transparent);
+    }
+
     &:focus-visible {
         outline: 2px solid $color-primary;
         outline-offset: 2px;

@@ -129,6 +129,7 @@ export function SkillsSection({ pageTitle = false }: { pageTitle?: boolean }) {
                                 type="button"
                                 className={
                                     'skill-chip' +
+                                    ' skill-chip--soft' +
                                     (isSelected ? ' skill-chip--active' : '')
                                 }
                                 title={label}
