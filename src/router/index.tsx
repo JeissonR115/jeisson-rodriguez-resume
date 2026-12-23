@@ -1,10 +1,10 @@
 import App from '@/App';
 import About from '@/pages/about';
-import { EducationSection } from '@/pages/about/EducationSection';
-import { ExperienceSection } from '@/pages/about/ExperienceSection';
-import { SkillsSection } from '@/pages/about/SkillsSection';
+import { EducationSection } from '@/pages/education/EducationSection';
+import { ExperienceSection } from '@/pages/experience/ExperienceSection';
 import Home from '@/pages/home';
 import Projects from '@/pages/projects';
+import { SkillsSection } from '@/pages/skills/SkillsSection';
 import { createHashRouter } from 'react-router-dom';
 import type { Route } from './routes';
 
