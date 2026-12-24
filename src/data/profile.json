@@ -1,12 +1,17 @@
 {
     "name": "Jeisson Rodriguez",
     "email": "jeissonfeliper@gmail.com",
-    "phone": "[redacted]",
     "location": "Bogotá, Colombia",
     "available": true,
     "languages": [
-        { "id": "spanish", "level": "native" },
-        { "id": "english", "level": "B2" }
+        {
+            "id": "spanish",
+            "level": "native"
+        },
+        {
+            "id": "english",
+            "level": "B2"
+        }
     ],
     "education": [
         {
@@ -17,8 +22,16 @@
         }
     ],
     "certifications": [
-        { "id": "mision-tic", "start": "2021-07", "end": "2021-11" },
-        { "id": "platzi", "start": "2022-01", "end": "2025-01" }
+        {
+            "id": "mision-tic",
+            "start": "2021-07",
+            "end": "2021-11"
+        },
+        {
+            "id": "platzi",
+            "start": "2022-01",
+            "end": "2025-01"
+        }
     ],
     "experience": [
         {
