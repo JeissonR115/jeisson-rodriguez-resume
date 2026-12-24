@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import './modal.scss';
 
 export type ModalOptions = {
-    title?: string;
+    title?: React.ReactNode;
+    titleLabel?: string;
     closeLabel?: string;
     showClose?: boolean;
     closeOnOverlay?: boolean;
@@ -26,6 +27,7 @@ function Modal({
     closeOnOverlay = true,
     closeOnEscape = true,
     title,
+    titleLabel,
     closeLabel,
     panelId,
     variant = 'default',
@@ -133,7 +135,12 @@ function Modal({
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby={titleId}
-                aria-label={titleId ? undefined : title}
+                aria-label={
+                    titleId
+                        ? undefined
+                        : titleLabel ??
+                          (typeof title === 'string' ? title : undefined)
+                }
                 tabIndex={-1}
             >
                 {(showClose || title) && (

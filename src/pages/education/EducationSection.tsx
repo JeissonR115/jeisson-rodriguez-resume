@@ -1,13 +1,13 @@
-import { DocumentPreview } from '@/components/ui/documentPreview';
-import Tag from '@/components/ui/tag';
-import profile from '@/data/profile.json';
-import careerRecords from '@/data/careerRecords';
-import useSkillExplorer from '@/components/skills/useSkillExplorer';
 import { SkillGroups } from '@/components/skills/SkillGroups';
 import SkillText from '@/components/skills/SkillText';
+import useSkillExplorer from '@/components/skills/useSkillExplorer';
+import { DocumentPreview } from '@/components/ui/documentPreview';
+import Tag from '@/components/ui/tag';
+import careerRecords from '@/data/careerRecords';
+import profile from '@/data/profile.json';
 import type { AppResources } from '@/locales/types';
-import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
 import './educationSection.scss';
 
@@ -131,9 +131,6 @@ export function EducationSection({
                             featuredCertificationIds.includes(cert.id),
                     )
                     .map((cert) => {
-                        const title = t(
-                            `certifications.${cert.id as CertificationId}.name`,
-                        );
                         const driveUrl = `https://drive.google.com/file/d/${cert.driveFileId}`;
                         const study = studies.find((item) =>
                             item.certificateIds?.includes(cert.id),
@@ -150,7 +147,20 @@ export function EducationSection({
                                     <DocumentPreview
                                         trigger="thumbnail"
                                         document={{
-                                            title,
+                                            title: (
+                                                <SkillText
+                                                    ns="education"
+                                                    i18nKey={`certifications.${cert.id as CertificationId}.name`}
+                                                    origin={
+                                                        study
+                                                            ? {
+                                                                  kind: 'education',
+                                                                  id: study.id,
+                                                              }
+                                                            : undefined
+                                                    }
+                                                />
+                                            ),
                                             thumbnailUrl: `${import.meta.env.BASE_URL}certificates/${cert.id}.png`,
                                             previewUrl: `${driveUrl}/preview`,
                                             openUrl: `${driveUrl}/view`,

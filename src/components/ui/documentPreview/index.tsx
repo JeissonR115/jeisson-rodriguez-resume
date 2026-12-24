@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import './document-preview.scss';
 
 export type PreviewDocument = {
-    title: string;
+    title: string | React.ReactElement;
     thumbnailUrl?: string;
     previewUrl: string;
     openUrl: string;
@@ -54,7 +54,10 @@ function DocumentViewer({ document }: { document: PreviewDocument }) {
                     key={attempt}
                     src={document.previewUrl}
                     title={t('documentPreview.frameTitle', {
-                        title: document.title,
+                        title:
+                            typeof document.title === 'string'
+                                ? document.title
+                                : t('documentPreview.preview'),
                     })}
                     onLoad={() => setStatus('loaded')}
                     onError={() => setStatus('error')}
@@ -125,6 +128,14 @@ export function DocumentPreview({
     const openPreview = () => {
         openModal(<DocumentViewer document={document} />, {
             title: document.title,
+            titleLabel:
+                typeof document.title === 'string'
+                    ? document.title
+                    : t('documentPreview.preview'),
+            panelId:
+                typeof document.title !== 'string'
+                    ? 'document-preview-modal'
+                    : undefined,
             closeLabel: t('documentPreview.close'),
         });
     };

@@ -21,6 +21,8 @@ const PORTFOLIO_URL = 'https://jeissonr115.github.io/jeisson-rodriguez-resume/';
 const shortUrl = (url: string) =>
     url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
+const absoluteHref = (href: string) => new URL(href, PORTFOLIO_URL).href;
+
 function CvModal() {
     const { i18n } = useTranslation('cv');
     const language = resolveCvLanguage(
@@ -148,11 +150,11 @@ function CvModal() {
                             <h3>{project.name}</h3>
                             {project.href && (
                                 <a
-                                    href={project.href}
+                                    href={absoluteHref(project.href)}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
-                                    {shortUrl(project.href)}
+                                    {project.href}
                                 </a>
                             )}
                         </div>
@@ -187,13 +189,17 @@ function CvModal() {
                         }
                         key={certificate.id}
                     >
-                        <a
-                            href={certificate.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            {certificate.name}
-                        </a>
+                        {certificate.href ? (
+                            <a
+                                href={absoluteHref(certificate.href)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                {certificate.name}
+                            </a>
+                        ) : (
+                            certificate.name
+                        )}
                         {certificate.issuer && <> · {certificate.issuer}</>}
                         {certificate.issuedAt && (
                             <> · {formatDate(certificate.issuedAt, language)}</>
@@ -228,17 +234,20 @@ function CvModal() {
                         <a href={`mailto:${data.profile.email}`}>
                             {data.profile.email}
                         </a>
+                        <span>{data.profile.location}</span>
                         {socialLinks.map((link) => (
                             <a
                                 key={link.label}
-                                href={link.href}
+                                href={absoluteHref(link.href)}
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
-                                {link.label}
+                                {link.label}: {shortUrl(link.href)}
                             </a>
                         ))}
-                        <a href={PORTFOLIO_URL}>{shortUrl(PORTFOLIO_URL)}</a>
+                        <a href={absoluteHref(PORTFOLIO_URL)}>
+                            {PORTFOLIO_URL}
+                        </a>
                     </address>
                 </header>
                 {data.visibleSections.map((sectionId, index) => (

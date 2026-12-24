@@ -268,6 +268,12 @@
         margin: 0;
         padding: 0;
 
+        a {
+            color: $color-primary;
+            text-decoration: underline;
+            text-underline-offset: 1pt;
+        }
+
         &__paper {
             height: 10.98in;
             min-height: 0;
