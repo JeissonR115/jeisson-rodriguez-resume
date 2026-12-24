@@ -1,0 +1,20 @@
+{
+    "title": "Résumé",
+    "role": "Junior Software Developer",
+    "summary": "Software developer focused on backend development with C#, .NET, and SQL Server, with experience in React and TypeScript. Developed REST APIs and contributed to migrating WCF services to .NET 8 microservices.",
+    "sections": {
+        "summary": "Summary",
+        "competencies": "Skills",
+        "experience": "Experience",
+        "projects": "Projects",
+        "education": "Education",
+        "certificates": "Certificates",
+        "languages": "Languages"
+    },
+    "education": {
+        "diploma": "2022 – Nov 2026 · diploma in process"
+    },
+    "actions": {
+        "print": "Print or save as PDF"
+    }
+}

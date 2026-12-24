@@ -1,0 +1,514 @@
+.decor-element {
+    color: var(--decor-color, var(--color-primary));
+    pointer-events: none;
+    user-select: none;
+
+    &--size-sm {
+        --decor-size: 2rem;
+        --decor-half-size: 1rem;
+
+        font-size: 0.8rem;
+    }
+
+    &--size-md {
+        --decor-size: 3rem;
+        --decor-half-size: 1.5rem;
+
+        font-size: 1rem;
+    }
+
+    &--size-lg {
+        --decor-size: 4.5rem;
+        --decor-half-size: 2.25rem;
+
+        font-size: 1.3rem;
+    }
+
+    &--color-primary {
+        --decor-color: var(--color-primary);
+    }
+
+    &--color-primary-light {
+        --decor-color: var(--color-primary-light);
+    }
+
+    &--color-text {
+        --decor-color: var(--color-text-strong);
+    }
+
+    &--color-muted {
+        --decor-color: var(--color-text);
+    }
+
+    &--animated {
+        animation: decor-float 5s ease-in-out infinite;
+    }
+}
+
+.decor-symbol {
+    display: inline-block;
+    font-family: $font-mono;
+    font-weight: $font-weight-bold;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.decor-divider {
+    display: flex;
+    align-items: center;
+    gap: $space-md;
+    width: 100%;
+    margin-block: $space-lg;
+    font-family: $font-mono;
+    font-size: 0.75rem;
+    line-height: 1;
+    white-space: nowrap;
+
+    &__line {
+        flex: 1;
+        height: 1px;
+        background: currentColor;
+        opacity: 0.3;
+    }
+
+    &__marker {
+        opacity: 0.8;
+    }
+}
+
+.decor-shape {
+    display: inline-block;
+    width: var(--decor-size);
+    height: var(--decor-size);
+    vertical-align: middle;
+    perspective: 700px;
+
+    &__scene {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+    }
+
+    &__plane,
+    &__face,
+    &__wire,
+    &__ring,
+    &__pyramid-face {
+        position: absolute;
+        box-sizing: border-box;
+    }
+
+    &__plane {
+        inset: 0;
+        border: 1px solid currentColor;
+        background: color-mix(
+            in srgb,
+            currentColor 12%,
+            var(--color-bg-elevated)
+        );
+    }
+
+    &--circle &__plane {
+        border-radius: 50%;
+    }
+
+    &--dotted-grid &__plane {
+        border: 0;
+        background-image: radial-gradient(
+            circle,
+            currentColor 1px,
+            transparent 1.5px
+        );
+        background-size: 7px 7px;
+    }
+
+    &--diagonal-lines &__plane {
+        border: 0;
+        background: repeating-linear-gradient(
+            135deg,
+            currentColor 0 1px,
+            transparent 1px 6px
+        );
+    }
+
+    &--geometric &__plane {
+        border: 1px solid currentColor;
+        background: linear-gradient(
+            135deg,
+            color-mix(in srgb, currentColor 30%, transparent),
+            color-mix(in srgb, currentColor 6%, transparent)
+        );
+        clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+        transform: rotate(45deg) scale(0.82);
+    }
+
+    &__face {
+        inset: 0;
+        display: grid;
+        place-items: center;
+        border: 1px solid color-mix(in srgb, currentColor 78%, var(--color-bg));
+        background-color: var(--color-bg-elevated);
+        background: color-mix(
+            in srgb,
+            currentColor 14%,
+            var(--color-bg-elevated)
+        );
+        backface-visibility: hidden;
+    }
+
+    &__face-glyph {
+        color: currentColor;
+        font-family: $font-mono;
+        font-size: 0.42em;
+        font-weight: $font-weight-bold;
+        line-height: 1;
+        text-shadow: 0 1px 2px var(--color-bg-elevated);
+        white-space: nowrap;
+    }
+
+    &--cube {
+        transform-style: preserve-3d;
+    }
+
+    &__scene--cube {
+        transform: rotateX(-30deg) rotateY(-45deg);
+    }
+
+    &__face--front {
+        transform: translateZ(var(--decor-half-size));
+    }
+
+    &__face--back {
+        transform: rotateY(180deg) translateZ(var(--decor-half-size));
+    }
+
+    &__face--right {
+        background: color-mix(
+            in srgb,
+            currentColor 24%,
+            var(--color-bg-elevated)
+        );
+        transform: rotateY(90deg) translateZ(var(--decor-half-size));
+    }
+
+    &__face--left {
+        background: color-mix(
+            in srgb,
+            currentColor 6%,
+            var(--color-bg-elevated)
+        );
+        transform: rotateY(-90deg) translateZ(var(--decor-half-size));
+    }
+
+    &__face--top {
+        background: color-mix(
+            in srgb,
+            currentColor 32%,
+            var(--color-bg-elevated)
+        );
+        transform: rotateX(90deg) translateZ(var(--decor-half-size));
+    }
+
+    &__face--bottom {
+        transform: rotateX(-90deg) translateZ(var(--decor-half-size));
+    }
+
+    &__scene--wireframe-sphere {
+        transform: rotateX(-20deg) rotateY(-25deg);
+    }
+
+    &__wire {
+        inset: 0;
+        border: 1px solid currentColor;
+        border-radius: 50%;
+    }
+
+    &__wire--equator {
+        transform: rotateX(68deg);
+    }
+
+    &__wire--meridian {
+        transform: rotateY(62deg);
+    }
+
+    &__wire--meridian-alt {
+        transform: rotateY(-62deg);
+    }
+
+    &__ring {
+        top: 28%;
+        left: 0;
+        width: 100%;
+        height: 44%;
+        border: 1px solid currentColor;
+        border-radius: 50%;
+    }
+
+    &__ring--outer {
+        transform: rotateX(64deg);
+    }
+
+    &__ring--inner {
+        inset: 34% 10%;
+        height: 32%;
+        transform: rotateY(62deg);
+    }
+
+    &__pyramid-face {
+        inset: 0;
+        background: color-mix(
+            in srgb,
+            currentColor 18%,
+            var(--color-bg-elevated)
+        );
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
+        transform-origin: center;
+        backface-visibility: hidden;
+    }
+
+    &__pyramid-face--front {
+        transform: rotateX(18deg) translateZ(var(--decor-half-size));
+    }
+
+    &__pyramid-face--right {
+        background: color-mix(
+            in srgb,
+            currentColor 30%,
+            var(--color-bg-elevated)
+        );
+        transform: rotateY(90deg) rotateX(18deg)
+            translateZ(var(--decor-half-size));
+    }
+
+    &__pyramid-face--back {
+        background: color-mix(
+            in srgb,
+            currentColor 10%,
+            var(--color-bg-elevated)
+        );
+        transform: rotateY(180deg) rotateX(18deg)
+            translateZ(var(--decor-half-size));
+    }
+
+    &__pyramid-face--left {
+        background: color-mix(
+            in srgb,
+            currentColor 22%,
+            var(--color-bg-elevated)
+        );
+        transform: rotateY(-90deg) rotateX(18deg)
+            translateZ(var(--decor-half-size));
+    }
+
+    &--cube.decor-element--animated &__scene {
+        animation: decor-cube-turn 240s linear infinite;
+    }
+
+    &--wireframe-sphere.decor-element--animated &__scene {
+        animation: decor-sphere-turn 90s linear infinite;
+    }
+
+    &--ring.decor-element--animated &__scene {
+        animation: decor-ring-turn 120s linear infinite;
+    }
+
+    &--pyramid.decor-element--animated &__scene {
+        animation: decor-pyramid-turn 180s linear infinite;
+    }
+}
+
+.decor-background {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    isolation: isolate;
+
+    &::before,
+    &::after {
+        position: absolute;
+        inset: 0;
+        content: '';
+        pointer-events: none;
+    }
+
+    &::before {
+        background-image: radial-gradient(
+            circle,
+            color-mix(in srgb, currentColor 14%, transparent) 1px,
+            transparent 1px
+        );
+        background-size: 24px 24px;
+        -webkit-mask-image: radial-gradient(
+            120% 120% at 50% 30%,
+            #000 35%,
+            transparent 80%
+        );
+        mask-image: radial-gradient(
+            120% 120% at 50% 30%,
+            #000 35%,
+            transparent 80%
+        );
+    }
+
+    &--grid::before {
+        background-image:
+            linear-gradient(
+                to right,
+                color-mix(in srgb, currentColor 8%, transparent) 1px,
+                transparent 1px
+            ),
+            linear-gradient(
+                to bottom,
+                color-mix(in srgb, currentColor 8%, transparent) 1px,
+                transparent 1px
+            );
+        background-size: 28px 28px;
+    }
+
+    &--mixed::after {
+        background-image:
+            linear-gradient(
+                to right,
+                color-mix(in srgb, currentColor 5%, transparent) 1px,
+                transparent 1px
+            ),
+            linear-gradient(
+                to bottom,
+                color-mix(in srgb, currentColor 5%, transparent) 1px,
+                transparent 1px
+            );
+        background-size: 34px 34px;
+        mask-image: radial-gradient(
+            110% 100% at 50% 40%,
+            #000 20%,
+            transparent 85%
+        );
+    }
+
+    &__symbols {
+        position: absolute;
+        inset: 0;
+    }
+
+    &__symbol {
+        position: absolute;
+        opacity: 0.18;
+
+        &--0 {
+            top: 12%;
+            left: 12%;
+            translate: 0 var(--decor-parallax-near, 0px);
+        }
+
+        &--1 {
+            top: 24%;
+            right: 12%;
+            translate: 0 var(--decor-parallax-far, 0px);
+        }
+
+        &--2 {
+            bottom: 18%;
+            left: 28%;
+            translate: 0 var(--decor-parallax-far, 0px);
+        }
+
+        &--3 {
+            right: 30%;
+            bottom: 12%;
+            translate: 0 var(--decor-parallax-near, 0px);
+        }
+    }
+}
+
+.score-dots {
+    display: inline-grid;
+    gap: 4px;
+    vertical-align: middle;
+
+    &--row {
+        grid-auto-flow: column;
+    }
+
+    &--cluster {
+        grid-template-columns: repeat(3, auto);
+    }
+
+    &__dot {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: currentColor;
+        opacity: 0.72;
+    }
+}
+
+.decor-element--size-lg .score-dots__dot {
+    width: 6px;
+    height: 6px;
+}
+
+@keyframes decor-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+@keyframes decor-cube-turn {
+    from {
+        transform: rotateX(-30deg) rotateY(-45deg);
+    }
+
+    to {
+        transform: rotateX(-30deg) rotateY(315deg);
+    }
+}
+
+@keyframes decor-sphere-turn {
+    from {
+        transform: rotateX(-20deg) rotateY(-25deg);
+    }
+
+    to {
+        transform: rotateX(-20deg) rotateY(335deg);
+    }
+}
+
+@keyframes decor-ring-turn {
+    from {
+        transform: rotateY(-25deg);
+    }
+
+    to {
+        transform: rotateY(335deg);
+    }
+}
+
+@keyframes decor-pyramid-turn {
+    from {
+        transform: rotateX(-20deg) rotateY(-30deg);
+    }
+
+    to {
+        transform: rotateX(-20deg) rotateY(330deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .decor-element--animated,
+    .decor-element--animated .decor-shape__scene {
+        animation: none;
+    }
+
+    .decor-shape.decor-element--animated .decor-shape__scene {
+        animation: none;
+    }
+}

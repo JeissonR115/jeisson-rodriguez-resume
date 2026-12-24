@@ -58,7 +58,7 @@
     // ─── Variants ───────────────────────────────────────
     &--primary {
         background: $color-primary;
-        color: var(--color-white);
+        color: $color-on-primary;
 
         &:hover {
             background: $accent-hover;

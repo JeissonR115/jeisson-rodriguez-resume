@@ -4,8 +4,7 @@
     min-height: 100vh;
     &__content {
         & > * {
-            padding: 0 $space-xl;
-            padding-top: $space-xl;
+            padding: $space-xl;
         }
         flex: 1;
         // ─── Desktop: horizontal ─────────────────────

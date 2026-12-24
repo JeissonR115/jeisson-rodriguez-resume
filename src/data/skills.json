@@ -1,34 +1,393 @@
 {
-    "maxScore": 10,
-    "technical": {
-        "frontend": [
-            { "name": "React.js", "score": 8 },
-            { "name": "TypeScript", "score": 8 },
-            { "name": "JavaScript", "score": 7 },
-            { "name": "HTML", "score": 9 },
-            { "name": "CSS", "score": 7 },
-            { "name": "jQuery", "score": 5 }
-        ],
-        "backend": [
-            { "name": ".NET 8", "score": 6 },
-            { "name": ".NET Framework", "score": 6 },
-            { "name": "WCF", "score": 4 },
-            { "name": "Web APIs", "score": 7 }
-        ],
-        "databases": [{ "name": "SQL Server", "score": 7 }],
-        "vcs": [
-            { "name": "Git", "score": 7 },
-            { "name": "GitHub", "score": 7 }
-        ]
+    "vb-dotnet": {
+        "type": "technical",
+        "name": {
+            "es": "VB.NET",
+            "en": "VB.NET"
+        }
     },
-    "softSkills": [
-        { "id": "problem-solving", "score": 8 },
-        { "id": "critical-thinking", "score": 8 },
-        { "id": "teamwork", "score": 7 },
-        { "id": "communication", "score": 7 },
-        { "id": "adaptability", "score": 8 },
-        { "id": "time-management", "score": 7 },
-        { "id": "attention-to-detail", "score": 8 },
-        { "id": "responsibility", "score": 9 }
-    ]
+    "csharp": {
+        "type": "technical",
+        "name": {
+            "es": "C#",
+            "en": "C#"
+        }
+    },
+    "react": {
+        "type": "technical",
+        "name": {
+            "es": "React.js",
+            "en": "React.js"
+        },
+        "category": "frontend",
+        "showInSkills": true
+    },
+    "javascript": {
+        "type": "technical",
+        "name": {
+            "es": "JavaScript",
+            "en": "JavaScript"
+        },
+        "category": "frontend",
+        "showInSkills": true
+    },
+    "sql-server": {
+        "type": "technical",
+        "name": {
+            "es": "SQL Server",
+            "en": "SQL Server"
+        },
+        "category": "databases",
+        "showInSkills": true
+    },
+    "rest-apis": {
+        "type": "technical",
+        "name": {
+            "es": "APIs REST",
+            "en": "Web APIs"
+        },
+        "category": "backend",
+        "showInSkills": true
+    },
+    "git": {
+        "type": "technical",
+        "name": {
+            "es": "Git",
+            "en": "Git"
+        },
+        "category": "vcs",
+        "showInSkills": true
+    },
+    "github": {
+        "type": "technical",
+        "name": {
+            "es": "GitHub",
+            "en": "GitHub"
+        },
+        "category": "vcs"
+    },
+    "technical-documentation": {
+        "type": "technical",
+        "name": {
+            "es": "Documentación técnica",
+            "en": "Technical documentation"
+        }
+    },
+    "dotnet-8": {
+        "type": "technical",
+        "name": {
+            "es": ".NET 8",
+            "en": ".NET 8"
+        },
+        "category": "backend",
+        "showInSkills": true
+    },
+    "aspnet-core": {
+        "type": "technical",
+        "name": {
+            "es": "ASP.NET Core",
+            "en": "ASP.NET Core"
+        },
+        "category": "backend"
+    },
+    "entity-framework-core": {
+        "type": "technical",
+        "name": {
+            "es": "Entity Framework Core",
+            "en": "Entity Framework Core"
+        },
+        "category": "backend",
+        "showInSkills": true
+    },
+    "wcf-microservices": {
+        "type": "technical",
+        "name": {
+            "es": "Migración de WCF a microservicios",
+            "en": "WCF to microservices migration"
+        },
+        "category": "backend"
+    },
+    "sql-procedures": {
+        "type": "technical",
+        "name": {
+            "es": "Consultas y procedimientos almacenados",
+            "en": "Queries and stored procedures"
+        },
+        "category": "databases"
+    },
+    "typescript": {
+        "type": "technical",
+        "name": {
+            "es": "TypeScript",
+            "en": "TypeScript"
+        },
+        "category": "frontend",
+        "showInSkills": true
+    },
+    "react-context-hooks": {
+        "type": "technical",
+        "name": {
+            "es": "Context API y custom hooks",
+            "en": "Context API and custom hooks"
+        },
+        "category": "frontend"
+    },
+    "reusable-components": {
+        "type": "technical",
+        "name": {
+            "es": "Componentes reutilizables",
+            "en": "Reusable components"
+        },
+        "category": "frontend"
+    },
+    "agile-methodologies": {
+        "type": "technical",
+        "name": {
+            "es": "Metodologías ágiles",
+            "en": "Agile methodologies"
+        }
+    },
+    "nodejs": {
+        "type": "technical",
+        "name": {
+            "es": "Node.js",
+            "en": "Node.js"
+        },
+        "category": "backend"
+    },
+    "express": {
+        "type": "technical",
+        "name": {
+            "es": "Express",
+            "en": "Express"
+        },
+        "category": "backend"
+    },
+    "mongodb": {
+        "type": "technical",
+        "name": {
+            "es": "MongoDB",
+            "en": "MongoDB"
+        },
+        "category": "databases"
+    },
+    "chartjs": {
+        "type": "technical",
+        "name": {
+            "es": "Chart.js",
+            "en": "Chart.js"
+        },
+        "category": "frontend"
+    },
+    "sensor-data-visualization": {
+        "type": "technical",
+        "name": {
+            "es": "Visualización de datos de sensores",
+            "en": "Sensor data visualization"
+        },
+        "category": "frontend"
+    },
+    "programming-fundamentals": {
+        "type": "technical",
+        "name": {
+            "es": "Fundamentos de programación",
+            "en": "Programming fundamentals"
+        }
+    },
+    "databases": {
+        "type": "technical",
+        "name": {
+            "es": "Bases de datos",
+            "en": "Databases"
+        }
+    },
+    "software-engineering": {
+        "type": "technical",
+        "name": {
+            "es": "Ingeniería de software",
+            "en": "Software engineering"
+        }
+    },
+    "web-fundamentals": {
+        "type": "technical",
+        "name": {
+            "es": "Fundamentos web",
+            "en": "Web fundamentals"
+        },
+        "category": "frontend"
+    },
+    "java": {
+        "type": "technical",
+        "name": {
+            "es": "Java",
+            "en": "Java"
+        },
+        "category": "backend"
+    },
+    "html": {
+        "type": "technical",
+        "name": {
+            "es": "HTML",
+            "en": "HTML"
+        },
+        "category": "frontend",
+        "showInSkills": true
+    },
+    "css": {
+        "type": "technical",
+        "name": {
+            "es": "CSS",
+            "en": "CSS"
+        },
+        "category": "frontend",
+        "showInSkills": true
+    },
+    "jquery": {
+        "type": "technical",
+        "name": {
+            "es": "jQuery",
+            "en": "jQuery"
+        },
+        "category": "frontend"
+    },
+    "dotnet-framework": {
+        "type": "technical",
+        "name": {
+            "es": ".NET Framework",
+            "en": ".NET Framework"
+        },
+        "category": "backend"
+    },
+    "wcf": {
+        "type": "technical",
+        "name": {
+            "es": "WCF",
+            "en": "WCF"
+        },
+        "category": "backend"
+    },
+    "communication": {
+        "type": "soft",
+        "name": {
+            "es": "Comunicación",
+            "en": "Communication"
+        },
+        "showInSkills": true
+    },
+    "teamwork": {
+        "type": "soft",
+        "name": {
+            "es": "Trabajo en equipo",
+            "en": "Teamwork"
+        },
+        "showInSkills": true
+    },
+    "fast-learning": {
+        "type": "soft",
+        "name": {
+            "es": "Aprendizaje rápido",
+            "en": "Fast learning"
+        }
+    },
+    "adaptability": {
+        "type": "soft",
+        "name": {
+            "es": "Adaptabilidad",
+            "en": "Adaptability"
+        },
+        "showInSkills": true
+    },
+    "attention-to-detail": {
+        "type": "soft",
+        "name": {
+            "es": "Atención al detalle",
+            "en": "Attention to detail"
+        }
+    },
+    "problem-solving": {
+        "type": "soft",
+        "name": {
+            "es": "Resolución de problemas",
+            "en": "Problem solving"
+        },
+        "showInSkills": true
+    },
+    "responsibility": {
+        "type": "soft",
+        "name": {
+            "es": "Responsabilidad",
+            "en": "Responsibility"
+        }
+    },
+    "deadline-commitment": {
+        "type": "soft",
+        "name": {
+            "es": "Cumplimiento de plazos",
+            "en": "Meeting deadlines"
+        }
+    },
+    "nextjs": {
+        "type": "technical",
+        "name": {
+            "es": "Next.js",
+            "en": "Next.js"
+        },
+        "category": "frontend",
+        "showInSkills": true
+    },
+    "nestjs": {
+        "type": "technical",
+        "name": {
+            "es": "NestJS",
+            "en": "NestJS"
+        },
+        "category": "backend",
+        "showInSkills": true
+    },
+    "prisma": {
+        "type": "technical",
+        "name": {
+            "es": "Prisma",
+            "en": "Prisma"
+        },
+        "category": "backend"
+    },
+    "postgresql": {
+        "type": "technical",
+        "name": {
+            "es": "PostgreSQL",
+            "en": "PostgreSQL"
+        },
+        "category": "databases",
+        "showInSkills": true
+    },
+    "godot-4": {
+        "type": "technical",
+        "name": {
+            "es": "Godot 4",
+            "en": "Godot 4"
+        }
+    },
+    "gdscript": {
+        "type": "technical",
+        "name": {
+            "es": "GDScript",
+            "en": "GDScript"
+        }
+    },
+    "scss": {
+        "type": "technical",
+        "name": {
+            "es": "SCSS",
+            "en": "SCSS"
+        },
+        "category": "frontend"
+    },
+    "esp32": {
+        "type": "technical",
+        "name": {
+            "es": "ESP32",
+            "en": "ESP32"
+        }
+    }
 }

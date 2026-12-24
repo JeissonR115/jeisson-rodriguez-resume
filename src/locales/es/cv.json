@@ -1,0 +1,20 @@
+{
+    "title": "Hoja de vida",
+    "role": "Desarrollador de Software Junior",
+    "summary": "Desarrollador de software con enfoque backend en C#, .NET y SQL Server, y experiencia en React y TypeScript. Desarrollé APIs REST y participé en la migración de servicios WCF a microservicios en .NET 8.",
+    "sections": {
+        "summary": "Resumen",
+        "competencies": "Competencias",
+        "experience": "Experiencia",
+        "projects": "Proyectos",
+        "education": "Educación",
+        "certificates": "Certificados",
+        "languages": "Idiomas"
+    },
+    "education": {
+        "diploma": "2022 – nov 2026 · diploma en trámite"
+    },
+    "actions": {
+        "print": "Imprimir o guardar como PDF"
+    }
+}

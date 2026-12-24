@@ -1,6 +1,7 @@
 {
-    "name": "Jeisson Rodriguez",
+    "name": "Jeisson Felipe Rodríguez",
     "email": "jeissonfeliper@gmail.com",
+    "phone": "[redacted]",
     "location": "Bogotá, Colombia",
     "available": true,
     "languages": [
@@ -13,38 +14,67 @@
             "level": "B2"
         }
     ],
-    "education": [
-        {
-            "id": "software-engineering",
-            "institution": "UNINPAHU",
-            "start": "2022",
-            "end": null
-        }
-    ],
     "certifications": [
         {
-            "id": "mision-tic",
-            "start": "2021-07",
-            "end": "2021-11"
+            "id": "its-javascript",
+            "issuer": "Certiport / Pearson VUE",
+            "issuedAt": "2026-11-18",
+            "driveFileId": "1_dS7Szi374UVbLiykJmITsLi1y_vhRUe"
         },
         {
-            "id": "platzi",
-            "start": "2022-01",
-            "end": "2025-01"
-        }
-    ],
-    "experience": [
-        {
-            "id": "mectronics",
-            "company": "Mectronics",
-            "start": "2024-12",
-            "end": null
+            "id": "master-react",
+            "issuer": "Udemy",
+            "issuedAt": "2026-10-05",
+            "driveFileId": "1POvH-93-_z6IMkwfEETJwXQ4wubr-1KT"
         },
         {
-            "id": "ambidata-pia",
-            "company": "UNINPAHU",
-            "start": "2024-01",
-            "end": "2024-06"
+            "id": "javascript-react",
+            "issuer": "Fundación Carlos Slim / Capacítate para el Empleo",
+            "issuedAt": "2025-11-07",
+            "driveFileId": "1Z-ir-TEyy632k2rxqT3FgUuSVWEg8P7x"
+        },
+        {
+            "id": "platzi-backend-java",
+            "issuer": "Platzi",
+            "issuedAt": "2026-10-06",
+            "driveFileId": "16p9IXKUM6yUXwPrwsw3GlGFD8QQvilKq"
+        },
+        {
+            "id": "platzi-frontend-javascript",
+            "issuer": "Platzi",
+            "issuedAt": "2026-09-08",
+            "driveFileId": "1Zu2beFH8dfSBLMKc2SFogfX9fIs3g1d8"
+        },
+        {
+            "id": "platzi-html-css-depth",
+            "issuer": "Platzi",
+            "issuedAt": "2023-07-11",
+            "driveFileId": "1CxZQXkD38r_ag4z0_rNQ5wqr4W243mXX"
+        },
+        {
+            "id": "platzi-programming-foundations",
+            "issuer": "Platzi",
+            "issuedAt": "2023-08-08",
+            "driveFileId": "1eiVtaYBAPpq7R-e3ejhzTlvrwz6Aq6kM"
+        },
+        {
+            "id": "platzi-logical-thinking",
+            "issuer": "Platzi",
+            "issuedAt": "2023-02-04",
+            "driveFileId": "1n56pbL6SJIOOX_QBZIMY60OcRbBH2DVc"
+        },
+        {
+            "id": "mobile-development",
+            "issuer": "Fundación Carlos Slim / Capacítate para el Empleo",
+            "issuedAt": "2025-11-07",
+            "driveFileId": "1iEBj-k6UfojqbjBAviVhhV2KB3B-_wo2"
+        },
+        {
+            "id": "creative-industries-module-1",
+            "issuer": "MinTIC / Universidad Tecnológica de Pereira",
+            "holder": "Jeisson Felipe Rodriguez Prieto",
+            "issuedAt": "2021-11-18",
+            "driveFileId": "13e45GULL-FFrjs1SzvMgxBz2yiWqLDTF"
         }
     ]
 }

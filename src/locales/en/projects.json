@@ -2,14 +2,42 @@
     "title": "Projects",
     "eyebrow": "Selected work",
     "countLabel": "projects",
+    "actions": {
+        "demo": "Play in browser",
+        "source": "View repository",
+        "frontendSource": "View frontend repository",
+        "relatedExperience": "Related experience",
+        "role": "My role",
+        "expandGallery": "Enlarge {{project}} gallery",
+        "galleryTitle": "{{project}} gallery",
+        "closeGallery": "Close gallery"
+    },
+    "site": {
+        "title": "About this site",
+        "description": "Personal portfolio built with <react>React</react>, <typescript>TypeScript</typescript>, and <scss>SCSS</scss>.",
+        "source": "View the source code"
+    },
+    "carousel": {
+        "previous": "Previous item",
+        "next": "Next item",
+        "videoTitle": "{{project}} video",
+        "goToSlide": "Show item {{current}} of {{total}}"
+    },
     "items": {
-        "portfolio": {
-            "name": "Portfolio",
-            "description": "Personal website built with React and TypeScript."
+        "open-garage-flow": {
+            "name": "OpenGarageFlow",
+            "description": "A workshop-management project in early development. The repository organizes a <nextjs>Next.js</nextjs> frontend and a <nestjs>NestJS</nestjs> backend API with Prisma and PostgreSQL.",
+            "role": "Set up the initial frontend structure in the monorepo and contributed to a modular REST API with validation and Swagger documentation, plus Prisma and PostgreSQL integration."
         },
-        "api-rest": {
-            "name": "API REST",
-            "description": "API with clean architecture in .NET and SQL Server."
+        "keepy-uppy": {
+            "name": "Keepy Uppy",
+            "description": "A local two-player 2D game prototype made with <godot4>Godot 4</godot4>. It supports human-versus-human and bot play and is still in development.",
+            "role": "Worked on movement mechanics, balloon interaction, level design, and a CPU-controlled opponent."
+        },
+        "ambidata-pia": {
+            "name": "Ambidata",
+            "description": "A collaborative university web app for monitoring temperature and humidity in crops. It was built with JavaScript, <react>React</react>, <express>Express</express>, and <chartjs>Chart.js</chartjs>.",
+            "role": "I collaborated with classmates while learning web development. We completed it around April 24, 2024; it reflects my progress at that stage, not my current skill level."
         }
     }
 }

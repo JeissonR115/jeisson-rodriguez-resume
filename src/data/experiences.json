@@ -1,0 +1,237 @@
+[
+    {
+        "id": "mectronics-support",
+        "titleKey": "items.mectronics-support.role",
+        "org": "Mectronics S.A.",
+        "period": {
+            "start": "2024-12",
+            "end": "2025-06"
+        },
+        "skillIds": [
+            "vb-dotnet",
+            "csharp",
+            "react",
+            "javascript",
+            "sql-server",
+            "rest-apis",
+            "git",
+            "technical-documentation",
+            "communication",
+            "teamwork",
+            "fast-learning",
+            "adaptability",
+            "attention-to-detail"
+        ],
+        "examples": {
+            "vb-dotnet": {
+                "es": "Participé en el mantenimiento y desarrollo de funcionalidades de aplicaciones existentes utilizando VB.NET.",
+                "en": "Contributed to maintaining existing applications and developing features using VB.NET."
+            },
+            "csharp": null,
+            "react": null,
+            "javascript": {
+                "es": "Participé en actividades de desarrollo y mantenimiento de aplicaciones web utilizando JavaScript.",
+                "en": "Contributed to developing and maintaining web applications using JavaScript."
+            },
+            "sql-server": {
+                "es": "Realicé consultas SQL para revisar información, validar datos y apoyar la resolución de incidencias.",
+                "en": "Queried SQL Server to review information, validate data, and help resolve issues."
+            },
+            "rest-apis": null,
+            "git": {
+                "es": "Utilicé Git para gestionar cambios en el código fuente y trabajar con control de versiones.",
+                "en": "Used Git to manage source code changes and version control."
+            },
+            "technical-documentation": {
+                "es": "Registré información relacionada con incidencias, cambios y actividades de mantenimiento.",
+                "en": "Documented issues, changes, and maintenance activities."
+            },
+            "communication": {
+                "es": "Atendí solicitudes y comuniqué avances y resultados de las actividades asignadas.",
+                "en": "Handled requests and communicated progress and outcomes for assigned work."
+            },
+            "teamwork": {
+                "es": "Colaboré con los equipos de desarrollo y soporte en el mantenimiento de aplicaciones.",
+                "en": "Collaborated with development and support teams to maintain applications."
+            },
+            "fast-learning": {
+                "es": "Me adapté a tecnologías y sistemas existentes para atender necesidades de desarrollo y soporte.",
+                "en": "Adapted to existing technologies and systems to support development and application-support needs."
+            },
+            "adaptability": {
+                "es": "Alterné entre actividades de desarrollo y soporte según las necesidades operativas.",
+                "en": "Switched between development and support tasks as operational needs changed."
+            },
+            "attention-to-detail": {
+                "es": "Revisé información, analicé incidencias y validé los resultados de las correcciones.",
+                "en": "Reviewed information, investigated issues, and validated correction results."
+            }
+        },
+        "evidenceType": "professional"
+    },
+    {
+        "id": "mectronics-developer",
+        "titleKey": "items.mectronics-developer.role",
+        "org": "Mectronics S.A.",
+        "period": {
+            "start": "2025-06",
+            "end": "2026-07"
+        },
+        "skillIds": [
+            "csharp",
+            "dotnet-8",
+            "aspnet-core",
+            "rest-apis",
+            "wcf-microservices",
+            "sql-server",
+            "react",
+            "typescript",
+            "entity-framework-core",
+            "sql-procedures",
+            "react-context-hooks",
+            "reusable-components",
+            "git",
+            "agile-methodologies",
+            "teamwork",
+            "communication",
+            "problem-solving",
+            "responsibility",
+            "deadline-commitment"
+        ],
+        "examples": {
+            "csharp": {
+                "es": "Desarrollé funcionalidades backend con C# sobre aplicaciones empresariales existentes.",
+                "en": "Developed backend features in C# for existing business applications."
+            },
+            "dotnet-8": {
+                "es": "Implementé funcionalidades backend utilizando .NET 8 y Entity Framework Core.",
+                "en": "Implemented backend features using .NET 8 and Entity Framework Core."
+            },
+            "aspnet-core": {
+                "es": "Desarrollé servicios backend y endpoints para aplicaciones empresariales.",
+                "en": "Developed backend services and endpoints for business applications."
+            },
+            "rest-apis": {
+                "es": "Desarrollé endpoints de consulta para información de flota y endpoints para consultar los detalles de unidades individuales.",
+                "en": "Developed query endpoints for fleet information and endpoints to retrieve individual unit details."
+            },
+            "wcf-microservices": {
+                "es": "Participé en la modernización de servicios existentes basados en WCF hacia servicios REST y una arquitectura más modular.",
+                "en": "Contributed to modernizing existing WCF services into REST services and a more modular architecture."
+            },
+            "sql-server": {
+                "es": "Consulté y manipulé información en SQL Server para implementar y mantener funcionalidades.",
+                "en": "Queried and updated SQL Server data to implement and maintain features."
+            },
+            "sql-procedures": {
+                "es": "Elaboré y ajusté consultas SQL y procedimientos almacenados para atender necesidades funcionales.",
+                "en": "Created and adjusted SQL queries and stored procedures to meet functional needs."
+            },
+            "react": {
+                "es": "En el Tablero de Control Web desarrollé componentes base reutilizables (modales, botones y selectores de fecha y hora) y una pantalla de monitoreo en tiempo real con la ruta, los puntos de llegada y salida de patios, y el historial del recorrido.",
+                "en": "For the Web Control Dashboard, I developed reusable base components (modals, buttons, and date/time pickers) and a real-time monitoring screen with the route, depot arrival and departure points, and trip history."
+            },
+            "typescript": {
+                "es": "Utilicé TypeScript para implementar componentes y funcionalidades frontend con tipado estático.",
+                "en": "Used TypeScript to implement statically typed frontend components and features."
+            },
+            "react-context-hooks": null,
+            "reusable-components": {
+                "es": "Construí componentes reutilizables para facilitar el mantenimiento y evitar duplicar código.",
+                "en": "Built reusable components to make maintenance easier and avoid code duplication."
+            },
+            "git": {
+                "es": "Gestioné cambios mediante ramas, commits y control de versiones.",
+                "en": "Managed changes with branches, commits, and version control."
+            },
+            "agile-methodologies": {
+                "es": "Trabajé con requerimientos, tareas asignadas y seguimiento de actividades de desarrollo.",
+                "en": "Worked with requirements, assigned tasks, and development activity tracking."
+            },
+            "teamwork": {
+                "es": "Colaboré con otros integrantes del equipo en el desarrollo y mantenimiento de aplicaciones.",
+                "en": "Collaborated with teammates to develop and maintain applications."
+            },
+            "communication": {
+                "es": "Informé avances, dificultades y resultados de las actividades asignadas.",
+                "en": "Communicated progress, challenges, and outcomes of assigned work."
+            },
+            "problem-solving": {
+                "es": "Analicé errores en aplicaciones existentes, identifiqué causas y desarrollé correcciones.",
+                "en": "Analyzed errors in existing applications, identified causes, and developed fixes."
+            },
+            "responsibility": {
+                "es": "Asumí actividades de desarrollo, mantenimiento y soporte de aplicaciones empresariales.",
+                "en": "Took responsibility for developing and maintaining business applications and supporting their use."
+            },
+            "deadline-commitment": {
+                "es": "Gestioné las tareas asignadas procurando cumplir los tiempos establecidos.",
+                "en": "Managed assigned tasks to meet established timelines."
+            },
+            "entity-framework-core": {
+                "es": "Utilicé Entity Framework Core como parte de la implementación backend con .NET 8.",
+                "en": "Used Entity Framework Core as part of backend implementation with .NET 8."
+            }
+        },
+        "evidenceType": "professional"
+    },
+    {
+        "id": "ambidata-pia",
+        "titleKey": "items.ambidata-pia.role",
+        "org": "UNINPAHU",
+        "period": {
+            "start": "2024-01",
+            "end": "2024-04"
+        },
+        "skillIds": [
+            "javascript",
+            "react",
+            "nodejs",
+            "express",
+            "mongodb",
+            "rest-apis",
+            "chartjs",
+            "sensor-data-visualization",
+            "teamwork"
+        ],
+        "examples": {
+            "javascript": {
+                "es": "Participé en el desarrollo colaborativo de la aplicación utilizando JavaScript.",
+                "en": "Collaborated on developing the application using JavaScript."
+            },
+            "react": {
+                "es": "Practiqué desarrollo frontend con React mientras aprendía a construir interfaces para el proyecto.",
+                "en": "Practiced frontend development with React while learning to build interfaces for the project."
+            },
+            "nodejs": {
+                "es": "Implementé la lógica backend del proyecto con Node.js.",
+                "en": "Implemented the project backend logic with Node.js."
+            },
+            "express": {
+                "es": "Implementé servicios backend con Express para gestionar solicitudes de la aplicación.",
+                "en": "Implemented backend services with Express to handle application requests."
+            },
+            "mongodb": {
+                "es": "Utilicé MongoDB para almacenar y consultar información del proyecto.",
+                "en": "Used MongoDB to store and query project data."
+            },
+            "rest-apis": {
+                "es": "Desarrollé una API REST para acceder y manipular los datos relacionados con sensores.",
+                "en": "Developed a REST API to access and manage sensor-related data."
+            },
+            "chartjs": {
+                "es": "Implementé gráficos con Chart.js para representar visualmente los datos recopilados.",
+                "en": "Implemented charts with Chart.js to visualize collected data."
+            },
+            "sensor-data-visualization": {
+                "es": "Representé información ambiental, como temperatura y humedad, para facilitar el seguimiento de condiciones de cultivo.",
+                "en": "Visualized environmental information such as temperature and humidity to support crop-condition monitoring."
+            },
+            "teamwork": {
+                "es": "Participé en el desarrollo colaborativo del proyecto universitario.",
+                "en": "Collaborated on the university project."
+            }
+        },
+        "evidenceType": "academic"
+    }
+]

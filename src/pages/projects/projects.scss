@@ -30,10 +30,16 @@
         background: $color-primary;
     }
 
+    &__title {
+        display: flex;
+        align-items: center;
+        gap: $space-sm;
+    }
+
     &__count {
         font-family: $font-mono;
         font-size: $font-size-sm;
-        color: color-mix(in srgb, var(--color-text) 70%, transparent);
+        color: $text;
     }
 
     // ─── Grid ────────────────────────────────────
@@ -84,10 +90,36 @@
         font-family: $font-mono;
         font-size: $font-size-sm;
         font-weight: $font-weight-bold;
-        color: $color-primary;
-        background: color-mix(in srgb, var(--color-black) 50%, transparent);
+        color: var(--color-white);
+        background: rgba(11, 11, 12, 0.85);
         padding: 2px 8px;
         border-radius: $radius-sm;
+    }
+
+    &__card-decoration {
+        position: absolute;
+        top: 12px;
+        left: 14px;
+        z-index: 2;
+        display: flex;
+        padding: 8px;
+        border: 0;
+        border-radius: $radius-sm;
+        background: rgba(11, 11, 12, 0.75);
+        cursor: pointer;
+        transition:
+            background $transition-fast,
+            transform $transition-fast;
+
+        &:hover {
+            background: rgba(11, 11, 12, 0.95);
+            transform: scale(1.05);
+        }
+
+        &:focus-visible {
+            outline-color: var(--color-white);
+            box-shadow: 0 0 0 4px var(--color-black);
+        }
     }
 
     // Generated cover for projects without screenshots
@@ -171,9 +203,69 @@
             color-mix(in srgb, var(--color-text-strong) 10%, transparent);
     }
 
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $space-xs;
+    }
+
+    &__repo-action {
+        max-width: 13rem;
+        white-space: normal;
+    }
+
+    &__action-label {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    &__role {
+        flex: none;
+    }
+
+    &__gallery-modal {
+        width: min(90vw, 1100px);
+        max-width: 100%;
+
+        .carousel__img,
+        .carousel__video {
+            object-fit: contain;
+        }
+    }
+
+    &__about-site {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: $space-sm;
+        margin-top: $space-xxl;
+
+        h2,
+        p {
+            margin: 0;
+        }
+
+        h2 {
+            display: flex;
+            align-items: center;
+            gap: $space-sm;
+        }
+
+        p {
+            color: $text;
+        }
+    }
+
     @media (max-width: 768px) {
         &__grid {
             grid-template-columns: 1fr;
         }
     }
+}
+
+.modal__panel:has(.projects__gallery-modal) {
+    max-width: 95vw;
+    padding: $space-md;
 }

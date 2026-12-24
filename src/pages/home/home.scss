@@ -7,30 +7,6 @@
     gap: $space-xxl;
     overflow: hidden;
 
-    // Subtle dotted grid that adapts to the active theme
-    &::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background-image: radial-gradient(
-            circle,
-            color-mix(in srgb, var(--color-text-strong) 8%, transparent) 1px,
-            transparent 1px
-        );
-        background-size: 28px 28px;
-        -webkit-mask-image: radial-gradient(
-            120% 120% at 50% 30%,
-            #000 35%,
-            transparent 80%
-        );
-        mask-image: radial-gradient(
-            120% 120% at 50% 30%,
-            #000 35%,
-            transparent 80%
-        );
-        pointer-events: none;
-    }
-
     // ─── Copy ──────────────────────────────────────
     &__content {
         position: relative;
@@ -39,7 +15,6 @@
         flex-direction: column;
         width: 100%;
         min-width: 250px;
-        max-width: 600px;
     }
 
     &__badge {
@@ -102,7 +77,6 @@
         color: $text;
         font-size: $font-size-md;
         line-height: 1.62;
-        max-width: 540px;
         text-wrap: pretty;
         margin: $space-md 0 0;
     }
@@ -113,7 +87,7 @@
         border-left: 3px solid $color-primary;
         font-size: $font-size-md;
 
-        color: color-mix(in srgb, $accent-hover 70%, transparent);
+        color: $text;
         text-wrap: balance;
     }
 
@@ -122,6 +96,23 @@
         gap: $space-md;
         flex-wrap: wrap;
         margin-top: $space-xl;
+    }
+
+    &__contact {
+        align-self: flex-start;
+        margin-top: $space-sm;
+        color: $text;
+        font-size: $font-size-sm;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+
+        &:hover {
+            color: $color-primary;
+        }
+        &:focus-visible {
+            outline: 2px solid $color-primary;
+            outline-offset: 3px;
+        }
     }
 
     &__tags {
@@ -155,6 +146,34 @@
         );
         filter: blur(40px);
         pointer-events: none;
+    }
+
+    &__ornaments {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        pointer-events: none;
+    }
+
+    &__ornament {
+        position: absolute;
+        display: block;
+        opacity: 0.42;
+
+        &--sphere {
+            top: 18%;
+            left: 8%;
+        }
+
+        &--ring {
+            top: 14%;
+            right: 12%;
+        }
+
+        &--pyramid {
+            right: 5%;
+            bottom: 20%;
+        }
     }
 
     // Editor card — intentionally always dark (editor motif)
@@ -216,10 +235,10 @@
         overflow-x: auto;
 
         .cm {
-            color: #6b7280;
+            color: #9ca3af;
         }
         .kw {
-            color: #f2441d;
+            color: #ff6f4f;
         }
         .ty {
             color: #7fb0ec;
@@ -270,7 +289,7 @@
             font-family: $font-mono;
             font-style: normal;
             font-size: 0.66rem;
-            color: color-mix(in srgb, var(--color-text) 70%, transparent);
+            color: $text;
         }
 
         &--dotnet {
@@ -330,7 +349,7 @@
                 var(--color-bg-secondary) 80%,
                 transparent
             );
-            color: #9cc1ff;
+            color: $text-strong;
         }
         &--amber {
             background: color-mix(
@@ -371,7 +390,7 @@
         }
 
         .hero__flow-mid {
-            color: var(--color-white);
+            color: $color-on-primary;
             background: $color-primary;
         }
 
@@ -394,6 +413,9 @@
 
     @media (max-width: 560px) {
         display: block;
+        &__ornaments {
+            display: none;
+        }
         &__chip {
             display: none;
         }

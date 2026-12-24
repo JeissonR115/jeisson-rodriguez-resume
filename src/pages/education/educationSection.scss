@@ -1,0 +1,80 @@
+.education {
+    h2:not(:first-child) {
+        margin-top: $space-xl;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: $space-md - 2px;
+
+        @media (max-width: 640px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__item {
+        display: flex;
+        flex-direction: column;
+        gap: $space-xs;
+        padding: 18px $space-lg;
+        border-radius: 14px;
+        background: $bg-elevated;
+        border: 1px solid
+            color-mix(in srgb, var(--color-text-strong) 9%, transparent);
+        transition:
+            border-color $transition-fast,
+            transform $transition-fast;
+
+        &:hover {
+            border-color: $accent-border;
+            transform: translateY(-2px);
+        }
+
+        h2,
+        h3 {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: $font-weight-bold;
+            color: $text-strong;
+        }
+    }
+
+    &__institution {
+        font-family: $font-mono;
+        font-size: $font-size-sm;
+        color: $color-primary;
+        font-weight: $font-weight-medium;
+    }
+
+    &__period {
+        font-family: $font-mono;
+        font-size: $font-size-sm;
+        color: $text;
+    }
+
+    &__languages {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $space-sm;
+    }
+}
+
+.education__more {
+    margin: $space-md 0 $space-xl;
+    padding: $space-sm $space-md;
+    color: $color-primary;
+    background: transparent;
+    border: 1px solid $border;
+    border-radius: $radius-sm;
+    font: inherit;
+    cursor: pointer;
+
+    &:hover {
+        background: $accent-bg;
+    }
+    &:focus-visible {
+        outline: 2px solid $color-primary;
+        outline-offset: 3px;
+    }
+}

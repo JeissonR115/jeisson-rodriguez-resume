@@ -1,0 +1,51 @@
+.skill-mention {
+    max-width: 100%;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-color: $accent-border;
+    text-decoration-style: dotted;
+    text-underline-offset: 0.18em;
+
+    &:hover,
+    &--active {
+        color: $color-primary;
+        text-decoration-color: currentColor;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $color-primary;
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+
+    &--tag {
+        display: inline-flex;
+        align-items: center;
+        gap: $space-xs;
+        text-decoration: none;
+        transition:
+            color $transition-fast,
+            background $transition-fast,
+            border-color $transition-fast;
+    }
+
+    &--tag.skill-mention--soft {
+        border: 1px dashed $color-primary-light;
+        background: color-mix(in srgb, $color-primary-light 9%, transparent);
+    }
+
+    &--tag:hover,
+    &--tag.skill-mention--active {
+        background: $accent-bg;
+        border-color: $color-primary;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}

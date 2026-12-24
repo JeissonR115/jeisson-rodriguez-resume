@@ -1,15 +1,32 @@
 {
     "title": "Sobre mí",
-    "role": "Analista Programador · Ingeniero de Software",
+    "role": "Desarrollador de Software",
     "available": "Disponible para trabajar",
-    "summary": "Desarrollo software con foco en frontend (React, TypeScript) y bases sólidas en backend (.NET, SQL Server). Me importa el código limpio, la organización y entender cómo funcionan las cosas — no solo usarlas.",
+    "summary": "Desarrollador de software en Bogotá con enfoque backend. Culminé Ingeniería de Desarrollo de Software en noviembre de 2026 y el diploma está en trámite, con entrega estimada a principios de 2027. Entre diciembre de 2024 y julio de 2026 trabajé en desarrollo y mantenimiento de aplicaciones con <csharp>C#</csharp>, <dotnet8>.NET</dotnet8>, <vbnet>VB.NET</vbnet> y <sqlserver>SQL Server</sqlserver>, además de contribuir en frontend con <react>React</react> y <typescript>TypeScript</typescript>.",
     "highlights": {
         "title": "En qué destaco",
         "items": [
-            "Interfaces web con React y TypeScript",
-            "Lógica de negocio compleja en .NET y SQL Server",
-            "Código limpio y bien estructurado",
-            "Integración frontend-backend"
+            "Backend con <dotnet8>.NET</dotnet8>",
+            "Bases de datos con <sqlserver>SQL Server</sqlserver>",
+            "Participación en la migración de servicios WCF a microservicios en <dotnet8>.NET 8</dotnet8>",
+            "Interfaces web con <react>React</react> y <typescript>TypeScript</typescript>"
         ]
+    },
+    "sectionLinks": {
+        "title": "Explora mi perfil",
+        "items": {
+            "experience": {
+                "title": "Experiencia",
+                "description": "Experiencia profesional y aportes en proyectos."
+            },
+            "education": {
+                "title": "Educación y certificados",
+                "description": "Formación académica, certificados e idiomas."
+            },
+            "skills": {
+                "title": "Habilidades",
+                "description": "Tecnologías, herramientas y habilidades interpersonales."
+            }
+        }
     }
 }

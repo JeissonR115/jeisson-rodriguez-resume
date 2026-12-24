@@ -1,5 +1,13 @@
 {
+    "navigation": "Main navigation",
     "home": "Home",
     "about": "About",
-    "projects": "Projects"
+    "experience": "Experience",
+    "education": "Education",
+    "skills": "Skills",
+    "projects": "Projects",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "lightTheme": "Switch to light theme",
+    "darkTheme": "Switch to dark theme"
 }

@@ -1,15 +1,32 @@
 {
     "title": "About me",
-    "role": "Analyst Programmer · Software Engineer",
+    "role": "Software Developer",
     "available": "Available for work",
-    "summary": "I build software focused on frontend (React, TypeScript) with solid backend foundations (.NET, SQL Server). I care about clean code, good organization and understanding how things work — not just using them.",
+    "summary": "Backend-focused software developer in Bogotá. I completed Software Development Engineering in November 2026; my diploma is in process and expected in early 2027. From December 2024 to July 2026, I worked on developing and maintaining applications with <csharp>C#</csharp>, <dotnet8>.NET</dotnet8>, <vbnet>VB.NET</vbnet>, and <sqlserver>SQL Server</sqlserver>, with additional frontend contributions using <react>React</react> and <typescript>TypeScript</typescript>.",
     "highlights": {
         "title": "What I'm good at",
         "items": [
-            "Web interfaces with React and TypeScript",
-            "Complex business logic in .NET and SQL Server",
-            "Clean, well-structured code",
-            "Frontend-backend integration"
+            "Backend development with <dotnet8>.NET</dotnet8>",
+            "Databases with <sqlserver>SQL Server</sqlserver>",
+            "Participation in migrating WCF services to <dotnet8>.NET 8</dotnet8> microservices",
+            "Web interfaces with <react>React</react> and <typescript>TypeScript</typescript>"
         ]
+    },
+    "sectionLinks": {
+        "title": "Explore my profile",
+        "items": {
+            "experience": {
+                "title": "Experience",
+                "description": "Professional experience and project contributions."
+            },
+            "education": {
+                "title": "Education and certificates",
+                "description": "Academic background, certificates, and languages."
+            },
+            "skills": {
+                "title": "Skills",
+                "description": "Technologies, tools, and interpersonal skills."
+            }
+        }
     }
 }

@@ -1,15 +1,83 @@
 {
     "title": "Education",
-    "certificationsTitle": "Certificates & Courses",
+    "certificationsTitle": "Certificates",
+    "coursesTitle": "Courses",
     "present": "Present",
+    "certificationLabels": {
+        "issuer": "Issuer",
+        "holder": "Holder",
+        "date": "Date",
+        "openCourse": "View diploma on Platzi"
+    },
+    "documentPreview": {
+        "preview": "View document",
+        "previewButton": "Preview {{title}}",
+        "frameTitle": "Preview of {{title}}",
+        "loading": "Loading document…",
+        "error": "The preview could not be loaded. You can open or download the file directly.",
+        "retry": "Retry",
+        "download": "Download PDF",
+        "open": "Open document",
+        "close": "Close preview"
+    },
     "degrees": {
         "software-engineering": {
-            "degree": "Software Development Engineering"
+            "degree": "Software Development Engineering",
+            "status": "Completed in November 2026. Diploma in process, expected in early 2027."
+        }
+    },
+    "studiesTitle": "Courses and training",
+    "studies": {
+        "platzi-nodejs-fundamentals": {
+            "title": "<nodejs>Node.js</nodejs> Fundamentals Course"
+        },
+        "platzi-nodejs-rest-express": {
+            "title": "Backend with <nodejs>Node.js</nodejs>: REST API with Express.js"
+        },
+        "platzi-spa-router-workshop": {
+            "title": "Building a Single Page App Router with <javascript>JavaScript</javascript> Workshop"
+        },
+        "platzi-spa-vanilla": {
+            "title": "Single Page Application with Vanilla <javascript>JavaScript</javascript> Course"
+        },
+        "platzi-javascript-from-zero": {
+            "title": "<javascript>JavaScript</javascript> from Zero Course"
+        },
+        "platzi-ecmascript-history": {
+            "title": "ECMAScript: <javascript>JavaScript</javascript> History and Versions Course"
         }
     },
     "certifications": {
-        "mision-tic": { "name": "Misión TIC" },
-        "platzi": { "name": "Platzi Courses" }
+        "master-react": {
+            "name": "Master in <react>React</react>"
+        },
+        "javascript-react": {
+            "name": "<javascript>JavaScript</javascript> Developer (<react>React</react>)"
+        },
+        "platzi-frontend-javascript": {
+            "name": "Frontend Development with <javascript>JavaScript</javascript>"
+        },
+        "its-javascript": {
+            "name": "Information Technology Specialist in <javascript>JavaScript</javascript>"
+        },
+        "platzi-html-css-depth": {
+            "name": "<html>HTML</html> and <css>CSS</css> in Depth"
+        },
+        "platzi-backend-java": {
+            "name": "Backend Development with <java>Java</java>"
+        },
+        "platzi-programming-foundations": {
+            "name": "Programming Fundamentals"
+        },
+        "platzi-logical-thinking": {
+            "name": "Logical Thinking"
+        },
+        "mobile-development": {
+            "name": "Online Mobile Development"
+        },
+        "creative-industries-module-1": {
+            "name": "Module 1 of the Creative Industries Program (Misión TIC 2022)"
+        }
     },
     "languages": {
         "title": "Languages",
@@ -23,5 +91,7 @@
             "B1": "Pre-intermediate (B1)",
             "A2": "Basic (A2)"
         }
-    }
+    },
+    "showMoreCertificates": "Show more",
+    "showFewerCertificates": "Show less"
 }

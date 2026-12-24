@@ -1,20 +1,17 @@
 {
     "hero": {
         "greeting": "Hi, I'm",
-        "badge": "Available for projects",
-        "subtitle": "Specialized in building enterprise solutions, scalable architectures and business-process optimization.",
-        "quote": "Turning business needs into robust, maintainable and scalable software.",
-        "tech": [".NET", "SQL Server", "JavaScript", "REST APIs", "Azure"],
+        "badge": "Available for opportunities",
+        "subtitle": "Software developer focused on backend, with experience in <csharp>C#</csharp>, <dotnet8>.NET</dotnet8>, <sqlserver>SQL Server</sqlserver>, and REST APIs.",
+        "quote": "Additional frontend experience with <react>React</react>, <javascript>JavaScript</javascript>, and <typescript>TypeScript</typescript>.",
+        "contact": "Contact by email",
+        "downloadCv": "View and download CV",
+        "cvTitle": "Jeisson Felipe Rodríguez CV",
         "actions": [
-            {
-                "label": "Learn more about me",
-                "href": "/about",
-                "variant": "primary"
-            },
             {
                 "label": "View projects",
                 "href": "/projects",
-                "variant": "secondary"
+                "variant": "primary"
             }
         ]
     }

@@ -1,23 +1,36 @@
 {
     "title": "Experience",
-    "present": "Present",
+    "actions": {
+        "relatedProject": "View related project"
+    },
     "items": {
-        "mectronics": {
-            "role": "Software Developer",
-            "description": "Participated in the development and maintenance of web applications. Worked with technologies such as React, TypeScript, .NET, and SQL Server. Contributed to implementing new features, fixing bugs, and optimizing processes related to inventory and purchasing.",
-            "worksTitle": "Projects",
+        "mectronics-support": {
+            "role": "Intern",
+            "description": "Supported, maintained, and improved internal systems using <vbnet>VB.NET</vbnet>, <csharp>C#</csharp>, <react>React</react>, <javascript>JavaScript</javascript>, and <sqlserver>SQL Server</sqlserver>. Documented processes and worked with REST APIs.",
+            "worksTitle": "General contributions",
             "works": [
-                "Web and mobile application for inventory management and fleet control",
-                "Application for managing judicial processes in concession companies"
+                "Support and maintenance of internal systems",
+                "Process documentation and REST API work"
+            ]
+        },
+        "mectronics-developer": {
+            "role": "Junior Software Developer",
+            "description": "Developed and maintained business applications with <csharp>C#</csharp>, <dotnet8>.NET 8</dotnet8>, <sqlserver>SQL Server</sqlserver>, <react>React</react>, and <typescript>TypeScript</typescript>. Participated in migrating WCF services to .NET 8 microservices and built reusable components and a real-time fleet monitoring screen, along with bus query and detail endpoints.",
+            "worksTitle": "General contributions",
+            "works": [
+                "Reusable components for the web control dashboard, including modals, buttons, and date-time pickers",
+                "Real-time fleet monitoring screen and query and detail endpoints for each bus",
+                "Participation in migrating WCF services to .NET 8 microservices"
             ]
         },
         "ambidata-pia": {
             "role": "University Project",
-            "description": "Environmental monitoring system using ESP32 to collect temperature and humidity data. Real-time data visualization through web-based charts, focused on crop monitoring.",
-            "worksTitle": "Technologies",
+            "description": "A collaborative academic project for monitoring temperature and humidity in crops, built with JavaScript while I was learning <react>React</react>, <express>Express</express>, and <chartjs>Chart.js</chartjs>. We completed it around April 24, 2024.",
+            "worksTitle": "Contributions and learning",
             "works": [
-                "ESP32 for data collection",
-                "Web dashboard with real-time charts"
+                "Collaborated with classmates on a web app for monitoring temperature and humidity related to crops",
+                "Practiced frontend development with <react>React</react> and JavaScript",
+                "Worked with an <express>Express</express> API, <mongodb>MongoDB</mongodb> data storage, and <chartjs>Chart.js</chartjs> charts"
             ]
         }
     }

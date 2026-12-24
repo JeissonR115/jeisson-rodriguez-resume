@@ -1,5 +1,15 @@
 {
     "title": "Skills",
+    "groups": {
+        "technical": "Technical",
+        "soft": "Soft"
+    },
+    "detail": {
+        "close": "Close skill details",
+        "learnedAt": "Where I learned it",
+        "openEntry": "View context",
+        "openCertificate": "View certificate"
+    },
     "technical": {
         "title": "Technical Skills",
         "categories": {
@@ -7,6 +17,12 @@
             "backend": "Backend",
             "databases": "Databases",
             "vcs": "Version Control"
+        },
+        "evidence": {
+            "professional": "Professional experience",
+            "academic": "Academic projects",
+            "personal": "Personal projects",
+            "training": "Training"
         }
     },
     "soft": {

@@ -1,5 +1,15 @@
 {
     "title": "Habilidades",
+    "groups": {
+        "technical": "Técnicas",
+        "soft": "Blandas"
+    },
+    "detail": {
+        "close": "Cerrar detalles de habilidad",
+        "learnedAt": "Dónde la aprendí",
+        "openEntry": "Ver contexto",
+        "openCertificate": "Ver certificado"
+    },
     "technical": {
         "title": "Habilidades Técnicas",
         "categories": {
@@ -7,6 +17,12 @@
             "backend": "Backend",
             "databases": "Bases de datos",
             "vcs": "Control de versiones"
+        },
+        "evidence": {
+            "professional": "Experiencia profesional",
+            "academic": "Proyectos académicos",
+            "personal": "Proyectos personales",
+            "training": "Formación"
         }
     },
     "soft": {

@@ -1,0 +1,105 @@
+.skills {
+    &__section-title {
+        font-size: $font-size-md;
+        font-weight: $font-weight-bold;
+        color: $text-strong;
+        margin: $space-lg 0 $space-md;
+
+        &:first-of-type {
+            margin-top: $space-md;
+        }
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: $space-md - 2px;
+
+        @media (max-width: 640px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__group {
+        padding: 18px $space-lg;
+        border: 1px solid
+            color-mix(in srgb, var(--color-text-strong) 9%, transparent);
+        border-radius: 14px;
+        background: $bg-elevated;
+        transition:
+            border-color $transition-normal,
+            transform $transition-normal;
+
+        &:hover {
+            border-color: $accent-border;
+            transform: translateY(-2px);
+        }
+    }
+
+    &__group-title {
+        font-size: $font-size-sm;
+        font-weight: $font-weight-medium;
+        color: $color-primary;
+        font-family: $font-mono;
+        margin: 0 0 $space-md;
+        padding-left: $space-sm + 2px;
+        border-left: 2px solid $color-primary;
+    }
+
+    &__list {
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    &__item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        &-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        &-name {
+            display: inline-flex;
+            align-items: center;
+            gap: $space-xs;
+            font-size: $font-size-sm;
+            font-weight: $font-weight-medium;
+            color: $text-strong;
+            border: 0;
+            padding: 0;
+            background: transparent;
+            text-align: left;
+            cursor: pointer;
+
+            &:hover {
+                color: $color-primary;
+            }
+            &:focus-visible {
+                outline: 2px solid $color-primary;
+                outline-offset: 3px;
+                border-radius: 2px;
+            }
+        }
+
+        &-evidence {
+            font-size: 0.7rem;
+            color: $text;
+            text-align: right;
+        }
+    }
+
+    &__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $space-sm;
+    }
+
+    &__tags .skill-chip {
+        max-width: 100%;
+    }
+}

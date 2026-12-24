@@ -1,0 +1,66 @@
+.skill-groups {
+    display: grid;
+    gap: $space-sm;
+    margin-top: $space-md;
+
+    &__group {
+        display: grid;
+        gap: $space-xs;
+    }
+
+    &__label {
+        color: $text;
+        font-family: $font-mono;
+        font-size: 0.75rem;
+    }
+
+    &__list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $space-xs;
+        min-width: 0;
+    }
+}
+
+.skill-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-xs;
+    max-width: 100%;
+    overflow: hidden;
+    padding: $space-xs $space-sm;
+    border: 1px solid $accent-border;
+    border-radius: 999px;
+    background: $bg-elevated;
+    color: $text;
+    cursor: pointer;
+    font: inherit;
+    font-size: $font-size-sm;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition:
+        color $transition-fast,
+        background $transition-fast,
+        border-color $transition-fast;
+
+    &:hover,
+    &--active {
+        border-color: $color-primary;
+        background: $accent-bg;
+        color: $color-primary;
+    }
+
+    &--soft {
+        border-style: dashed;
+        background: color-mix(in srgb, $color-primary-light 9%, transparent);
+    }
+
+    &:focus-visible {
+        outline: 2px solid $color-primary;
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}

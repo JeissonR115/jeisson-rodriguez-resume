@@ -63,10 +63,15 @@
         color: $color-primary-light;
     }
 
-    // ─── Mobile ──────────────────────────────────────
-    @media (max-width: 768px) {
+    // ─── Tablet and mobile ───────────────────────────
+    @media (max-width: 920px) {
         &__hamburger {
             display: inline-flex;
+            order: 2;
+        }
+
+        &__actions {
+            order: 1;
         }
 
         &__links {

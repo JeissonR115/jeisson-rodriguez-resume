@@ -13,6 +13,11 @@
         color $transition-fast,
         border-color $transition-fast;
 
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
     // ─── Sizes ───────────────────────────────────────
     &--sm {
         padding: $space-xs $space-md;
@@ -30,11 +35,11 @@
     // ─── Variants ────────────────────────────────────
     &--primary {
         background: $color-primary;
-        color: var(--color-white);
+        color: $color-on-primary;
 
         &:hover {
             background: $accent-hover;
-            color: var(--color-white);
+            color: $color-on-primary;
         }
         &:active {
             background: $accent-active;

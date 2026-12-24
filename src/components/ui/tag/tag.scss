@@ -15,6 +15,6 @@
 
     &--accent {
         background: $color-primary;
-        color: var(--color-white);
+        color: $color-on-primary;
     }
 }
