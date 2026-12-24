@@ -54,6 +54,10 @@ The skills section SHALL show no more than four soft skills, avoid numeric profi
 - **WHEN** a skill is linked to professional work and formal learning
 - **THEN** both sources are represented without duplicating the skill as unrelated entries
 
+#### Scenario: Review requested personal-project technologies
+- **WHEN** a visitor views technical skill evidence
+- **THEN** Next.js, NestJS, and PostgreSQL are associated with personal projects
+
 ### Requirement: Selected credentials have clear issuers and safe links
 The education section SHALL show the supplied credentials and completed courses grouped by relevance, localize their titles and dates, and expose only supplied direct links using safe external-link behavior.
 
@@ -67,7 +71,7 @@ The education section SHALL show the supplied credentials and completed courses 
 
 #### Scenario: View a credential with missing details
 - **WHEN** a credential has no supplied date or URL
-- **THEN** its missing detail remains marked pending and the visitor is not sent to a fabricated or unrelated link
+- **THEN** its title and any available details remain visible, while unavailable details and actions are omitted; no fabricated or unrelated link or pending marker is shown
 
 ## ADDED Requirements
 
@@ -79,7 +83,7 @@ The About profile SHALL show the candidate's confirmed current availability for 
 - **THEN** the localized availability message indicates that Jeisson is currently available for work
 
 ### Requirement: Career skills show contextual examples and learning provenance
-Selecting a skill SHALL show the localized example for the selected experience, education, or project and list every linked context; a context with no supplied example SHALL retain the exact marker `[PENDIENTE]`.
+Selecting a skill SHALL show the localized example for the selected experience, education, or project and list every linked context; a context with no supplied example SHALL omit its example label and pending marker.
 
 #### Scenario: Open a skill with a supplied context example
 - **WHEN** a visitor selects a skill from an experience, study, or project
@@ -87,7 +91,7 @@ Selecting a skill SHALL show the localized example for the selected experience, 
 
 #### Scenario: Open a confirmed skill without a concrete example
 - **WHEN** a skill is confirmed but its record contains only a confirmation and no example text
-- **THEN** the context remains linked to the skill and the detail panel shows `[PENDIENTE]`
+- **THEN** the context remains linked to the skill and the detail panel omits its example label and pending marker
 
 #### Scenario: Open a skill from formal learning
 - **WHEN** a visitor selects a skill linked to a Platzi course

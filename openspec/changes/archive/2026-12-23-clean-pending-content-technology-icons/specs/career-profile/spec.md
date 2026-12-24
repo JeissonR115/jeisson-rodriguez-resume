@@ -11,6 +11,10 @@ The skills section SHALL replace numeric proficiency scores with localized evide
 - **WHEN** a visitor views the skills section
 - **THEN** skills are grouped using labels such as professional experience, personal projects, or learning, and no score out of ten is displayed
 
+#### Scenario: Review requested personal-project technologies
+- **WHEN** a visitor views technical skill evidence
+- **THEN** Next.js, NestJS, and PostgreSQL are associated with personal projects
+
 ### Requirement: Selected credentials have clear issuers and safe links
 
 The education section SHALL show the supplied credentials grouped by relevance, localize their titles, and expose only direct credential links that are available.

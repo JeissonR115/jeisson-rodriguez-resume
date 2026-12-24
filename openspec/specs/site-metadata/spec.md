@@ -19,12 +19,12 @@ The document SHALL provide a descriptive portfolio title, summary, canonical pub
 - **THEN** the document language, title, description, and social-sharing text update to match the selected language
 
 ### Requirement: Social preview images use a real public asset
-Social-sharing image metadata SHALL reference an available public image and SHALL NOT expose a pending marker or broken asset URL.
+Social-sharing image metadata SHALL reference an available public asset at exactly 1200 × 630 pixels through an absolute URL, and Twitter SHALL use the `summary_large_image` card type.
 
 #### Scenario: Social preview image is supplied
-- **WHEN** a public social preview image is available
-- **THEN** Open Graph and Twitter metadata reference its absolute public URL
+- **WHEN** a social client reads the portfolio metadata
+- **THEN** Open Graph and Twitter reference the same absolute public image URL, Open Graph declares 1200-pixel width and 630-pixel height, and the Twitter card type is `summary_large_image`
 
 #### Scenario: Social preview image is pending
-- **WHEN** no social preview image has been supplied
-- **THEN** the site records the asset as pending without publishing a placeholder URL
+- **WHEN** the social preview asset is not available
+- **THEN** image metadata does not publish a placeholder or broken URL and no pending marker is shown
