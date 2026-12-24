@@ -67,7 +67,8 @@
                 "en": "Reviewed information, investigated issues, and validated correction results."
             }
         },
-        "evidenceType": "professional"
+        "evidenceType": "professional",
+        "priority": 2
     },
     {
         "id": "mectronics-developer",
@@ -173,7 +174,8 @@
                 "en": "Used Entity Framework Core as part of backend implementation with .NET 8."
             }
         },
-        "evidenceType": "professional"
+        "evidenceType": "professional",
+        "priority": 1
     },
     {
         "id": "ambidata-pia",

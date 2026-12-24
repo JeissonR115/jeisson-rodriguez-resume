@@ -3,12 +3,21 @@
     "site": {
         "id": "portfolio-site",
         "titleKey": "site.title",
-        "skillIds": ["react", "typescript", "scss"]
+        "skillIds": [
+            "react",
+            "typescript",
+            "scss"
+        ]
     },
     "items": [
         {
             "id": "open-garage-flow",
-            "skillIds": ["nextjs", "nestjs", "prisma", "postgresql"],
+            "skillIds": [
+                "nextjs",
+                "nestjs",
+                "prisma",
+                "postgresql"
+            ],
             "href": "https://github.com/JeissonR115/OpenGarageFlow",
             "demoUrl": null,
             "externalLinks": [],
@@ -19,11 +28,15 @@
                 "open-garage-flow/swagger-2.png",
                 "open-garage-flow/team-member-add.png"
             ],
-            "videos": []
+            "videos": [],
+            "priority": 1
         },
         {
             "id": "keepy-uppy",
-            "skillIds": ["godot-4", "gdscript"],
+            "skillIds": [
+                "godot-4",
+                "gdscript"
+            ],
             "href": "https://github.com/JeissonR115/keepy-uppy",
             "demoUrl": "https://jeissonr115.github.io/keepy-uppy/",
             "externalLinks": [],
@@ -36,7 +49,8 @@
             "videos": [
                 "keepy-uppy/gameplay.mp4",
                 "keepy-uppy/node-system-demo.mp4"
-            ]
+            ],
+            "priority": 2
         },
         {
             "id": "ambidata-pia",
@@ -65,7 +79,9 @@
                 "ambidata/login.jpeg",
                 "ambidata/export-csv.jpeg"
             ],
-            "videos": ["https://www.youtube.com/watch?v=inf0czFF2mw"]
+            "videos": [
+                "https://www.youtube.com/watch?v=inf0czFF2mw"
+            ]
         }
     ]
 }

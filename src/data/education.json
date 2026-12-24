@@ -37,7 +37,8 @@
             }
         },
         "certificateIds": [],
-        "evidenceType": "academic"
+        "evidenceType": "academic",
+        "priority": 1
     },
     {
         "id": "platzi-nodejs-fundamentals",

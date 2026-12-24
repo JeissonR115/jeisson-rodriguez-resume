@@ -6,7 +6,7 @@ import './document-preview.scss';
 
 export type PreviewDocument = {
     title: string;
-    thumbnailUrl: string;
+    thumbnailUrl?: string;
     previewUrl: string;
     openUrl: string;
     downloadUrl: string;
@@ -139,12 +139,14 @@ export function DocumentPreview({
                 size="md"
                 variant="secondary"
             >
-                <img
-                    src={document.thumbnailUrl}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                />
+                {document.thumbnailUrl && (
+                    <img
+                        src={document.thumbnailUrl}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                    />
+                )}
                 {label}
             </Button>
         );
@@ -159,7 +161,7 @@ export function DocumentPreview({
                 title: document.title,
             })}
         >
-            {thumbnailFailed ? (
+            {thumbnailFailed || !document.thumbnailUrl ? (
                 <span className="document-preview__fallback">PDF</span>
             ) : (
                 <img

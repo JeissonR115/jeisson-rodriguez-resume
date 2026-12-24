@@ -11,7 +11,8 @@
         "name": {
             "es": "C#",
             "en": "C#"
-        }
+        },
+        "priority": 1
     },
     "react": {
         "type": "technical",
@@ -20,7 +21,8 @@
             "en": "React.js"
         },
         "category": "frontend",
-        "showInSkills": true
+        "showInSkills": true,
+        "priority": 7
     },
     "javascript": {
         "type": "technical",
@@ -29,7 +31,8 @@
             "en": "JavaScript"
         },
         "category": "frontend",
-        "showInSkills": true
+        "showInSkills": true,
+        "priority": 9
     },
     "sql-server": {
         "type": "technical",
@@ -38,7 +41,8 @@
             "en": "SQL Server"
         },
         "category": "databases",
-        "showInSkills": true
+        "showInSkills": true,
+        "priority": 4
     },
     "rest-apis": {
         "type": "technical",
@@ -47,7 +51,8 @@
             "en": "Web APIs"
         },
         "category": "backend",
-        "showInSkills": true
+        "showInSkills": true,
+        "priority": 5
     },
     "git": {
         "type": "technical",
@@ -56,7 +61,8 @@
             "en": "Git"
         },
         "category": "vcs",
-        "showInSkills": true
+        "showInSkills": true,
+        "priority": 12
     },
     "github": {
         "type": "technical",
@@ -80,7 +86,8 @@
             "en": ".NET 8"
         },
         "category": "backend",
-        "showInSkills": true
+        "showInSkills": true,
+        "priority": 2
     },
     "aspnet-core": {
         "type": "technical",
@@ -88,7 +95,8 @@
             "es": "ASP.NET Core",
             "en": "ASP.NET Core"
         },
-        "category": "backend"
+        "category": "backend",
+        "priority": 3
     },
     "entity-framework-core": {
         "type": "technical",
@@ -97,7 +105,8 @@
             "en": "Entity Framework Core"
         },
         "category": "backend",
-        "showInSkills": true
+        "showInSkills": true,
+        "priority": 6
     },
     "wcf-microservices": {
         "type": "technical",
@@ -122,7 +131,8 @@
             "en": "TypeScript"
         },
         "category": "frontend",
-        "showInSkills": true
+        "showInSkills": true,
+        "priority": 8
     },
     "react-context-hooks": {
         "type": "technical",
@@ -389,5 +399,21 @@
             "es": "ESP32",
             "en": "ESP32"
         }
+    },
+    "docker": {
+        "type": "technical",
+        "name": {
+            "es": "Docker",
+            "en": "Docker"
+        },
+        "priority": 10
+    },
+    "podman": {
+        "type": "technical",
+        "name": {
+            "es": "Podman",
+            "en": "Podman"
+        },
+        "priority": 11
     }
 }

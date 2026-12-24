@@ -1,7 +1,6 @@
 {
     "name": "Jeisson Felipe Rodríguez",
     "email": "jeissonfeliper@gmail.com",
-    "phone": "[redacted]",
     "location": "Bogotá, Colombia",
     "available": true,
     "languages": [
@@ -19,31 +18,41 @@
             "id": "its-javascript",
             "issuer": "Certiport / Pearson VUE",
             "issuedAt": "2026-11-18",
-            "driveFileId": "1_dS7Szi374UVbLiykJmITsLi1y_vhRUe"
+            "driveFileId": "1_dS7Szi374UVbLiykJmITsLi1y_vhRUe",
+            "priority": 1,
+            "featured": true
         },
         {
             "id": "master-react",
             "issuer": "Udemy",
             "issuedAt": "2026-10-05",
-            "driveFileId": "1POvH-93-_z6IMkwfEETJwXQ4wubr-1KT"
+            "driveFileId": "1POvH-93-_z6IMkwfEETJwXQ4wubr-1KT",
+            "priority": 2,
+            "featured": true
         },
         {
             "id": "javascript-react",
             "issuer": "Fundación Carlos Slim / Capacítate para el Empleo",
             "issuedAt": "2025-11-07",
-            "driveFileId": "1Z-ir-TEyy632k2rxqT3FgUuSVWEg8P7x"
+            "driveFileId": "1Z-ir-TEyy632k2rxqT3FgUuSVWEg8P7x",
+            "priority": 3,
+            "featured": false
         },
         {
             "id": "platzi-backend-java",
             "issuer": "Platzi",
             "issuedAt": "2026-10-06",
-            "driveFileId": "16p9IXKUM6yUXwPrwsw3GlGFD8QQvilKq"
+            "driveFileId": "16p9IXKUM6yUXwPrwsw3GlGFD8QQvilKq",
+            "priority": 4,
+            "featured": false
         },
         {
             "id": "platzi-frontend-javascript",
             "issuer": "Platzi",
             "issuedAt": "2026-09-08",
-            "driveFileId": "1Zu2beFH8dfSBLMKc2SFogfX9fIs3g1d8"
+            "driveFileId": "1Zu2beFH8dfSBLMKc2SFogfX9fIs3g1d8",
+            "priority": 5,
+            "featured": false
         },
         {
             "id": "platzi-html-css-depth",

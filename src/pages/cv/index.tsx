@@ -228,9 +228,6 @@ function CvModal() {
                         <a href={`mailto:${data.profile.email}`}>
                             {data.profile.email}
                         </a>
-                        <a href={`tel:${data.profile.phone}`}>
-                            {data.profile.phone}
-                        </a>
                         {socialLinks.map((link) => (
                             <a
                                 key={link.label}
@@ -248,7 +245,7 @@ function CvModal() {
                     <section
                         className={`cv-page__section cv-page__section--${sectionId}`}
                         data-cv-section-priority={index}
-                        key={String(sectionId)}
+                        key={sectionId}
                     >
                         <h2>
                             {

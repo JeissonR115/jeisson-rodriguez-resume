@@ -2,9 +2,10 @@ import { DecorBackground, DecorShape } from '@/components/decor';
 import { SkillMention } from '@/components/skills/SkillMention';
 import SkillText from '@/components/skills/SkillText';
 import Button from '@/components/ui/button';
-import { DocumentPreview } from '@/components/ui/documentPreview';
 import profile from '@/data/profile.json';
 import type { AppResources } from '@/locales/types';
+import CvModal from '@/pages/cv';
+import { useModal } from '@/services/modal/useModal';
 import { useTranslation } from 'react-i18next';
 import './home.scss';
 
@@ -14,17 +15,9 @@ type Action = HomeT['hero']['actions'][number];
 function Home() {
     const { t: tHome } = useTranslation('home');
     const { t: tAbout } = useTranslation('about');
+    const { openModal } = useModal();
 
     const actions = tHome('hero.actions', { returnObjects: true }) as Action[];
-    const cvUrl = `${import.meta.env.BASE_URL}jeisson-rodriguez-cv.pdf`;
-    const cvDocument = {
-        title: tHome('hero.cvTitle'),
-        thumbnailUrl: `${import.meta.env.BASE_URL}jeisson-rodriguez-cv-preview.png`,
-        previewUrl: `${cvUrl}#toolbar=0&navpanes=0`,
-        openUrl: cvUrl,
-        downloadUrl: cvUrl,
-        downloadFileName: 'jeisson-rodriguez-cv.pdf',
-    };
 
     return (
         <section className="hero container">
@@ -72,11 +65,19 @@ function Home() {
                     >
                         {tHome('hero.contact')}
                     </a>
-                    <DocumentPreview
-                        document={cvDocument}
-                        trigger="button"
-                        label={tHome('hero.downloadCv')}
-                    />
+                    <Button
+                        type="button"
+                        onClick={() =>
+                            openModal(<CvModal />, {
+                                title: tHome('hero.cvTitle'),
+                                panelId: 'cv-modal',
+                            })
+                        }
+                        size="md"
+                        variant="secondary"
+                    >
+                        {tHome('hero.downloadCv')}
+                    </Button>
                 </div>
             </div>
 
