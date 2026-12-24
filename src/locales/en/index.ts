@@ -1,4 +1,5 @@
 import about from './about.json';
+import cv from './cv.json';
 import education from './education.json';
 import experience from './experience.json';
 import home from './home.json';
@@ -16,4 +17,5 @@ export default {
     nav,
     projects,
     skills,
+    cv,
 };

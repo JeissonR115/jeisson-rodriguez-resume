@@ -1,0 +1,285 @@
+@mixin light-theme {
+    @each $name, $value in $theme-light {
+        --color-#{$name}: #{$value};
+    }
+}
+
+// Vista en pantalla: la hoja siempre clara
+.cv-page {
+    @include light-theme;
+}
+
+// Impresión: también el fondo de la página
+@media print {
+    html:has(.cv-page),
+    body:has(.cv-page) {
+        @include light-theme;
+    }
+}
+.cv-page {
+    width: min(100%, 8.5in);
+    margin: 0 auto;
+    color: $text;
+    font-family: $font-sans;
+
+    &__toolbar {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: $space-md;
+    }
+
+    &__paper {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 11in;
+        padding: 0.5in 0.55in;
+        background: $bg-elevated;
+        border-top: 8pt solid $color-primary;
+        box-shadow: $shadow;
+        font-size: 10pt;
+        line-height: 1.38;
+    }
+
+    h1,
+    h2,
+    h3 {
+        font-family: $font-sans;
+        letter-spacing: normal;
+    }
+
+    p,
+    ul {
+        margin: 0;
+    }
+
+    p,
+    li {
+        font-size: inherit;
+        line-height: inherit;
+    }
+
+    a {
+        color: $color-primary;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+    }
+
+    &__header {
+        padding-bottom: 10pt;
+        border-bottom: 1px solid $border;
+
+        h1 {
+            margin: 0;
+            color: $text-h;
+            font-size: 25pt;
+            font-weight: $font-weight-bold;
+            line-height: 1.15;
+        }
+    }
+
+    &__role {
+        color: $color-primary;
+        font-size: 12pt;
+        font-weight: $font-weight-bold;
+    }
+
+    &__header &__role {
+        margin: 2pt 0 6pt;
+    }
+
+    &__contact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3pt 14pt;
+        font-size: 8.8pt;
+        font-style: normal;
+
+        a {
+            color: $text;
+        }
+    }
+
+    &__section {
+        margin-top: 11pt;
+        break-inside: avoid;
+
+        h2 {
+            margin: 0 0 5pt;
+            padding: 0 0 3pt;
+            border: 0;
+            border-bottom: 1px solid $border;
+            color: $color-primary;
+            font-size: 9.5pt;
+            font-weight: $font-weight-bold;
+            letter-spacing: 0.08em;
+            line-height: 1.2;
+            text-transform: uppercase;
+
+            &::before,
+            &::after {
+                content: none;
+            }
+        }
+    }
+
+    &__entries {
+        display: grid;
+        gap: 7pt;
+    }
+
+    &__entry {
+        break-inside: avoid;
+
+        h3 {
+            margin: 0;
+            color: $text-strong;
+            font-size: 10pt;
+            font-weight: $font-weight-bold;
+            line-height: 1.35;
+        }
+
+        ul {
+            margin-top: 2pt;
+            padding-left: 12pt;
+        }
+    }
+
+    &__entry-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1pt 10pt;
+
+        > span,
+        > a {
+            font-size: 8.8pt;
+        }
+    }
+
+    li::marker {
+        color: $color-primary;
+    }
+
+    &__competencies {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4pt;
+        padding: 0;
+        list-style: none;
+
+        li {
+            padding: 1pt 7pt;
+            border: 1px solid $border;
+            border-radius: 3pt;
+            font-size: 8.8pt;
+        }
+    }
+
+    &__languages {
+        gap: 3pt 18pt;
+
+        li {
+            padding: 0;
+            border: 0;
+            font-size: inherit;
+        }
+    }
+
+    &__certificates {
+        display: grid;
+        gap: 2pt;
+        padding-left: 12pt;
+
+        a {
+            color: $text-strong;
+        }
+    }
+
+    &__certificate--featured a {
+        font-weight: $font-weight-bold;
+    }
+}
+
+@media screen and (max-width: 640px) {
+    .cv-page {
+        &__paper {
+            padding: $space-md;
+        }
+
+        &__contact {
+            flex-direction: column;
+        }
+    }
+}
+
+@media print {
+    @page {
+        size: letter portrait;
+        margin: 0;
+    }
+
+    html,
+    body {
+        width: 100%;
+        min-height: 0;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: $bg-elevated !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    body:has(.cv-page) {
+        #root,
+        .app,
+        .header,
+        .footer,
+        .fab,
+        .modal__header,
+        .cv-page__toolbar {
+            display: none !important;
+        }
+
+        .modal,
+        .modal__panel,
+        .modal__content {
+            position: static;
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: none;
+            max-height: none;
+            margin: 0;
+            padding: 0;
+            overflow: visible;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            background: $bg-elevated;
+            backdrop-filter: none;
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    .cv-page {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+
+        &__paper {
+            height: 10.98in;
+            min-height: 0;
+            overflow: hidden;
+            box-shadow: none;
+        }
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

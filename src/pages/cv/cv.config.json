@@ -1,0 +1,10 @@
+{
+    "limits": {
+        "competencies": 12,
+        "certificates": 5,
+        "experienceAchievements": {
+            "mectronics-developer": 4,
+            "mectronics-support": 2
+        }
+    }
+}
