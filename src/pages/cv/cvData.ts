@@ -42,11 +42,10 @@ function localeText(language: CvLanguage, key: string, value: unknown) {
     return requiredText(value, key, language);
 }
 
-type Prioritized = { priority?: number };
-function hasPriority<T extends Prioritized>(
-    item: T,
-): item is T & { priority: number } {
-    return typeof item.priority === 'number' && Number.isFinite(item.priority);
+function hasPriority<T>(item: T): item is T & { priority: number } {
+    if (typeof item !== 'object' || item === null) return false;
+    const priority = (item as { priority?: unknown }).priority;
+    return typeof priority === 'number' && Number.isFinite(priority);
 }
 
 function validateCvConfig(candidateConfig: typeof config = config) {
@@ -300,7 +299,8 @@ export function resolveCvData(language: CvLanguage) {
             return {
                 id: certificate.id,
                 priority: certificate.priority,
-                featured: certificate.featured ?? false,
+                featured:
+                    'featured' in certificate && certificate.featured === true,
                 name: localeText(
                     language,
                     `education.certifications.${certificate.id}.name`,
